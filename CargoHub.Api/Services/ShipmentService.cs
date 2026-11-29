@@ -46,6 +46,25 @@ public class ShipmentService : IShipmentService
         return ToDto(shipment);
     }
 
+    public async Task<ShipmentDto?> UpdateAsync(int id, UpdateShipmentDto shipmentDto)
+    {
+        var shipment = await _shipments.GetByIdAsync(id);
+        if (shipment is null) return null;
+
+        shipment.Shipment_Date = shipmentDto.Shipment_Date;
+        shipment.Shipment_Type = shipmentDto.Shipment_Type;
+        shipment.Shipment_Status = shipmentDto.Shipment_Status;
+        shipment.Carrier_Name = shipmentDto.Carrier_Name;
+        shipment.Shipping_Method = shipmentDto.Shipping_Method;
+        shipment.Payment_Type = shipmentDto.Payment_Type;
+        shipment.Updated_At = DateTime.UtcNow;
+
+        _shipments.Update(shipment);
+        await _shipments.SaveChangesAsync();
+
+        return ToDto(shipment);
+    }
+
     public async Task<bool> DeleteAsync(int id)
     {
         var shipment = await _shipments.GetByIdAsync(id);

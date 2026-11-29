@@ -14,3 +14,8 @@ public record CreateShipmentItemDto
     public int Item_Id {get; init; }
     public int Amount {get; init; }
 }
+
+public record UpdateShipmentItemDto
+{
+    public int Amount {get; init; }
+}

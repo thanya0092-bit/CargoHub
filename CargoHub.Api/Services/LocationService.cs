@@ -45,10 +45,9 @@ public class LocationService : ILocationService
         var location = await _locations.GetByIdAsync(id);
         if (location is null) return null;
         
-        var now = DateTime.UtcNow;
         location.Code = dto.Code;
         location.Name = dto.Name;
-        location.Updated_At = now;
+        location.Updated_At = DateTime.UtcNow;
 
         _locations.Update(location);
         await _locations.SaveChangesAsync();

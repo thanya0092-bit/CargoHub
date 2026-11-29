@@ -40,6 +40,19 @@ public class ShipmentItemService : IShipmentItemService
         return ToDto(shipmentItem);
     }
 
+    public async Task<ShipmentItemDto?> UpdateAsync(int id, UpdateShipmentItemDto dto)
+    {
+        var shipmentItem = await _shipmentItems.GetByIdAsync(id);
+        if (shipmentItem is null) return null;
+
+        shipmentItem.Amount = dto.Amount;
+
+        _shipmentItems.Update(shipmentItem);
+        await _shipmentItems.SaveChangesAsync();
+
+        return ToDto(shipmentItem);
+    }
+
     public async Task<bool> DeleteAsync(int id)
     {
         var shipmentItem = await _shipmentItems.GetByIdAsync(id);

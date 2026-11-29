@@ -32,6 +32,13 @@ public class ShipmentsController : ControllerBase
         var created = await _shipments.CreateAsync(dto);
         return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
     }
+
+    [HttpPut("{id:int}")]
+    public async Task<ActionResult<ShipmentDto>> Update(int id, UpdateShipmentDto dto)
+    {
+        var updated = await _shipments.UpdateAsync(id, dto);
+        return updated is null ? NotFound() : Ok(updated);
+    }
     
 
     [HttpDelete("{id:int}")]
