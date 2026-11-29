@@ -27,3 +27,15 @@ public record CreateOrdersDto
     public int ShipToClientId { get; init; }
     public int BillToClientId { get; init; }
 }
+
+public record UpdateOrdersDto
+{
+    public int ClientId { get; init; }
+    public DateTime RequestDate { get; init; }
+    public string CustomerPoNumber { get; init; } = string.Empty;
+    public string OrderStatus { get; init; } = string.Empty;
+    public string? ShippingNotes { get; init; }
+    public int WarehouseId { get; init; }
+    public int ShipToClientId { get; init; }
+    public int BillToClientId { get; init; }
+}

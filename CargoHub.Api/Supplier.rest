@@ -22,5 +22,21 @@ Content-Type: application/json
   "Reference": "Coca Cola"
 }
 
+### Update a supplier
+PUT {{baseUrl}}/api/suppliers/3
+Content-Type: application/json
+
+{
+  "Name": "Jan Heijn Rotterdam",
+  "Address": "Kruispunt 1",
+  "City": "Rotterdam",
+  "ZipCode": "3011AA",
+  "Province": "Zuid-Holland",
+  "Country": "Netherlands",
+  "ContactName": "Jan Pieter",
+  "PhoneNumber": "1111111111",
+  "Reference": "Coca Cola"
+}
+
 ### Delete a supplier
 DELETE {{baseUrl}}/api/suppliers/4

@@ -53,6 +53,25 @@ public class SupplierService : ISupplierService
         return ToDto(supplier);
     }
 
+    public async Task<SupplierDto?> UpdateAsync(int id, UpdateSupplierDto dto)
+    {
+        var supplier = await _suppliers.GetByIdAsync(id);
+        if (supplier is null) return null;
+
+        supplier.Name = dto.Name;
+        supplier.Address = dto.Address;
+        supplier.City = dto.City;
+        supplier.ZipCode = dto.ZipCode;
+        supplier.Province = dto.Province;
+        supplier.Country = dto.Country;
+        supplier.ContactName = dto.ContactName;
+        supplier.PhoneNumber = dto.PhoneNumber;
+        supplier.Reference = dto.Reference;
+        supplier.UpdatedAt = DateTime.UtcNow;
+        await _suppliers.SaveChangesAsync();
+        return ToDto(supplier);
+    }
+
     public async Task<bool> DeleteAsync(int id)
     {
         var supplier = await _suppliers.GetByIdAsync(id);

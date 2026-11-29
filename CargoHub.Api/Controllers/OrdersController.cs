@@ -33,6 +33,13 @@ public class OrdersController : ControllerBase
         return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
     }
 
+    [HttpPut("{id:int}")]
+    public async Task<ActionResult<OrdersDto>> Update(int id, UpdateOrdersDto dto)
+    {
+        var updated = await _orders.UpdateAsync(id, dto);
+        return updated is null ? NotFound() : Ok(updated);
+    }
+
     [HttpDelete("{id:int}")]
     public async Task<ActionResult> Delete(int id)
     {

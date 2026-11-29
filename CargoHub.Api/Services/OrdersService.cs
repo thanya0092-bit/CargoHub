@@ -54,6 +54,24 @@ public class OrdersService : IOrdersService
         return ToDto(order);
     }
 
+    public async Task<OrdersDto?> UpdateAsync(int id, UpdateOrdersDto dto)
+    {
+        var order = await _orders.GetByIdAsync(id);
+        if (order is null) return null;
+
+        order.ClientId = dto.ClientId;
+        order.RequestDate = dto.RequestDate;
+        order.CustomerPoNumber = dto.CustomerPoNumber;
+        order.OrderStatus = dto.OrderStatus;
+        order.ShippingNotes = dto.ShippingNotes;
+        order.WarehouseId = dto.WarehouseId;
+        order.ShipToClientId = dto.ShipToClientId;
+        order.BillToClientId = dto.BillToClientId;
+        order.UpdatedAt = DateTime.UtcNow;
+        await _orders.SaveChangesAsync();
+        return ToDto(order);
+    }
+
     public async Task<bool> DeleteAsync(int id)
     {
         var order = await _orders.GetByIdAsync(id);
