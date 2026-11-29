@@ -16,3 +16,10 @@ public record CreateLocationDto
     public string Code {get; init; } = string.Empty;
     public string Name {get; init; } = string.Empty;
 }
+
+public record UpdateLocationDto
+{
+    public string Code {get; init; } = string.Empty;
+    public string Name {get; init; } = string.Empty;
+    public DateTime Updated_At {get; init; }
+}

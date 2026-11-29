@@ -33,6 +33,13 @@ public class LocationsController : ControllerBase
         return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
     }
 
+    [HttpPut("{id:int}")]
+    public async Task<ActionResult<LocationDto>> Update(int id, UpdateLocationDto dto)
+    {
+        var updated = await _locations.UpdateAsync(id, dto);
+        return updated is null ? NotFound() : Ok(updated);
+    }
+
     [HttpDelete("{id:int}")]
     public async Task<IActionResult> Delete(int id)
     {

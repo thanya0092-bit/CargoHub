@@ -40,6 +40,22 @@ public class LocationService : ILocationService
         return ToDto(location);
     }
 
+    public async Task<LocationDto?> UpdateAsync(int id, UpdateLocationDto dto)
+    {
+        var location = await _locations.GetByIdAsync(id);
+        if (location is null) return null;
+        
+        var now = DateTime.UtcNow;
+        location.Code = dto.Code;
+        location.Name = dto.Name;
+        location.Updated_At = now;
+
+        _locations.Update(location);
+        await _locations.SaveChangesAsync();
+        
+        return ToDto(location);
+    }
+
     public async Task<bool> DeleteAsync(int id)
     {
         var location = await _locations.GetByIdAsync(id);
