@@ -29,8 +29,8 @@ public class ShipmentItemService : IShipmentItemService
     {
         var shipmentItem = new ShipmentItem
         {
-            Shipment_Id = dto.Shipment_Id,
-            Item_Id = dto.Item_Id,
+            ShipmentId = dto.ShipmentId,
+            ItemId = dto.ItemId,
             Amount = dto.Amount
         };
 
@@ -67,8 +67,8 @@ public class ShipmentItemService : IShipmentItemService
     private static ShipmentItemDto ToDto(ShipmentItem shipmentItem) => new()
     {
         Id = shipmentItem.Id,
-        Shipment_Id = shipmentItem.Shipment_Id,
-        Item_Id = shipmentItem.Item_Id,
+        ShipmentId = shipmentItem.ShipmentId,
+        ItemId = shipmentItem.ItemId,
         Amount = shipmentItem.Amount
     };
 }

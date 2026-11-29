@@ -85,28 +85,28 @@ namespace CargoHub.Api.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
-                    b.Property<DateTime>("Created_At")
+                    b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
 
-                    b.Property<int>("Item_Id")
+                    b.Property<int>("ItemId")
                         .HasColumnType("integer");
 
-                    b.Property<int>("Location_Id")
+                    b.Property<int>("LocationId")
                         .HasColumnType("integer");
 
-                    b.Property<int>("Quantity_Allocate")
+                    b.Property<int>("QuantityAllocate")
                         .HasColumnType("integer");
 
-                    b.Property<int>("Quantity_Expected")
+                    b.Property<int>("QuantityExpected")
                         .HasColumnType("integer");
 
-                    b.Property<int>("Quantity_On_Hand")
+                    b.Property<int>("QuantityOnHand")
                         .HasColumnType("integer");
 
-                    b.Property<int>("Quantity_Ordered")
+                    b.Property<int>("QuantityOrdered")
                         .HasColumnType("integer");
 
-                    b.Property<DateTime>("Updated_At")
+                    b.Property<DateTime>("UpdatedAt")
                         .HasColumnType("timestamp with time zone");
 
                     b.HasKey("Id");
@@ -126,57 +126,57 @@ namespace CargoHub.Api.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<int>("Case_Size")
+                    b.Property<int>("CaseSize")
                         .HasColumnType("integer");
 
                     b.Property<string>("Code")
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<int>("Commodity_Code")
+                    b.Property<int>("CommodityCode")
                         .HasColumnType("integer");
 
-                    b.Property<DateTime>("Created_At")
+                    b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
 
                     b.Property<string>("Description")
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<int>("Item_Group_Id")
+                    b.Property<int>("ItemGroupId")
                         .HasColumnType("integer");
 
-                    b.Property<int>("Item_Line_Id")
+                    b.Property<int>("ItemLineId")
                         .HasColumnType("integer");
 
-                    b.Property<int>("Item_Type_Id")
+                    b.Property<int>("ItemTypeId")
                         .HasColumnType("integer");
 
-                    b.Property<int>("Min_Purchase_Qty")
+                    b.Property<int>("MinPurchaseQty")
                         .HasColumnType("integer");
 
-                    b.Property<string>("Model_Number")
+                    b.Property<string>("ModelNumber")
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<int>("Order_Multiple")
+                    b.Property<int>("OrderMultiple")
                         .HasColumnType("integer");
 
-                    b.Property<string>("Packaging_Type")
+                    b.Property<string>("PackagingType")
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<int>("Supplier_Id")
+                    b.Property<int>("SupplierId")
                         .HasColumnType("integer");
 
-                    b.Property<string>("Supplier_Sku")
+                    b.Property<string>("SupplierSku")
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<int>("Unit_Weight")
+                    b.Property<int>("UnitWeight")
                         .HasColumnType("integer");
 
-                    b.Property<DateTime>("Updated_At")
+                    b.Property<DateTime>("UpdatedAt")
                         .HasColumnType("timestamp with time zone");
 
                     b.HasKey("Id");
@@ -192,7 +192,7 @@ namespace CargoHub.Api.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
-                    b.Property<DateTime>("Created_At")
+                    b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
 
                     b.Property<string>("Description")
@@ -203,7 +203,7 @@ namespace CargoHub.Api.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<DateTime>("Updated_At")
+                    b.Property<DateTime>("UpdatedAt")
                         .HasColumnType("timestamp with time zone");
 
                     b.HasKey("Id");
@@ -219,7 +219,7 @@ namespace CargoHub.Api.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
-                    b.Property<DateTime>("Created_At")
+                    b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
 
                     b.Property<string>("Description")
@@ -230,7 +230,7 @@ namespace CargoHub.Api.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<DateTime>("Updated_At")
+                    b.Property<DateTime>("UpdatedAt")
                         .HasColumnType("timestamp with time zone");
 
                     b.HasKey("Id");
@@ -250,17 +250,17 @@ namespace CargoHub.Api.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<DateTime>("Created_At")
+                    b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
 
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<DateTime>("Updated_At")
+                    b.Property<DateTime>("UpdatedAt")
                         .HasColumnType("timestamp with time zone");
 
-                    b.Property<int>("Warehouse_Id")
+                    b.Property<int>("WarehouseId")
                         .HasColumnType("integer");
 
                     b.HasKey("Id");
@@ -353,37 +353,37 @@ namespace CargoHub.Api.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
-                    b.Property<string>("Carrier_Name")
+                    b.Property<string>("CarrierName")
                         .HasColumnType("text");
 
-                    b.Property<DateTime>("Created_At")
+                    b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
 
-                    b.Property<int>("Order_Id")
+                    b.Property<int>("OrderId")
                         .HasColumnType("integer");
 
-                    b.Property<string>("Payment_Type")
+                    b.Property<string>("PaymentType")
                         .HasColumnType("text");
 
                     b.Property<string>("Reference")
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<DateTime>("Shipment_Date")
+                    b.Property<DateTime>("ShipmentDate")
                         .HasColumnType("timestamp with time zone");
 
-                    b.Property<string>("Shipment_Status")
+                    b.Property<string>("ShipmentStatus")
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<string>("Shipment_Type")
+                    b.Property<string>("ShipmentType")
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<string>("Shipping_Method")
+                    b.Property<string>("ShippingMethod")
                         .HasColumnType("text");
 
-                    b.Property<DateTime>("Updated_At")
+                    b.Property<DateTime>("UpdatedAt")
                         .HasColumnType("timestamp with time zone");
 
                     b.HasKey("Id");
@@ -402,10 +402,10 @@ namespace CargoHub.Api.Migrations
                     b.Property<int>("Amount")
                         .HasColumnType("integer");
 
-                    b.Property<int>("Item_Id")
+                    b.Property<int>("ItemId")
                         .HasColumnType("integer");
 
-                    b.Property<int>("Shipment_Id")
+                    b.Property<int>("ShipmentId")
                         .HasColumnType("integer");
 
                     b.HasKey("Id");
@@ -492,15 +492,15 @@ namespace CargoHub.Api.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<string>("Contact_Email")
+                    b.Property<string>("ContactEmail")
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<string>("Contact_Name")
+                    b.Property<string>("ContactName")
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<string>("Contact_Phone")
+                    b.Property<string>("ContactPhone")
                         .IsRequired()
                         .HasColumnType("text");
 
@@ -508,7 +508,7 @@ namespace CargoHub.Api.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<DateTime>("Created_At")
+                    b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
 
                     b.Property<string>("Name")
@@ -519,7 +519,7 @@ namespace CargoHub.Api.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<DateTime>("Updated_At")
+                    b.Property<DateTime>("UpdatedAt")
                         .HasColumnType("timestamp with time zone");
 
                     b.Property<string>("Zip_Code")

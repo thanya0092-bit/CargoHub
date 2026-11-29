@@ -3,20 +3,20 @@ namespace CargoHub.Api.Dtos;
 public record InventoryDto
 {
     public int Id { get; init; }
-    public int Item_Id {get; init; }
-    public int Location_Id {get; init; }
-    public int Quantity_On_Hand {get; init; }
-    public int Quantity_Expected {get; init; }
-    public int Quantity_Ordered { get; init; }
-    public int Quantity_Allocate { get; init;}
-    public DateTime Created_At { get; init; }
-    public DateTime Updated_At { get; init; }
+    public int ItemId {get; init; }
+    public int LocationId {get; init; }
+    public int QuantityOnHand {get; init; }
+    public int QuantityExpected {get; init; }
+    public int QuantityOrdered { get; init; }
+    public int QuantityAllocate { get; init;}
+    public DateTime CreatedAt { get; init; }
+    public DateTime UpdatedAt { get; init; }
 }
 
 public record CreateInventoryDto
 {
-    public int Item_Id {get; init; }
-    public int Location_Id {get; init; }
-    public int Quantity_On_Hand {get; init; }
-    public int Quantity_Expected {get; init; }
+    public int ItemId {get; init; }
+    public int LocationId {get; init; }
+    public int QuantityOnHand {get; init; }
+    public int QuantityExpected {get; init; }
 }
