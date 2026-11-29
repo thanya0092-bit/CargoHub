@@ -30,11 +30,11 @@ public class InventoryService : IInventoryService
         var now = DateTime.UtcNow;
         var inventory = new Inventory
         {
-            Item_Id = dto.Item_Id,
-            Location_Id = dto.Location_Id,
-            Quantity_On_Hand = dto.Quantity_On_Hand,
-            Quantity_Expected = dto.Quantity_Expected,
-            Updated_At = now
+            ItemId = dto.ItemId,
+            LocationId = dto.LocationId,
+            QuantityOnHand = dto.QuantityOnHand,
+            QuantityExpected = dto.QuantityExpected,
+            UpdatedAt = now
         };
 
         _inventories.Add(inventory);
@@ -57,12 +57,12 @@ public class InventoryService : IInventoryService
     private static InventoryDto ToDto(Inventory inventory) => new()
     {
         Id = inventory.Id,
-        Item_Id = inventory.Item_Id,
-        Quantity_On_Hand = inventory.Quantity_On_Hand,
-        Quantity_Expected = inventory.Quantity_Expected,
-        Quantity_Ordered = inventory.Quantity_Ordered,
-        Quantity_Allocate = inventory.Quantity_Allocate,
-        Created_At = inventory.Created_At,
-        Updated_At = inventory.Updated_At
+        ItemId = inventory.ItemId,
+        QuantityOnHand = inventory.QuantityOnHand,
+        QuantityExpected = inventory.QuantityExpected,
+        QuantityOrdered = inventory.QuantityOrdered,
+        QuantityAllocate = inventory.QuantityAllocate,
+        CreatedAt = inventory.CreatedAt,
+        UpdatedAt = inventory.UpdatedAt
     };
 }

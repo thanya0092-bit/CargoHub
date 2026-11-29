@@ -29,7 +29,7 @@ public class LocationService : ILocationService
     {
         var location = new Location
         {
-            Warehouse_Id = dto.Warehouse_Id,
+            WarehouseId = dto.WarehouseId,
             Code = dto.Code,
             Name = dto.Name
         };
@@ -37,6 +37,21 @@ public class LocationService : ILocationService
         _locations.Add(location);
         await _locations.SaveChangesAsync();
 
+        return ToDto(location);
+    }
+
+    public async Task<LocationDto?> UpdateAsync(int id, UpdateLocationDto dto)
+    {
+        var location = await _locations.GetByIdAsync(id);
+        if (location is null) return null;
+        
+        location.Code = dto.Code;
+        location.Name = dto.Name;
+        location.UpdatedAt = DateTime.UtcNow;
+
+        _locations.Update(location);
+        await _locations.SaveChangesAsync();
+        
         return ToDto(location);
     }
 
@@ -54,10 +69,10 @@ public class LocationService : ILocationService
     private static LocationDto ToDto(Location location) => new()
     {
         Id = location.Id,
-        Warehouse_Id = location.Warehouse_Id,
+        WarehouseId = location.WarehouseId,
         Code = location.Code,
         Name = location.Name,
-        Created_At = location.Created_At,
-        Updated_At = location.Updated_At
+        CreatedAt = location.CreatedAt,
+        UpdatedAt = location.UpdatedAt
     };
 }

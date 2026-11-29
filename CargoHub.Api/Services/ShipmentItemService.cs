@@ -29,12 +29,25 @@ public class ShipmentItemService : IShipmentItemService
     {
         var shipmentItem = new ShipmentItem
         {
-            Shipment_Id = dto.Shipment_Id,
-            Item_Id = dto.Item_Id,
+            ShipmentId = dto.ShipmentId,
+            ItemId = dto.ItemId,
             Amount = dto.Amount
         };
 
         _shipmentItems.Add(shipmentItem);
+        await _shipmentItems.SaveChangesAsync();
+
+        return ToDto(shipmentItem);
+    }
+
+    public async Task<ShipmentItemDto?> UpdateAsync(int id, UpdateShipmentItemDto dto)
+    {
+        var shipmentItem = await _shipmentItems.GetByIdAsync(id);
+        if (shipmentItem is null) return null;
+
+        shipmentItem.Amount = dto.Amount;
+
+        _shipmentItems.Update(shipmentItem);
         await _shipmentItems.SaveChangesAsync();
 
         return ToDto(shipmentItem);
@@ -54,8 +67,8 @@ public class ShipmentItemService : IShipmentItemService
     private static ShipmentItemDto ToDto(ShipmentItem shipmentItem) => new()
     {
         Id = shipmentItem.Id,
-        Shipment_Id = shipmentItem.Shipment_Id,
-        Item_Id = shipmentItem.Item_Id,
+        ShipmentId = shipmentItem.ShipmentId,
+        ItemId = shipmentItem.ItemId,
         Amount = shipmentItem.Amount
     };
 }

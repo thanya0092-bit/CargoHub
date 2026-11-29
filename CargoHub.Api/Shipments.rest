@@ -19,5 +19,18 @@ Content-Type: application/json
     "Payment_Type": "Prepaid"
 }
 
+### Update a shipment item
+PUT {{baseUrl}}/api/shipments/4
+Content-Type: application/json
+
+{
+    "Shipment_Date": "2024-06-02T00:00:00Z",
+    "Shipment_Type": "Express",
+    "Shipment_Status": "In Transit",
+    "Carrier_Name": "UPS",
+    "Shipping_Method": "Air",
+    "Payment_Type": "Collect"
+}
+
 ### Delete a shipment item
 DELETE {{baseUrl}}/api/shipments/2

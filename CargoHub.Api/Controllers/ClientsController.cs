@@ -25,4 +25,25 @@ public class ClientsController : ControllerBase
         var client = await _clients.GetByIdAsync(id);
         return client is null ? NotFound() : Ok(client);
     }
+
+    [HttpPost]
+    public async Task<ActionResult<ClientDto>> Create(CreateClientDto dto)
+    {
+        var created = await _clients.CreateAsync(dto);
+        return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
+    }
+
+    [HttpPut("{id:int}")]
+    public async Task<ActionResult<ClientDto>> Update(int id, UpdateClientDto dto)
+    {
+        var updated = await _clients.UpdateAsync(id, dto);
+        return updated is null ? NotFound() : Ok(updated);
+    }
+
+    [HttpDelete("{id:int}")]
+    public async Task<ActionResult> Delete(int id)
+    {
+        var deleted = await _clients.DeleteAsync(id);
+        return deleted ? NoContent() : NotFound();
+    }
 }

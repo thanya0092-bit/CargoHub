@@ -16,6 +16,15 @@ Content-Type: application/json
   "Name": "Location 1"
 }
 
+### Update a locations
+PUT {{baseUrl}}/api/locations/4
+Content-Type: application/json
+
+{
+  "Code": "456 Oak",
+  "Name": "Location 2"
+}
+
 ### Delete a locations
 DELETE {{baseUrl}}/api/locations/3
 

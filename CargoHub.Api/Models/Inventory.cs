@@ -5,13 +5,13 @@ namespace CargoHub.Api.Models;
 public class Inventory : IEntity
 {
     public int Id {get; set; }
-    public int Item_Id {get; set; }
-    public int Location_Id {get; set; }
-    public int Quantity_On_Hand {get; set; }
-    public int Quantity_Expected {get; set; }
-    public int Quantity_Ordered { get; set; }
-    public int Quantity_Allocate { get; set;}
-    public DateTime Created_At { get; set; }
-    public DateTime Updated_At { get; set; }
+    public int ItemId {get; set; }
+    public int LocationId {get; set; }
+    public int QuantityOnHand {get; set; }
+    public int QuantityExpected {get; set; }
+    public int QuantityOrdered { get; set; }
+    public int QuantityAllocate { get; set;}
+    public DateTime CreatedAt { get; set; }
+    public DateTime UpdatedAt { get; set; }
 }
 

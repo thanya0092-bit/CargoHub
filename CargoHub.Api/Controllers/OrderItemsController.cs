@@ -6,11 +6,11 @@ namespace CargoHub.Api.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
-public class OrderItemController : ControllerBase
+public class OrderItemsController : ControllerBase
 {
     private readonly IOrderItemService _orderItems;
 
-    public OrderItemController(IOrderItemService orderItems)
+    public OrderItemsController(IOrderItemService orderItems)
     {
         _orderItems = orderItems;
     }
@@ -25,7 +25,7 @@ public class OrderItemController : ControllerBase
         var orderItem = await _orderItems.GetByIdAsync(id);
         return orderItem is null ? NotFound() : Ok(orderItem);
     }
-    
+
     [HttpPost]
     public async Task<ActionResult<OrderItemDto>> Create(CreateOrderItemDto dto)
     {
@@ -34,7 +34,7 @@ public class OrderItemController : ControllerBase
     }
 
     [HttpDelete("{id:int}")]
-    public async Task<IActionResult> Delete(int id)
+    public async Task<ActionResult> Delete(int id)
     {
         var deleted = await _orderItems.DeleteAsync(id);
         return deleted ? NoContent() : NotFound();
