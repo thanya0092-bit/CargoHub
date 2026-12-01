@@ -29,10 +29,10 @@ public class TransferService : ITransferService
     {
         Id = transfer.Id,
         Reference = transfer.Reference,
-        From_Location_Id = transfer.From_Location_Id,
-        To_Location_Id = transfer.To_Location_Id,
-        Transfer_Status = transfer.Transfer_Status,
-        Created_At = transfer.Created_At,
-        Updated_At = transfer.Updated_At
+        FromLocationId = transfer.FromLocationId,
+        ToLocationId = transfer.ToLocationId,
+        TransferStatus = transfer.TransferStatus,
+        CreatedAt = transfer.CreatedAt,
+        UpdatedAt = transfer.UpdatedAt
     };
 }

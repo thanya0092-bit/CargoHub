@@ -30,7 +30,7 @@ public class ItemTypeService : IItemTypeService
         Id = itemType.Id,
         Name = itemType.Name,
         Description = itemType.Description,
-        Created_At = itemType.Created_At,
-        Updated_At = itemType.Updated_At
+        CreatedAt = itemType.CreatedAt,
+        UpdatedAt = itemType.UpdatedAt
     };
 }
