@@ -19,6 +19,7 @@ public record CreateLocationDto
 
 public record UpdateLocationDto
 {
+    public int WarehouseId {get; init; }
     public string Code {get; init; } = string.Empty;
     public string Name {get; init; } = string.Empty;
 }

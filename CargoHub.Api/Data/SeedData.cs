@@ -91,10 +91,25 @@ public static class SeedData
         //Location
         if (!await context.Locations.AnyAsync())
         {
+            var warehouse = new Warehouse
+                {
+                    Code = "VGH-AMB",
+                    Name = "Jumbo DC Veghel Ambient",
+                    Address = "De Amert 409",
+                    City = "Veghel",
+                    Zip_Code = "5462 GH",
+                    Province = "Noord-Brabant",
+                    Country = "Netherlands",
+                    ContactName = "Ali Schellekens",
+                    ContactPhone = "(032) 1819600",
+                    ContactEmail = "vgh-amb@jumbo-logistiek.nl",
+                    CreatedAt = new DateTime(2024, 6, 21, 22, 43, 23, DateTimeKind.Utc),
+                    UpdatedAt = new DateTime(2024, 6, 23, 4, 51, 45, DateTimeKind.Utc)
+                };
             context.Locations.AddRange(
                 new Location
                 {
-                    WarehouseId = 1,
+                    Warehouse = warehouse,
                     Code = "VGH-AMB-B12-R6-B7",
                     Name = "Zone B Aisle 12 Rack 6 Bin 7",
                     CreatedAt =  new DateTime(2024, 12, 8, 10, 37, 19, DateTimeKind.Utc),
