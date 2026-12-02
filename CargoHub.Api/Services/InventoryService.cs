@@ -1,4 +1,5 @@
 using CargoHub.Api.Dtos;
+using CargoHub.Api.Exceptions;
 using CargoHub.Api.Models;
 using CargoHub.Api.Repositories;
 
@@ -7,10 +8,14 @@ namespace CargoHub.Api.Services;
 public class InventoryService : IInventoryService
 {
     private readonly IRepository<Inventory> _inventories;
+    private readonly IRepository<Item> _items;
+    private readonly IRepository<Location> _locations;
 
-    public InventoryService(IRepository<Inventory> inventories)
+    public InventoryService(IRepository<Inventory> inventories, IRepository<Item> items, IRepository<Location> locations)
     {
         _inventories = inventories;
+        _items = items;
+        _locations = locations;
     }
 
     public async Task<List<InventoryDto>> GetAllAsync()
@@ -27,6 +32,16 @@ public class InventoryService : IInventoryService
 
     public async Task<InventoryDto> CreateAsync(CreateInventoryDto dto)
     {
+        var item = await _items.GetByIdAsync(dto.ItemId);
+        if (item is null)
+        {
+            throw new BadRequestException($"There is no item with id {dto.ItemId}");
+        }
+        var location = await _locations.GetByIdAsync(dto.LocationId);
+        if (location is null)
+        {
+            throw new BadRequestException($"There is no location with id {dto.LocationId}");
+        }
         var now = DateTime.UtcNow;
         var inventory = new Inventory
         {
@@ -46,6 +61,16 @@ public class InventoryService : IInventoryService
 
     public async Task<InventoryDto?> UpdateAsync(int id, UpdateInventoryDto dto)
     {
+        var item = await _items.GetByIdAsync(dto.ItemId);
+        if (item is null)
+        {
+            throw new BadRequestException($"There is no item with id {dto.ItemId}");
+        }
+        var location = await _locations.GetByIdAsync(dto.LocationId);
+        if (location is null)
+        {
+            throw new BadRequestException($"There is no location with id {dto.LocationId}");
+        }
         var inventory = await _inventories.GetByIdAsync(id);
         if (inventory is null) return null;
 

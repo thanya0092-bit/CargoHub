@@ -1,3 +1,4 @@
+using CargoHub.Api;
 using CargoHub.Api.Data;
 using CargoHub.Api.Repositories;
 using CargoHub.Api.Services;
@@ -28,8 +29,11 @@ builder.Services.AddScoped<IOrderItemService, OrderItemService>();
 
 
 builder.Services.AddControllers();
+builder.Services.AddProblemDetails();
+builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 
 var app = builder.Build();
+app.UseExceptionHandler();
 
 
 await SeedData.InitializeAsync(app);
