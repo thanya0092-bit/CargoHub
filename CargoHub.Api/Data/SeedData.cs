@@ -35,35 +35,35 @@ public static class SeedData
         }
 
         //Inventory
-        if (!await context.Inventories.AnyAsync())
-        {
-            context.Inventories.AddRange(
-                new Inventory
-                {
-                    ItemId = 10,
-                    LocationId = 9,
-                    QuantityOnHand = 1000,
-                    QuantityExpected = 100,
-                    QuantityOrdered = 500,
-                    QuantityAllocate = 100,
-                    CreatedAt = DateTime.UtcNow,
-                    UpdatedAt = DateTime.UtcNow
-                },
-                new Inventory
-                {
-                    ItemId = 99,
-                    LocationId = 9,
-                    QuantityOnHand = 2000,
-                    QuantityExpected = 100,
-                    QuantityOrdered = 500,
-                    QuantityAllocate = 100,
-                    CreatedAt = DateTime.UtcNow,
-                    UpdatedAt = DateTime.UtcNow
-                }
-            );
+        // if (!await context.Inventories.AnyAsync())
+        // {
+        //     context.Inventories.AddRange(
+        //         new Inventory
+        //         {
+        //             ItemId = 10,
+        //             LocationId = 9,
+        //             QuantityOnHand = 1000,
+        //             QuantityExpected = 100,
+        //             QuantityOrdered = 500,
+        //             QuantityAllocate = 100,
+        //             CreatedAt = DateTime.UtcNow,
+        //             UpdatedAt = DateTime.UtcNow
+        //         },
+        //         new Inventory
+        //         {
+        //             ItemId = 99,
+        //             LocationId = 9,
+        //             QuantityOnHand = 2000,
+        //             QuantityExpected = 100,
+        //             QuantityOrdered = 500,
+        //             QuantityAllocate = 100,
+        //             CreatedAt = DateTime.UtcNow,
+        //             UpdatedAt = DateTime.UtcNow
+        //         }
+        //     );
 
-            await context.SaveChangesAsync();
-        }
+        //     await context.SaveChangesAsync();
+        // }
 
         // Shipment
         if (!await context.Shipments.AnyAsync())

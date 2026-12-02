@@ -8,7 +8,7 @@ public class Item : IEntity
     public string Barcode { get; set; } = string.Empty;
     public string ModelNumber { get; set; } = string.Empty;
     public int CommodityCode { get; set; }
-    public int UnitWeight { get; set; }
+    public decimal UnitWeight { get; set; }
     public int ItemLineId { get; set; }
     public int ItemGroupId { get; set; }
     public int ItemTypeId { get; set; }

@@ -10,7 +10,7 @@ public class Inventory : IEntity
     public int QuantityOnHand {get; set; }
     public int QuantityExpected {get; set; }
     public int QuantityOrdered { get; set; }
-    public int QuantityAllocate { get; set;}
+    public int QuantityAllocated { get; set;}
     public DateTime CreatedAt { get; set; }
     public DateTime UpdatedAt { get; set; }
 }

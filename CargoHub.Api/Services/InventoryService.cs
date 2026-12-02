@@ -61,7 +61,7 @@ public class InventoryService : IInventoryService
         QuantityOnHand = inventory.QuantityOnHand,
         QuantityExpected = inventory.QuantityExpected,
         QuantityOrdered = inventory.QuantityOrdered,
-        QuantityAllocate = inventory.QuantityAllocate,
+        QuantityAllocated = inventory.QuantityAllocated,
         CreatedAt = inventory.CreatedAt,
         UpdatedAt = inventory.UpdatedAt
     };

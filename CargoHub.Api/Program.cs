@@ -32,8 +32,13 @@ builder.Services.AddControllers();
 var app = builder.Build();
 
 
-await SeedData.InitializeAsync(app);
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    await JsonSeeder.SeedAllAsync(db);
+}
 
+await SeedData.InitializeAsync(app);
 
 app.MapControllers();
 
