@@ -94,7 +94,7 @@ namespace CargoHub.Api.Migrations
                     b.Property<int>("LocationId")
                         .HasColumnType("integer");
 
-                    b.Property<int>("QuantityAllocate")
+                    b.Property<int>("QuantityAllocated")
                         .HasColumnType("integer");
 
                     b.Property<int>("QuantityExpected")

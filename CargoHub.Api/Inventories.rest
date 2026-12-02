@@ -45,5 +45,18 @@ Content-Type: application/json
   "QuantityAllocated": 1000
 }
 
+### Update a inventories
+PUT {{baseUrl}}/api/inventories/1
+Content-Type: application/json
+
+{
+  "ItemId": 1,
+  "LocationId": 3,
+  "QuantityOnHand": 6000,
+  "QuantityExpected":1500,
+  "QuantityOrdered": 2500,
+  "QuantityAllocated": 1200
+}
+
 ### Delete a inventories
 DELETE {{baseUrl}}/api/inventories/1

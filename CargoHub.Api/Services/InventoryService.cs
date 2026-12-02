@@ -34,10 +34,30 @@ public class InventoryService : IInventoryService
             LocationId = dto.LocationId,
             QuantityOnHand = dto.QuantityOnHand,
             QuantityExpected = dto.QuantityExpected,
+            CreatedAt = now,
             UpdatedAt = now
         };
 
         _inventories.Add(inventory);
+        await _inventories.SaveChangesAsync();
+
+        return ToDto(inventory);
+    }
+
+    public async Task<InventoryDto?> UpdateAsync(int id, UpdateInventoryDto dto)
+    {
+        var inventory = await _inventories.GetByIdAsync(id);
+        if (inventory is null) return null;
+
+        inventory.ItemId = dto.ItemId;
+        inventory.LocationId = dto.LocationId;
+        inventory.QuantityOnHand = dto.QuantityOnHand;
+        inventory.QuantityExpected = dto.QuantityExpected;
+        inventory.QuantityOrdered = dto.QuantityOrdered;
+        inventory.QuantityAllocated = dto.QuantityAllocated;
+        inventory.UpdatedAt = DateTime.UtcNow;
+
+        _inventories.Update(inventory);
         await _inventories.SaveChangesAsync();
 
         return ToDto(inventory);
@@ -58,10 +78,11 @@ public class InventoryService : IInventoryService
     {
         Id = inventory.Id,
         ItemId = inventory.ItemId,
+        LocationId = inventory.LocationId,
         QuantityOnHand = inventory.QuantityOnHand,
         QuantityExpected = inventory.QuantityExpected,
         QuantityOrdered = inventory.QuantityOrdered,
-        QuantityAllocate = inventory.QuantityAllocate,
+        QuantityAllocated = inventory.QuantityAllocated,
         CreatedAt = inventory.CreatedAt,
         UpdatedAt = inventory.UpdatedAt
     };

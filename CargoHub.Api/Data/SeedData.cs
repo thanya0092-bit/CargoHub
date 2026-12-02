@@ -83,7 +83,7 @@ public static class SeedData
                     QuantityOnHand = 1000,
                     QuantityExpected = 100,
                     QuantityOrdered = 500,
-                    QuantityAllocate = 100,
+                    QuantityAllocated = 100,
                     CreatedAt = DateTime.UtcNow,
                     UpdatedAt = DateTime.UtcNow
                 };
@@ -94,7 +94,7 @@ public static class SeedData
                     QuantityOnHand = 2000,
                     QuantityExpected = 100,
                     QuantityOrdered = 500,
-                    QuantityAllocate = 100,
+                    QuantityAllocated = 100,
                     CreatedAt = DateTime.UtcNow,
                     UpdatedAt = DateTime.UtcNow
                 };
