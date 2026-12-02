@@ -16,16 +16,6 @@ public record ItemDto
     public string SupplierSku { get; set; } = string.Empty;
     public DateTime CreatedAt { get; set; }
     public DateTime UpdatedAt { get; set; }
-
-    public int ItemLineId { get; set; }
-    public int ItemGroupId { get; set; }
-    public int ItemTypeId { get; set; }
-    public int SupplierId { get; set; }
-
-    public ItemLineDto ItemLine { get; set; } = null!;
-    public ItemGroupDto ItemGroup { get; set; } = null!;
-    public ItemTypeDto ItemType { get; set; } = null!;
-    public SupplierDto Supplier { get; set; } = null!;
 }
 
 public record CreateItemDto

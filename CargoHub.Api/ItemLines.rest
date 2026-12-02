@@ -4,4 +4,31 @@
 GET {{baseUrl}}/api/ItemLines
 
 ### Get one ItemLine
-GET {{baseUrl}}/api/ItemLines/1
+GET {{baseUrl}}/api/ItemLines/999
+
+### Create an ItemLine
+POST {{baseUrl}}/api/itemlines
+Content-Type: application/json
+
+{
+    "name": "Bier en wijn",
+    "description": "Jumbo assortment line: Bier en wijn"
+}
+
+### Get created
+GET {{baseUrl}}/api/itemlines/1
+
+### Update itemline
+PUT {{baseUrl}}/api/itemlines/1
+Content-Type: application/json
+
+{
+    "name": "Updated Bier en wijn",
+    "description": "Updated Jumbo assortment line: Bier en wijn"
+}
+
+### Get updated
+GET {{baseUrl}}/api/itemlines/1
+
+### Delete an itemline
+DELETE {{baseUrl}}/api/itemlines/1

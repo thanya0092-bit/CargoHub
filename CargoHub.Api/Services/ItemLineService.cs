@@ -25,6 +25,51 @@ public class ItemLineService : IItemLineService
         return itemLine is null ? null : ToDto(itemLine);
     }
 
+    public async Task<ItemLineDto> CreateAsync(CreateItemLineDto dto)
+    {
+        var itemLine = new ItemLine
+        {
+            Name = dto.Name,
+            Description = dto.Description
+        };
+
+        _itemLines.Add(itemLine);
+        await _itemLines.SaveChangesAsync();
+
+        return ToDto(itemLine);
+    }
+
+    public async Task<ItemLineDto?> UpdateAsync(int id, UpdateItemLineDto dto)
+    {
+        var itemLine = await _itemLines.GetByIdAsync(id);
+
+        if (itemLine is null)
+            return null;
+
+        itemLine.Name = dto.Name;
+        itemLine.Description = dto.Description;
+
+        itemLine.UpdatedAt = DateTime.UtcNow;
+
+        _itemLines.Update(itemLine);
+        await _itemLines.SaveChangesAsync();
+
+        return await GetByIdAsync(id);
+    }
+
+    public async Task<bool> DeleteAsync(int id)
+    {
+        var itemLine = await _itemLines.GetByIdAsync(id);
+
+        if (itemLine is null)
+            return false;
+
+        _itemLines.Delete(itemLine);
+        await _itemLines.SaveChangesAsync();
+
+        return true;
+    }
+
     private static ItemLineDto ToDto(ItemLine itemLine) => new()
     {
         Id = itemLine.Id,

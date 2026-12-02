@@ -44,7 +44,7 @@ public class ItemService : IItemService
             PackagingType = dto.PackagingType,
             OrderMultiple = dto.OrderMultiple,
             SupplierId = dto.SupplierId,
-            SupplierSku = dto.SupplierSku,
+            SupplierSku = dto.SupplierSku
         };
 
         _items.Add(item);
@@ -79,6 +79,7 @@ public class ItemService : IItemService
 
         item.UpdatedAt = DateTime.UtcNow;
 
+        _items.Update(item);
         await _items.SaveChangesAsync();
 
         return await GetByIdAsync(id);
@@ -106,14 +107,10 @@ public class ItemService : IItemService
         ModelNumber = item.ModelNumber,
         CommodityCode = item.CommodityCode,
         UnitWeight = item.UnitWeight,
-        ItemLineId = item.ItemLineId,
-        ItemGroupId = item.ItemGroupId,
-        ItemTypeId = item.ItemTypeId,
         MinPurchaseQty = item.MinPurchaseQty,
         CaseSize = item.CaseSize,
         PackagingType = item.PackagingType,
         OrderMultiple = item.OrderMultiple,
-        SupplierId = item.SupplierId,
         SupplierSku = item.SupplierSku,
         CreatedAt = item.CreatedAt,
         UpdatedAt = item.UpdatedAt

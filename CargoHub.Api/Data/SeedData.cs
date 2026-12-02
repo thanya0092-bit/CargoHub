@@ -323,7 +323,7 @@ public static class SeedData
             context.ItemLines.AddRange(
                 new ItemLine
                 {
-                    Id = 1,
+                    Id = 999,
                     Name = "Aardappelen, groente en fruit",
                     Description = "Jumbo assortment line: Aardappelen, groente en fruit",
                     CreatedAt = new DateTime(2025, 8, 1, 15, 30, 26, DateTimeKind.Utc),
@@ -340,7 +340,7 @@ public static class SeedData
             context.ItemGroups.AddRange(
                 new ItemGroup
                 {
-                    Id = 1,
+                    Id = 999,
                     Name = "Vers",
                     Description = "Temperature/handling regime: Vers",
                     CreatedAt = new DateTime(2025, 8, 1, 15, 30, 26, DateTimeKind.Utc),
