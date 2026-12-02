@@ -11,7 +11,7 @@ POST {{baseUrl}}/api/orders
 Content-Type: application/json
 
 {
-  "ClientId": 1,
+  "ClientId": 2,
   "RequestDate": "2025-10-02T21:47:34Z",
   "CustomerPoNumber": "PO-256238",
   "OrderStatus": "Waiting",
