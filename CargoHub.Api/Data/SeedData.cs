@@ -9,6 +9,29 @@ public static class SeedData
     {
         using var scope = app.Services.CreateScope();
         var context = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+
+        // Items
+        var item1 = new Item
+                {
+                    Code = "ITM-000001",
+                    Description = "Jumbo Summer Sprinkles IJsjes 6 Stuks",
+                    Barcode = "4313291212776",
+                    ModelNumber = "VS-10414",
+                    CommodityCode = 6268604,
+                    UnitWeight = 5,
+                    ItemLineId = 5,
+                    ItemGroupId = 3,
+                    ItemTypeId = 2,
+                    MinPurchaseQty = 24,
+                    CaseSize = 6,
+                    PackagingType = "Case",
+                    OrderMultiple = 1,
+                    SupplierId = 17,
+                    SupplierSku = "SKU-9642297",
+                    CreatedAt = DateTime.UtcNow,
+                    UpdatedAt = DateTime.UtcNow
+                };
+
         // warehouses
         var warehouse1 = new Warehouse
                 {
@@ -25,11 +48,38 @@ public static class SeedData
                     CreatedAt = new DateTime(2024, 6, 21, 22, 43, 23, DateTimeKind.Utc),
                     UpdatedAt = new DateTime(2024, 6, 23, 4, 51, 45, DateTimeKind.Utc)
                 };
+
+        // Locations
+        var location1 = new Location
+                {
+                    Warehouse = warehouse1,
+                    Code = "LOC-000001",
+                    Name = "Location 1",
+                    CreatedAt = DateTime.UtcNow,
+                    UpdatedAt = DateTime.UtcNow
+                };
+        var location2 = new Location
+                {
+                    Warehouse = warehouse1,
+                    Code = "LOC-000002",
+                    Name = "Location 2",
+                    CreatedAt = DateTime.UtcNow,
+                    UpdatedAt = DateTime.UtcNow
+                };
+        var location3 = new Location
+                {
+                    Warehouse = warehouse1,
+                    Code = "LOC-000003",
+                    Name = "Location 3",
+                    CreatedAt = DateTime.UtcNow,
+                    UpdatedAt = DateTime.UtcNow
+                };
+
         // Inventories
         var inventory1 = new Inventory
                 {
-                    ItemId = 10,
-                    LocationId = 9,
+                    Item = item1,
+                    Location = location1,
                     QuantityOnHand = 1000,
                     QuantityExpected = 100,
                     QuantityOrdered = 500,
@@ -39,21 +89,12 @@ public static class SeedData
                 };
         var inventory2 = new Inventory
                 {
-                    ItemId = 99,
-                    LocationId = 9,
+                    Item = item1,
+                    Location = location2,
                     QuantityOnHand = 2000,
                     QuantityExpected = 100,
                     QuantityOrdered = 500,
                     QuantityAllocate = 100,
-                    CreatedAt = DateTime.UtcNow,
-                    UpdatedAt = DateTime.UtcNow
-                };
-        // Locations
-        var Location1 = new Location
-                {
-                    Warehouse = warehouse1,
-                    Code = "LOC-000001",
-                    Name = "Location 1",
                     CreatedAt = DateTime.UtcNow,
                     UpdatedAt = DateTime.UtcNow
                 };
@@ -146,13 +187,14 @@ public static class SeedData
                     CreatedAt = DateTime.UtcNow,
                     UpdatedAt = DateTime.UtcNow
                 };
-        // Shipment Items
+        /// Shipment Items
         var ShipmentItem1 = new ShipmentItem
                 {
-                    ShipmentId = 1,
-                    ItemId = 99,
-                    Amount = 100
+                    Shipment = shipment1,
+                    Item = item1,
+                    Amount = 20,
                 };
+        
         // Order Items
         var OrderItem1 = new OrderItem
                 {
@@ -215,6 +257,17 @@ public static class SeedData
                     UpdatedAt = DateTime.UtcNow
                 };
 
+        
+        // Items
+        if (!await context.Items.AnyAsync())
+        {
+            context.Items.AddRange(
+                item1
+            );
+
+            await context.SaveChangesAsync();
+        }
+
         //Warehouses
         if (!await context.Warehouses.AnyAsync())
         {
@@ -250,7 +303,9 @@ public static class SeedData
         if (!await context.Locations.AnyAsync())
         {
             context.Locations.AddRange(
-                Location1
+                location1,
+                location2,
+                location3
             );
     
             await context.SaveChangesAsync();

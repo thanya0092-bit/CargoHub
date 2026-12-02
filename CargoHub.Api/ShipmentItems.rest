@@ -11,9 +11,19 @@ POST {{baseUrl}}/api/shipmentItems
 Content-Type: application/json
 
 {
-  "Shipment_Id" : 2,
-  "Item_Id" : 9,
-  "Amout" : 20
+  "ShipmentId" : 2,
+  "ItemId" : 1,
+  "Amount" : 20
+}
+
+### Create a shipment item with non existing shipment
+POST {{baseUrl}}/api/shipmentItems
+Content-Type: application/json
+
+{
+  "ShipmentId" : 999,
+  "ItemId" : 9,
+  "Amount" : 20
 }
 
 ### Delete a hipment item
