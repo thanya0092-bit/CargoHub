@@ -2,6 +2,7 @@ using CargoHub.Api.Models;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Internal;
 namespace CargoHub.Api.Data;
+
 public class AppDbContext : DbContext
 {
     public AppDbContext(DbContextOptions<AppDbContext> options) : base(options) { }
@@ -13,8 +14,12 @@ public class AppDbContext : DbContext
     public DbSet<Item> Items => Set<Item>();
     public DbSet<ItemGroup> ItemGroups => Set<ItemGroup>();
     public DbSet<ItemLine> ItemLines => Set<ItemLine>();
+
+    public DbSet<ItemType> ItemTypes => Set<ItemType>();
     public DbSet<Client> Clients => Set<Client>();
     public DbSet<Order> Orders => Set<Order>();
+    public DbSet<Transfer> Transfers => Set<Transfer>();
+    public DbSet<TransferItem> TransferItems => Set<TransferItem>();
     public DbSet<Supplier> Suppliers => Set<Supplier>();
     public DbSet<OrderItem> OrderItems => Set<OrderItem>();
 }
