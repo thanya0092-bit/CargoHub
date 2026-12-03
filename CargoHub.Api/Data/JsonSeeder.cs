@@ -4,19 +4,19 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CargoHub.Api.Data;
 
-// Serializer: C#-object omzetten naar JSON
-// Deserialize: JSON omzetten naar C#-object
+// Serialize: convert a C# object to JSON
+// Deserialize: convert JSON to a C# object
 public static class JsonSeeder
 {
-    private static readonly JsonSerializerOptions JsonOpties = new()
+    private static readonly JsonSerializerOptions JsonOptions = new()
     {
-        // JSON koppelen aan C#
+        // map snake_case JSON names to C# properties
         PropertyNamingPolicy = JsonNamingPolicy.SnakeCaseLower
     };
 
     public static async Task SeedAllAsync(AppDbContext db)
     {
-        SeedLogger.Log("=== Start JSON-import ===");
+        SeedLogger.Log("=== Start JSON import ===");
 
         await SeedAsync<Client>(db, "client.json");
         await SeedAsync<Supplier>(db, "supplier.json");
@@ -26,7 +26,7 @@ public static class JsonSeeder
         //await SeedAsync<ItemType>(db, "item_type.json");
         await SeedAsync<Location>(db, "location.json");
         await SeedAsync<Item>(db, "item.json");
-        await SeedZonderIdAsync<Inventory>(db, "inventory.json");
+        await SeedWithoutIdAsync<Inventory>(db, "inventory.json");
         await SeedAsync<Order>(db, "order.json");
         //await SeedAsync<Transfer>(db, "transfer.json");
         await SeedAsync<OrderItem>(db, "order_item.json");
@@ -35,72 +35,75 @@ public static class JsonSeeder
         await SeedAsync<ShipmentItem>(db, "shipment_item.json");
 
 
-        SeedLogger.Log("=== Einde JSON-import ===");
+        SeedLogger.Log("=== End JSON import ===");
     }
 
-    private static async Task SeedAsync<T>(AppDbContext db, string bestandsnaam)
+    // imports records with ids and skips ids that already exist
+    private static async Task SeedAsync<T>(AppDbContext db, string fileName)
         where T : class, IEntity
     {
-        var pad = Path.Combine(
-            AppContext.BaseDirectory, "Data", "Json", bestandsnaam
+        var path = Path.Combine(
+            AppContext.BaseDirectory, "Data", "Json", fileName
         );
 
-        if (!File.Exists(pad))
+        if (!File.Exists(path))
         {
-            SeedLogger.Log($"{bestandsnaam}: bestand niet gevonden ({pad}), overgeslagen.");
+            SeedLogger.Log($"{fileName}: file not found ({path}), skipped.");
             return;
         }
 
         try
         {
-            await using var stream = File.OpenRead(pad);
-            // omzetten
+            await using var stream = File.OpenRead(path);
+            // deserialize
+            // all data in JSON
             var records = await JsonSerializer.DeserializeAsync<List<T>>(
-                stream, JsonOpties
+                stream, JsonOptions
             ) ?? new List<T>();
             
-            // dubbele id's vw
+            // remove duplicate ids
             records = records.DistinctBy(r => r.Id).ToList();
 
-            var bestaandeIds = (await db.Set<T>()
+            var existingIds = (await db.Set<T>()
                 .Select(e => e.Id)
                 .ToListAsync())
                 .ToHashSet();
 
-            var nieuw = records
-                .Where(r => !bestaandeIds.Contains(r.Id))
+            var newRecords = records
+                .Where(r => !existingIds.Contains(r.Id))
                 .ToList();
 
-            var alAanwezig = records.Count - nieuw.Count;
+            var alreadyPresentInDb = records.Count - newRecords.Count;
 
-            if (nieuw.Count == 0)
+            if (newRecords.Count == 0)
             {
-                SeedLogger.Log($"{bestandsnaam}: niets gedaan, alle {records.Count} rijen staan er al.");
+                SeedLogger.Log($"{fileName}: nothing to do, all {records.Count} rows already exist.");
                 return;
             }
 
-            db.Set<T>().AddRange(nieuw);
+            db.Set<T>().AddRange(newRecords); // readying for insert
 
             await db.SaveChangesAsync();
-            await ZetSequenceGoedAsync<T>(db);
+            await ResetSequenceAsync<T>(db);
 
-            SeedLogger.Log($"{bestandsnaam}: {nieuw.Count} toegevoegd, {alAanwezig} al aanwezig, 0 fouten.");
+            SeedLogger.Log($"{fileName}: {newRecords.Count} added, {alreadyPresentInDb} already present, 0 errors.");
         }
         catch (Exception ex)
         {
             db.ChangeTracker.Clear();
 
-            SeedLogger.Log($"{bestandsnaam}: FOUT - {ex.GetBaseException().Message}");
+            SeedLogger.Log($"{fileName}: ERROR - {ex.GetBaseException().Message}");
         }
     }
 
-    private static async Task SeedZonderIdAsync<T>(AppDbContext db, string bestandsnaam)
+    // imports records without ids, but only if the table is empty
+    private static async Task SeedWithoutIdAsync<T>(AppDbContext db, string fileName)
         where T : class
     {
-        var pad = Path.Combine(AppContext.BaseDirectory, "Data", "Json", bestandsnaam);
-        if (!File.Exists(pad))
+        var path = Path.Combine(AppContext.BaseDirectory, "Data", "Json", fileName);
+        if (!File.Exists(path))
         {
-            SeedLogger.Log($"{bestandsnaam}: bestand niet gevonden ({pad}), overgeslagen.");
+            SeedLogger.Log($"{fileName}: file not found ({path}), skipped.");
             return;
         }
 
@@ -108,31 +111,32 @@ public static class JsonSeeder
         {
             if (await db.Set<T>().AnyAsync())
             {
-                SeedLogger.Log($"{bestandsnaam}: niets gedaan, tabel bevat al data (bestand heeft geen id's).");
+                SeedLogger.Log($"{fileName}: nothing to do, table already contains data (file has no ids).");
                 return;
             }
 
-            await using var stream = File.OpenRead(pad);
-            var records = await JsonSerializer.DeserializeAsync<List<T>>(stream, JsonOpties) ?? new List<T>();
+            await using var stream = File.OpenRead(path);
+            var records = await JsonSerializer.DeserializeAsync<List<T>>(stream, JsonOptions) ?? new List<T>();
 
             db.Set<T>().AddRange(records);
             await db.SaveChangesAsync();
 
-            SeedLogger.Log($"{bestandsnaam}: {records.Count} toegevoegd (tabel was leeg), 0 fouten.");
+            SeedLogger.Log($"{fileName}: {records.Count} added (table was empty), 0 errors.");
         }
         catch (Exception ex)
         {
             db.ChangeTracker.Clear();
-            SeedLogger.Log($"{bestandsnaam}: FOUT - {ex.GetBaseException().Message}");
+            SeedLogger.Log($"{fileName}: ERROR - {ex.GetBaseException().Message}");
         }
     }
 
-    private static async Task ZetSequenceGoedAsync<T>(AppDbContext db)
+    // new records via the API get the highest id in the table + 1
+    private static async Task ResetSequenceAsync<T>(AppDbContext db)
         where T : class
     {
-        var tabel = db.Model.FindEntityType(typeof(T))!.GetTableName();
+        var table = db.Model.FindEntityType(typeof(T))!.GetTableName();
 
-        var sql = $"SELECT setval(pg_get_serial_sequence('\"{tabel}\"', 'Id'), (SELECT COALESCE(MAX(\"Id\"), 1) FROM \"{tabel}\"));";
+        var sql = $"SELECT setval(pg_get_serial_sequence('\"{table}\"', 'Id'), (SELECT COALESCE(MAX(\"Id\"), 1) FROM \"{table}\"));";
 
         await db.Database.ExecuteSqlRawAsync(sql);
     }
