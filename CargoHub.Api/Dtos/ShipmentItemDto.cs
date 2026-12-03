@@ -1,4 +1,5 @@
 namespace CargoHub.Api.Models;
+using System.ComponentModel.DataAnnotations;
 
 public record ShipmentItemDto
 {
@@ -10,12 +11,16 @@ public record ShipmentItemDto
 
 public record CreateShipmentItemDto
 {
+    [Range(1, int.MaxValue)]
     public int ShipmentId {get; init; }
+    [Range(1, int.MaxValue)]
     public int ItemId {get; init; }
+    [Range(1, int.MaxValue)]
     public int Amount {get; init; }
 }
 
 public record UpdateShipmentItemDto
 {
+    [Range(1, int.MaxValue)]
     public int Amount {get; init; }
 }

@@ -26,7 +26,7 @@ Content-Type: application/json
 {
     "OrderId": 999,
     "ShipmentDate": "2024-06-01T00:00:00Z",
-    "ShipmentType": "Standard",
+    "ShipmentType": "Outgoing",
     "CarrierName": "FedEx",
     "ShippingMethod": "Ground",
     "PaymentType": "Prepaid"
