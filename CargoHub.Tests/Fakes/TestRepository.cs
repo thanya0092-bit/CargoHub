@@ -1,3 +1,4 @@
+using System.Linq.Expressions;
 using CargoHub.Api.Models;
 using CargoHub.Api.Repositories;
 
@@ -6,8 +7,16 @@ public class TestRepository<T> : IRepository<T> where T : class, IEntity
 {
     public List<T> Items { get; } = new();
 
-    public async Task<List<T>> GetAllAsync() => Items;
-    public async Task<T?> GetByIdAsync(int id) => Items.FirstOrDefault(e => e.Id == id);
+    // includes are ignored: the in-memory list has no navigation loading
+    public Task<List<T>> GetAllAsync(params Expression<Func<T, object>>[] includes)
+        => Task.FromResult(Items);
+
+    public Task<T?> GetByIdAsync(int id, params Expression<Func<T, object>>[] includes)
+        => Task.FromResult(Items.FirstOrDefault(e => e.Id == id));
+
+    public Task<List<T>> FindAsync(Expression<Func<T, bool>> predicate,
+        params Expression<Func<T, object>>[] includes)
+        => Task.FromResult(Items.Where(predicate.Compile()).ToList());
 
     public void Add(T entity) => Items.Add(entity);
      public void Update(T entity)
