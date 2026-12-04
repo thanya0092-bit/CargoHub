@@ -411,7 +411,7 @@ public static class SeedData
                     Barcode = "6815724500002",
                     ModelNumber = "OH-14086",
                     CommodityCode = 1406129,
-                    UnitWeight = 1.5,
+                    UnitWeight = 1.5m,
                     ItemLineId = 12,
                     ItemGroupId = 1,
                     ItemTypeId = 1,

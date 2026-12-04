@@ -30,7 +30,7 @@ public record CreateItemDto
     public string Barcode { get; set; } = string.Empty;
     public string ModelNumber { get; set; } = string.Empty;
     public int CommodityCode { get; set; }
-    public double UnitWeight { get; set; }
+    public decimal UnitWeight { get; set; }
     public int MinPurchaseQty { get; set; }
     public int CaseSize { get; set; }
     public string PackagingType { get; set; } = string.Empty;
@@ -50,7 +50,7 @@ public record UpdateItemDto
     public string Barcode { get; set; } = string.Empty;
     public string ModelNumber { get; set; } = string.Empty;
     public int CommodityCode { get; set; }
-    public double UnitWeight { get; set; }
+    public decimal UnitWeight { get; set; }
     public int MinPurchaseQty { get; set; }
     public int CaseSize { get; set; }
     public string PackagingType { get; set; } = string.Empty;
