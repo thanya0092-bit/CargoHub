@@ -11,8 +11,8 @@ public record OrdersDto
     public string OrderStatus { get; init; } = string.Empty;
     public string? ShippingNotes { get; init; }
     public int WarehouseId { get; init; }
-    public int ShipToClientId { get; init; }
-    public int BillToClientId { get; init; }
+    public int? ShipToClientId { get; init; }
+    public int? BillToClientId { get; init; }
     public DateTime CreatedAt { get; init; }
     public DateTime UpdatedAt { get; init; }
 }
@@ -24,8 +24,8 @@ public record CreateOrdersDto
     public string CustomerPoNumber { get; init; } = string.Empty;
     public string? ShippingNotes { get; init; }
     public int WarehouseId { get; init; }
-    public int ShipToClientId { get; init; }
-    public int BillToClientId { get; init; }
+    public int? ShipToClientId { get; init; }
+    public int? BillToClientId { get; init; }
 }
 
 public record UpdateOrdersDto
@@ -36,6 +36,6 @@ public record UpdateOrdersDto
     public string OrderStatus { get; init; } = string.Empty;
     public string? ShippingNotes { get; init; }
     public int WarehouseId { get; init; }
-    public int ShipToClientId { get; init; }
-    public int BillToClientId { get; init; }
+    public int? ShipToClientId { get; init; }
+    public int? BillToClientId { get; init; }
 }
