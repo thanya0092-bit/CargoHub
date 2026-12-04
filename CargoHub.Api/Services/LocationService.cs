@@ -1,4 +1,5 @@
 using CargoHub.Api.Dtos;
+using CargoHub.Api.Exceptions;
 using CargoHub.Api.Models;
 using CargoHub.Api.Repositories;
 
@@ -7,10 +8,12 @@ namespace CargoHub.Api.Services;
 public class LocationService : ILocationService
 {
     private readonly IRepository<Location> _locations;
+    private readonly IRepository<Warehouse> _warehouses;
 
-    public LocationService(IRepository<Location> locations)
+    public LocationService(IRepository<Location> locations, IRepository<Warehouse> warehouses)
     {
         _locations = locations;
+        _warehouses = warehouses;
     }
 
     public async Task<List<LocationDto>> GetAllAsync()
@@ -27,6 +30,11 @@ public class LocationService : ILocationService
 
     public async Task<LocationDto> CreateAsync(CreateLocationDto dto)
     {
+        var warehouse = await _warehouses.GetByIdAsync(dto.WarehouseId);
+        if (warehouse is null)
+        {
+            throw new BadRequestException($"There is no warehouse with id {dto.WarehouseId}");
+        }
         var location = new Location
         {
             WarehouseId = dto.WarehouseId,

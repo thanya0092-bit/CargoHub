@@ -1,4 +1,5 @@
 using CargoHub.Api.Dtos;
+using CargoHub.Api.Exceptions;
 using CargoHub.Api.Models;
 using CargoHub.Api.Repositories;
 
@@ -7,10 +8,15 @@ namespace CargoHub.Api.Services;
 public class ShipmentItemService : IShipmentItemService
 {
     private readonly IRepository<ShipmentItem> _shipmentItems;
+    private readonly IRepository<Shipment> _shipments;
+    private readonly IRepository<Item> _items;
 
-    public ShipmentItemService(IRepository<ShipmentItem> shipmentItems)
+
+    public ShipmentItemService(IRepository<ShipmentItem> shipmentItems, IRepository<Shipment> shipments, IRepository<Item> items)
     {
         _shipmentItems = shipmentItems;
+        _shipments = shipments;
+        _items = items;
     }
 
     public async Task<List<ShipmentItemDto>> GetAllAsync()
@@ -27,6 +33,16 @@ public class ShipmentItemService : IShipmentItemService
 
     public async Task<ShipmentItemDto> CreateAsync(CreateShipmentItemDto dto)
     {
+        var shipment = await _shipments.GetByIdAsync(dto.ShipmentId);
+        if (shipment is null)
+        {
+            throw new BadRequestException($"There is no shipment with id {dto.ShipmentId}");
+        }
+        var item = await _items.GetByIdAsync(dto.ItemId);
+        if (item is null)
+        {
+            throw new BadRequestException($"There is no item with id {dto.ItemId}");
+        }
         var shipmentItem = new ShipmentItem
         {
             ShipmentId = dto.ShipmentId,
