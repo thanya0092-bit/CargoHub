@@ -44,7 +44,10 @@ public class ItemService : IItemService
             PackagingType = dto.PackagingType,
             OrderMultiple = dto.OrderMultiple,
             SupplierId = dto.SupplierId,
-            SupplierSku = dto.SupplierSku
+            SupplierSku = dto.SupplierSku,
+
+            CreatedAt = DateTime.UtcNow,
+            UpdatedAt = DateTime.UtcNow
         };
 
         _items.Add(item);
@@ -113,6 +116,10 @@ public class ItemService : IItemService
         OrderMultiple = item.OrderMultiple,
         SupplierSku = item.SupplierSku,
         CreatedAt = item.CreatedAt,
-        UpdatedAt = item.UpdatedAt
+        UpdatedAt = item.UpdatedAt,
+        ItemLineId = item.ItemLineId,
+        ItemGroupId = item.ItemGroupId,
+        ItemTypeId = item.ItemTypeId,
+        SupplierId = item.SupplierId
     };
 }

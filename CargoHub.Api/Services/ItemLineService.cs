@@ -30,7 +30,9 @@ public class ItemLineService : IItemLineService
         var itemLine = new ItemLine
         {
             Name = dto.Name,
-            Description = dto.Description
+            Description = dto.Description,
+            CreatedAt = DateTime.UtcNow,
+            UpdatedAt = DateTime.UtcNow
         };
 
         _itemLines.Add(itemLine);

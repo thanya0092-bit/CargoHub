@@ -30,7 +30,9 @@ public class ItemGroupService : IItemGroupService
         var itemGroup = new ItemGroup
         {
             Name = dto.Name,
-            Description = dto.Description
+            Description = dto.Description,
+            CreatedAt = DateTime.UtcNow,
+            UpdatedAt = DateTime.UtcNow
         };
 
         _itemGroups.Add(itemGroup);
