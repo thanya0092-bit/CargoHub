@@ -29,10 +29,10 @@ Content-Type: application/json
 }
 
 ### Get created
-GET {{baseUrl}}/api/items/1
+GET {{baseUrl}}/api/items/601
 
 ### Update item
-PUT {{baseUrl}}/api/items/1
+PUT {{baseUrl}}/api/items/601
 Content-Type: application/json
 
 {
@@ -54,7 +54,7 @@ Content-Type: application/json
 }
 
 ### Get updated
-GET {{baseUrl}}/api/items/1
+GET {{baseUrl}}/api/items/601
 
 ### Delete an item
-DELETE {{baseUrl}}/api/items/1
+DELETE {{baseUrl}}/api/items/601

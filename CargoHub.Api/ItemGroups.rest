@@ -16,10 +16,10 @@ Content-Type: application/json
 }
 
 ### Get created
-GET {{baseUrl}}/api/itemgroups/1
+GET {{baseUrl}}/api/itemgroups/1000
 
 ### Update itemline
-PUT {{baseUrl}}/api/itemgroups/1
+PUT {{baseUrl}}/api/itemgroups/1000
 Content-Type: application/json
 
 {
@@ -28,7 +28,7 @@ Content-Type: application/json
 }
 
 ### Get updated
-GET {{baseUrl}}/api/itemgroups/1
+GET {{baseUrl}}/api/itemgroups/1000
 
 ### Delete an itemgroup
-DELETE {{baseUrl}}/api/itemgroups/1
+DELETE {{baseUrl}}/api/itemgroups/1000
