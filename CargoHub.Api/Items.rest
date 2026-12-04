@@ -57,4 +57,4 @@ Content-Type: application/json
 GET {{baseUrl}}/api/items/1
 
 ### Delete an item
-DELETE {{baseUrl}}/api/items/2
+DELETE {{baseUrl}}/api/items/1
