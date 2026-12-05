@@ -25,6 +25,53 @@ public class ItemGroupService : IItemGroupService
         return itemGroup is null ? null : ToDto(itemGroup);
     }
 
+    public async Task<ItemGroupDto> CreateAsync(CreateItemGroupDto dto)
+    {
+        var itemGroup = new ItemGroup
+        {
+            Name = dto.Name,
+            Description = dto.Description,
+            CreatedAt = DateTime.UtcNow,
+            UpdatedAt = DateTime.UtcNow
+        };
+
+        _itemGroups.Add(itemGroup);
+        await _itemGroups.SaveChangesAsync();
+
+        return ToDto(itemGroup);
+    }
+
+    public async Task<ItemGroupDto?> UpdateAsync(int id, UpdateItemGroupDto dto)
+    {
+        var itemGroup = await _itemGroups.GetByIdAsync(id);
+
+        if (itemGroup is null)
+            return null;
+
+        itemGroup.Name = dto.Name;
+        itemGroup.Description = dto.Description;
+
+        itemGroup.UpdatedAt = DateTime.UtcNow;
+
+        _itemGroups.Update(itemGroup);
+        await _itemGroups.SaveChangesAsync();
+
+        return await GetByIdAsync(id);
+    }
+
+    public async Task<bool> DeleteAsync(int id)
+    {
+        var itemGroup = await _itemGroups.GetByIdAsync(id);
+
+        if (itemGroup is null)
+            return false;
+
+        _itemGroups.Delete(itemGroup);
+        await _itemGroups.SaveChangesAsync();
+
+        return true;
+    }
+
     private static ItemGroupDto ToDto(ItemGroup itemGroup) => new()
     {
         Id = itemGroup.Id,

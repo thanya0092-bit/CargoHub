@@ -76,30 +76,61 @@ public static class SeedData
                 };
 
         // Inventories
-        var inventory1 = new Inventory
-                {
-                    Item = item1,
-                    Location = location1,
-                    QuantityOnHand = 1000,
-                    QuantityExpected = 100,
-                    QuantityOrdered = 500,
-                    QuantityAllocated = 100,
-                    CreatedAt = DateTime.UtcNow,
-                    UpdatedAt = DateTime.UtcNow
-                };
-        var inventory2 = new Inventory
-                {
-                    Item = item1,
-                    Location = location2,
-                    QuantityOnHand = 2000,
-                    QuantityExpected = 100,
-                    QuantityOrdered = 500,
-                    QuantityAllocated = 100,
-                    CreatedAt = DateTime.UtcNow,
-                    UpdatedAt = DateTime.UtcNow
-                };
+        // var inventory1 = new Inventory
+        //         {
+        //             Item = item1,
+        //             Location = location1,
+        //             QuantityOnHand = 1000,
+        //             QuantityExpected = 100,
+        //             QuantityOrdered = 500,
+        //             QuantityAllocated = 100,
+        //             CreatedAt = DateTime.UtcNow,
+        //             UpdatedAt = DateTime.UtcNow
+        //         };
+        // var inventory2 = new Inventory
+        //         {
+        //             Item = item1,
+        //             Location = location2,
+        //             QuantityOnHand = 2000,
+        //             QuantityExpected = 100,
+        //             QuantityOrdered = 500,
+        //             QuantityAllocated = 100,
+        //             CreatedAt = DateTime.UtcNow,
+        //             UpdatedAt = DateTime.UtcNow
+        //         };
 
-        //Clients
+        //Inventory
+        // if (!await context.Inventories.AnyAsync())
+        // {
+        //     context.Inventories.AddRange(
+        //         new Inventory
+        //         {
+        //             ItemId = 10,
+        //             LocationId = 9,
+        //             QuantityOnHand = 1000,
+        //             QuantityExpected = 100,
+        //             QuantityOrdered = 500,
+        //             QuantityAllocate = 100,
+        //             CreatedAt = DateTime.UtcNow,
+        //             UpdatedAt = DateTime.UtcNow
+        //         },
+        //         new Inventory
+        //         {
+        //             ItemId = 99,
+        //             LocationId = 9,
+        //             QuantityOnHand = 2000,
+        //             QuantityExpected = 100,
+        //             QuantityOrdered = 500,
+        //             QuantityAllocate = 100,
+        //             CreatedAt = DateTime.UtcNow,
+        //             UpdatedAt = DateTime.UtcNow
+        //         }
+        //     );
+
+        //     await context.SaveChangesAsync();
+        // }
+
+        // Clients
         var Client1 = new Client
                 {
                     Name = "AH Barendrecht",
@@ -187,7 +218,7 @@ public static class SeedData
                     CreatedAt = DateTime.UtcNow,
                     UpdatedAt = DateTime.UtcNow
                 };
-        /// Shipment Items
+        // Shipment Items
         var ShipmentItem1 = new ShipmentItem
                 {
                     Shipment = shipment1,
@@ -257,7 +288,42 @@ public static class SeedData
                     UpdatedAt = DateTime.UtcNow
                 };
 
-        
+        // Insert in dependency order: parents before children
+
+        // Warehouses
+        if (!await context.Warehouses.AnyAsync())
+        {
+            context.Warehouses.AddRange(
+                warehouse1
+            );
+
+            await context.SaveChangesAsync();
+        }
+
+        // Locations
+        if (!await context.Locations.AnyAsync())
+        {
+            context.Locations.AddRange(
+                location1,
+                location2,
+                location3
+            );
+
+            await context.SaveChangesAsync();
+        }
+
+        // Suppliers
+        if (!await context.Suppliers.AnyAsync())
+        {
+            context.Suppliers.AddRange(
+                Supplier1,
+                Supplier2,
+                Supplier3
+            );
+
+            await context.SaveChangesAsync();
+        }
+
         // Items
         if (!await context.Items.AnyAsync())
         {
@@ -268,60 +334,18 @@ public static class SeedData
             await context.SaveChangesAsync();
         }
 
-        //Warehouses
-        if (!await context.Warehouses.AnyAsync())
-        {
-            context.Warehouses.AddRange(
-                warehouse1
-            );
+        // Inventories
+        // if (!await context.Inventories.AnyAsync())
+        // {
+        //     context.Inventories.AddRange(
+        //         inventory1,
+        //         inventory2
+        //     );
 
-            await context.SaveChangesAsync();
-        }
+        //     await context.SaveChangesAsync();
+        // }
 
-        //Inventory
-        if (!await context.Inventories.AnyAsync())
-        {
-            context.Inventories.AddRange(
-                inventory1,
-                inventory2
-            );
-
-            await context.SaveChangesAsync();
-        }
-
-        // Shipment
-        if (!await context.Shipments.AnyAsync())
-        {
-            context.Shipments.AddRange(
-                shipment1
-            );
-    
-            await context.SaveChangesAsync();
-        }
-
-        //Location
-        if (!await context.Locations.AnyAsync())
-        {
-            context.Locations.AddRange(
-                location1,
-                location2,
-                location3
-            );
-    
-            await context.SaveChangesAsync();
-        }
-
-        //Shipment_Item
-        if (!await context.ShipmentItems.AnyAsync())
-        {
-            context.ShipmentItems.AddRange(
-                ShipmentItem1
-            );
-    
-            await context.SaveChangesAsync();
-        }
-
-        // Client
+        // Clients
         if (!await context.Clients.AnyAsync())
         {
             context.Clients.AddRange(
@@ -333,7 +357,7 @@ public static class SeedData
             await context.SaveChangesAsync();
         }
 
-        // Order
+        // Orders
         if (!await context.Orders.AnyAsync())
         {
             context.Orders.AddRange(
@@ -344,7 +368,7 @@ public static class SeedData
             await context.SaveChangesAsync();
         }
 
-        // OrderItem
+        // Order Items
         if (!await context.OrderItems.AnyAsync())
         {
             context.OrderItems.AddRange(
@@ -355,13 +379,85 @@ public static class SeedData
             await context.SaveChangesAsync();
         }
 
-        // Supplier
-        if (!await context.Suppliers.AnyAsync())
+        // Shipments
+        if (!await context.Shipments.AnyAsync())
         {
-            context.Suppliers.AddRange(
-                Supplier1,
-                Supplier2,
-                Supplier3
+            context.Shipments.AddRange(
+                shipment1
+            );
+
+            await context.SaveChangesAsync();
+        }
+
+        // Shipment Items
+        if (!await context.ShipmentItems.AnyAsync())
+        {
+            context.ShipmentItems.AddRange(
+                ShipmentItem1
+            );
+
+            await context.SaveChangesAsync();
+        }
+
+        // Item
+        if (!await context.Items.AnyAsync())
+        {
+            context.Items.AddRange(
+                new Item
+                {
+                    Id = 585,
+                    Code = "ITM-000585",
+                    Description = "Jumbo Klassiek Gehakt 1500 g",
+                    Barcode = "6815724500002",
+                    ModelNumber = "OH-14086",
+                    CommodityCode = 1406129,
+                    UnitWeight = 1.5m,
+                    ItemLineId = 12,
+                    ItemGroupId = 1,
+                    ItemTypeId = 1,
+                    MinPurchaseQty = 1,
+                    CaseSize = 6,
+                    PackagingType = "Case",
+                    OrderMultiple = 1,
+                    SupplierId = 17,
+                    SupplierSku = "SKU-2509522",
+                    CreatedAt = new DateTime(2024, 4, 20, 23, 17, 54, DateTimeKind.Utc),
+                    UpdatedAt = new DateTime(2024, 5, 19, 10, 51, 7, DateTimeKind.Utc)
+                }
+            );
+
+            await context.SaveChangesAsync();
+        }
+
+        // ItemLine
+        if (!await context.ItemLines.AnyAsync())
+        {
+            context.ItemLines.AddRange(
+                new ItemLine
+                {
+                    Id = 999,
+                    Name = "Aardappelen, groente en fruit",
+                    Description = "Jumbo assortment line: Aardappelen, groente en fruit",
+                    CreatedAt = new DateTime(2025, 8, 1, 15, 30, 26, DateTimeKind.Utc),
+                    UpdatedAt = new DateTime(2025, 8, 23, 22, 38, 58, DateTimeKind.Utc)
+                }
+            );
+
+            await context.SaveChangesAsync();
+        }
+
+        // ItemGroup
+        if (!await context.ItemGroups.AnyAsync())
+        {
+            context.ItemGroups.AddRange(
+                new ItemGroup
+                {
+                    Id = 999,
+                    Name = "Vers",
+                    Description = "Temperature/handling regime: Vers",
+                    CreatedAt = new DateTime(2025, 8, 1, 15, 30, 26, DateTimeKind.Utc),
+                    UpdatedAt = new DateTime(2025, 8, 15, 20, 20, 03, DateTimeKind.Utc)
+                }
             );
 
             await context.SaveChangesAsync();

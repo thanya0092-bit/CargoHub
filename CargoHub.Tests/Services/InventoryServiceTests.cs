@@ -13,7 +13,7 @@ public class InventoryServiceTests
         var repository = new TestRepository<Inventory>();
         repository.Items.Add(new Inventory { Id = 1 });
         repository.Items.Add(new Inventory { Id = 2 });
-        var service = new InventoryService(repository);
+        var service = new InventoryService(repository, new TestRepository<Item>(), new TestRepository<Location>());
 
         var result = await service.GetAllAsync();
         Assert.Equal(2, result.Count);
@@ -24,7 +24,7 @@ public class InventoryServiceTests
     {
         var repository = new TestRepository<Inventory>();
         repository.Items.Add(new Inventory { Id = 1 });
-        var service = new InventoryService(repository);
+        var service = new InventoryService(repository, new TestRepository<Item>(), new TestRepository<Location>());
 
         var result = await service.GetByIdAsync(999);
         Assert.Null(result);

@@ -177,8 +177,8 @@ namespace CargoHub.Api.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<int>("UnitWeight")
-                        .HasColumnType("integer");
+                    b.Property<decimal>("UnitWeight")
+                        .HasColumnType("numeric");
 
                     b.Property<DateTime>("UpdatedAt")
                         .HasColumnType("timestamp with time zone");

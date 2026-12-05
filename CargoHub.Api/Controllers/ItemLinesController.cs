@@ -25,4 +25,26 @@ public class ItemLinesController : ControllerBase
         var itemLine = await _itemLines.GetByIdAsync(id);
         return itemLine is null ? NotFound() : Ok(itemLine);
     }
+
+    [HttpPost]
+    public async Task<ActionResult<ItemLineDto>> Create(CreateItemLineDto dto)
+    {
+        var created = await _itemLines.CreateAsync(dto);
+
+        return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
+    }
+
+    [HttpDelete("{id:int}")]
+    public async Task<IActionResult> Delete(int id)
+    {
+        var deleted = await _itemLines.DeleteAsync(id);
+        return deleted ? NoContent() : NotFound();
+    }
+
+    [HttpPut("{id:int}")]
+    public async Task<ActionResult<ItemLineDto>> Update(int id, UpdateItemLineDto dto)
+    {
+        var updated = await _itemLines.UpdateAsync(id, dto);
+        return updated is null ? NotFound() : Ok(updated);
+    }
 }
