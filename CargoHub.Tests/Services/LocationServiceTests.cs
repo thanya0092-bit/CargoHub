@@ -1,4 +1,5 @@
 using CargoHub.Api.Dtos;
+using CargoHub.Api.Exceptions;
 using CargoHub.Api.Models;
 using CargoHub.Api.Services;
 using CargoHub.Tests.Fakes;
@@ -116,7 +117,27 @@ public class LocationServiceTests
         var service = new LocationService(repository, new TestRepository<Warehouse>());
 
         var result = await service.GetByIdAsync(2);
-        Assert.NotNull(result);
-        Assert.Equal(1, result.Id);
+        Assert.Null(result);
     }
+
+    [Fact]
+    public async Task Create_WarehouseDoesNotExist_NotSaved()
+    {
+        var repository = new TestRepository<Location>();
+        var repositoryW = new TestRepository<Warehouse>();
+        repositoryW.Items.Add(new Warehouse { Id = 1});
+        var service = new LocationService(repository, repositoryW);
+        var createDto = new CreateLocationDto
+        {
+            WarehouseId = 2,
+            Code = "LOC-000001",
+            Name = "Location 1",
+        } ;
+
+        await Assert.ThrowsAsync<BadRequestException>(
+        () => service.CreateAsync(createDto));
+        Assert.Empty(repository.Items);
+    }
+
+
 }
