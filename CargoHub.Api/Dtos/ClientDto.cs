@@ -20,16 +20,31 @@ public record ClientDto
 
 public record CreateClientDto
 {
-    [Required]
-    [StringLength(100)]
+    [Required, StringLength(100)]
     public string Name { get; init; } = string.Empty;
+
+    [Required, StringLength(100)]
     public string Address { get; init; } = string.Empty;
+
+    [Required, StringLength(100)]
     public string City { get; init; } = string.Empty;
+
+    [Required, StringLength(6)]
     public string ZipCode { get; init; } = string.Empty;
+
+    [Required, StringLength(100)]
     public string Province { get; init; } = string.Empty;
+
+    [Required, StringLength(100)]
     public string Country { get; init; } = string.Empty;
+
+    [Required, StringLength(100)]
     public string ContactName { get; init; } = string.Empty;
+
+    [Required]
     public string ContactPhone { get; init; } = string.Empty;
+
+    [Required]
     public string ContactEmail { get; init; } = string.Empty;
 }
 
@@ -37,12 +52,28 @@ public record UpdateClientDto
 {
     [Required, StringLength(100)]
     public string Name { get; init; } = string.Empty;
+
+    [Required, StringLength(100)]
     public string Address { get; init; } = string.Empty;
+
+    [Required, StringLength(100)]
     public string City { get; init; } = string.Empty;
+
+    [Required, StringLength(6)]
     public string ZipCode { get; init; } = string.Empty;
+
+    [Required, StringLength(100)]
     public string Province { get; init; } = string.Empty;
+
+    [Required, StringLength(100)]
     public string Country { get; init; } = string.Empty;
+
+    [Required, StringLength(100)]
     public string ContactName { get; init; } = string.Empty;
+
+    [Required]
     public string ContactPhone { get; init; } = string.Empty;
+
+    [Required]
     public string ContactEmail { get; init; } = string.Empty;
 }
