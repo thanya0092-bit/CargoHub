@@ -4,7 +4,7 @@
 GET {{baseUrl}}/api/clients
 
 ### Get one client
-GET {{baseUrl}}/api/clients/1
+GET {{baseUrl}}/api/clients/987654
 
 ### Create a client
 POST {{baseUrl}}/api/clients

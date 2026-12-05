@@ -17,5 +17,16 @@ Content-Type: application/json
   "UnitPrice": 12.50
 }
 
+### Update a order item
+PUT {{baseUrl}}/api/orderitems/1
+Content-Type: application/json
+
+{
+  "OrderId": 1,
+  "ItemId": 1,
+  "Amount": 5,
+  "UnitPrice": 12.50
+}
+
 ### Delete a order
 DELETE {{baseUrl}}/api/orderitems/3

@@ -1,0 +1,60 @@
+@baseUrl = http://localhost:5131
+
+### Get all items
+GET {{baseUrl}}/api/items
+
+### Get one item
+GET {{baseUrl}}/api/items/585
+
+### Create an item
+POST {{baseUrl}}/api/items
+Content-Type: application/json
+
+{
+    "Code": "ITM-000584",
+    "Description": "Jumbo Voordeel Toiletpapier 1500 g",
+    "Barcode": "3881588144587",
+    "ModelNumber": "DP-53802",
+    "CommodityCode": 3284720,
+    "UnitWeight": 1.5,
+    "ItemLineId": 7,
+    "ItemGroupId": 2,
+    "ItemtypeId": 2,
+    "MinPurchaseQty": 6,
+    "CaseSize": 12,
+    "PackagingType": "Pallet",
+    "OrderMultiple": 6,
+    "SupplierId": 17,
+    "SupplierSku": "SKU-4812421"
+}
+
+### Get created
+GET {{baseUrl}}/api/items/601
+
+### Update item
+PUT {{baseUrl}}/api/items/601
+Content-Type: application/json
+
+{
+    "Code": "ITM-000584",
+    "Description": "Updated Jumbo Voordeel Toiletpapier 1500 g",
+    "Barcode": "3881588144587",
+    "ModelNumber": "DP-53802",
+    "CommodityCode": 3284720,
+    "UnitWeight": 3,
+    "ItemLineId": 7,
+    "ItemGroupId": 2,
+    "ItemtypeId": 2,
+    "MinPurchaseQty": 6,
+    "CaseSize": 12,
+    "PackagingType": "Pallet",
+    "OrderMultiple": 6,
+    "SupplierId": 17,
+    "SupplierSku": "SKU-4812421"
+}
+
+### Get updated
+GET {{baseUrl}}/api/items/601
+
+### Delete an item
+DELETE {{baseUrl}}/api/items/601
