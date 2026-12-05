@@ -39,7 +39,9 @@ public class LocationService : ILocationService
         {
             WarehouseId = dto.WarehouseId,
             Code = dto.Code,
-            Name = dto.Name
+            Name = dto.Name,
+            CreatedAt = DateTime.UtcNow,
+            UpdatedAt = DateTime.UtcNow
         };
 
         _locations.Add(location);

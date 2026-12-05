@@ -35,7 +35,6 @@ public class ShipmentService : IShipmentService
         {
             throw new BadRequestException($"There is no order with id {dto.OrderId}");
         }
-        var now = DateTime.UtcNow;
         var shipment = new Shipment
         {
             OrderId = dto.OrderId,
@@ -44,8 +43,8 @@ public class ShipmentService : IShipmentService
             CarrierName = dto.CarrierName,
             ShippingMethod = dto.ShippingMethod,
             PaymentType = dto.PaymentType,
-            CreatedAt = now,
-            UpdatedAt = now
+            CreatedAt = DateTime.UtcNow,
+            UpdatedAt = DateTime.UtcNow
         };
 
         _shipments.Add(shipment);
