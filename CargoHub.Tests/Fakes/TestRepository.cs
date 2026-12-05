@@ -6,9 +6,7 @@ namespace CargoHub.Tests.Fakes;
 public class TestRepository<T> : IRepository<T> where T : class, IEntity
 {
     public List<T> Items { get; } = new();
-
-    // includes are ignored: the in-memory list has no navigation loading
-    public Task<List<T>> GetAllAsync(params Expression<Func<T, object>>[] includes)
+        public Task<List<T>> GetAllAsync(params Expression<Func<T, object>>[] includes)
         => Task.FromResult(Items);
 
     public Task<T?> GetByIdAsync(int id, params Expression<Func<T, object>>[] includes)
