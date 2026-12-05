@@ -1,16 +1,21 @@
 using CargoHub.Api.Dtos;
 using CargoHub.Api.Models;
 using CargoHub.Api.Repositories;
+using CargoHub.Api.Exceptions;
 
 namespace CargoHub.Api.Services;
 
 public class OrderItemService : IOrderItemService
 {
     private readonly IRepository<OrderItem> _orderItems;
+    private readonly  IRepository<Order> _orders;
+    private readonly IRepository<Item> _items;
 
-    public OrderItemService(IRepository<OrderItem> orderItems)
+    public OrderItemService(IRepository<OrderItem> orderItems, IRepository<Order> orders, IRepository<Item> items)
     {
         _orderItems = orderItems;
+        _orders = orders;
+        _items = items;
     }
 
     public async Task<List<OrderItemDto>> GetAllAsync()
@@ -27,7 +32,20 @@ public class OrderItemService : IOrderItemService
 
     public async Task<OrderItemDto> CreateAsync(CreateOrderItemDto dto)
     {
-        var orderItem = new OrderItem
+        var item = await _items.GetByIdAsync(dto.ItemId);
+        if (item is null)
+        {
+            throw new BadRequestException($"There is no item with id {dto.ItemId}");
+        }
+
+        var order = await _orders.GetByIdAsync(dto.OrderId);
+        if (order is null)
+        {
+            throw new BadRequestException($"There is no order with id {dto.OrderId}");
+        }
+
+
+        var newOrderItem = new OrderItem
         {
             OrderId = dto.OrderId,
             ItemId = dto.ItemId,
@@ -35,7 +53,22 @@ public class OrderItemService : IOrderItemService
             UnitPrice = dto.UnitPrice
         };
 
-        _orderItems.Add(orderItem);
+        _orderItems.Add(newOrderItem);
+        await _orderItems.SaveChangesAsync();
+
+        return ToDto(newOrderItem);
+    }
+
+    public async Task<OrderItemDto?> UpdateAsync(int id, UpdateOrderItemDto dto)
+    {
+        var orderItem = await _orderItems.GetByIdAsync(id);
+        if (orderItem is null) return null;
+
+        orderItem.Amount = dto.Amount;
+        orderItem.UnitPrice = dto.UnitPrice;
+
+
+        _orderItems.Update(orderItem);
         await _orderItems.SaveChangesAsync();
 
         return ToDto(orderItem);
