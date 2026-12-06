@@ -12,6 +12,7 @@ public record OrderItemDto
 
 public record CreateOrderItemDto
 {
+    /// <summary>Id van de order waar dit item bij hoort.</summary>
     [Range(1, int.MaxValue)]
     public int OrderId { get; init; }
 
