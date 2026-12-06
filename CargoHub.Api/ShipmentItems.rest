@@ -21,7 +21,7 @@ POST {{baseUrl}}/api/shipmentItems
 Content-Type: application/json
 
 {
-  "ShipmentId" : 999,
+  "ShipmentId" : 99999999,
   "ItemId" : 9,
   "Amount" : 20
 }

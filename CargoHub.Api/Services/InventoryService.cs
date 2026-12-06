@@ -48,6 +48,8 @@ public class InventoryService : IInventoryService
             LocationId = dto.LocationId,
             QuantityOnHand = dto.QuantityOnHand,
             QuantityExpected = dto.QuantityExpected,
+            QuantityOrdered = dto.QuantityOrdered,
+            QuantityAllocated = dto.QuantityAllocated,
             CreatedAt = DateTime.UtcNow,
             UpdatedAt = DateTime.UtcNow
         };

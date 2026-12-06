@@ -24,14 +24,14 @@ public static class JsonSeeder
         await SeedAsync<ItemLine>(db, "item_line.json");
         await SeedAsync<ItemGroup>(db, "item_group.json");
         //await SeedAsync<ItemType>(db, "item_type.json");
-        await SeedAsync<Location>(db, "location.json");
+        var locationReplacements = await SeedLocationsAsync(db, "location.json");
         await SeedAsync<Item>(db, "item.json");
-        await SeedWithoutIdAsync<Inventory>(db, "inventory.json");
+        await SeedInventoryAsync(db, "inventory.json", locationReplacements);
         await SeedAsync<Order>(db, "order.json");
         //await SeedAsync<Transfer>(db, "transfer.json");
         await SeedAsync<OrderItem>(db, "order_item.json");
         await SeedAsync<Shipment>(db, "shipment.json");
-        //await SeedAsync<TransferItem>(db, "transfer_item.json");
+        //await SeedAsync<TransferItem>(db, "transfer_item.json");y
         await SeedAsync<ShipmentItem>(db, "shipment_item.json");
 
 
@@ -96,9 +96,78 @@ public static class JsonSeeder
         }
     }
 
+    private static async Task<Dictionary<int, int>> SeedLocationsAsync(AppDbContext db, string fileName)
+    {
+        var replacedBy = new Dictionary<int, int>();
+
+        var path = Path.Combine(AppContext.BaseDirectory, "Data", "Json", fileName);
+        if (!File.Exists(path))
+        {
+            SeedLogger.Log($"{fileName}: file not found ({path}), skipped.");
+            return replacedBy;
+        }
+
+        try
+        {
+            await using var stream = File.OpenRead(path);
+            var records = await JsonSerializer.DeserializeAsync<List<Location>>(stream, JsonOptions)
+                        ?? new List<Location>();
+
+            records = records.DistinctBy(r => r.Id).ToList();
+
+            var kept = new List<Location>();
+            foreach (var group in records.GroupBy(l => l.Code))
+            {
+                var ordered = group.OrderBy(l => l.Id).ToList();
+                var keep = ordered.First();
+                kept.Add(keep);
+
+                foreach (var dropped in ordered.Skip(1))
+                {
+                    replacedBy[dropped.Id] = keep.Id;
+                }
+            }
+            records = kept;
+
+            if (replacedBy.Count > 0)
+            {
+                var pairs = string.Join(", ", replacedBy.Select(p => $"{p.Key} to {p.Value}"));
+                SeedLogger.Log($"{fileName}: {replacedBy.Count} duplicate codes merged ({pairs}).");
+            }
+
+            var existingIds = (await db.Locations.Select(e => e.Id).ToListAsync()).ToHashSet();
+            var newRecords = records.Where(r => !existingIds.Contains(r.Id)).ToList();
+            var alreadyPresentInDb = records.Count - newRecords.Count;
+
+            if (newRecords.Count == 0)
+            {
+                SeedLogger.Log($"{fileName}: nothing to do, all {records.Count} rows already exist.");
+                return replacedBy;
+            }
+
+            db.Locations.AddRange(newRecords);
+            await db.SaveChangesAsync();
+            await ResetSequenceAsync<Location>(db);
+
+            SeedLogger.Log($"{fileName}: {newRecords.Count} added, {alreadyPresentInDb} already present, 0 errors.");
+        }
+        catch (Exception ex)
+        {
+            db.ChangeTracker.Clear();
+            SeedLogger.Log($"{fileName}: ERROR - {ex.GetBaseException().Message}");
+        }
+
+        return replacedBy;
+    }
+
+
+
+
+
+
+
     // imports records without ids, but only if the table is empty
-    private static async Task SeedWithoutIdAsync<T>(AppDbContext db, string fileName)
-        where T : class
+    private static async Task SeedInventoryAsync(AppDbContext db, string fileName, Dictionary<int, int> replacedLocationIds)
     {
         var path = Path.Combine(AppContext.BaseDirectory, "Data", "Json", fileName);
         if (!File.Exists(path))
@@ -109,19 +178,29 @@ public static class JsonSeeder
 
         try
         {
-            if (await db.Set<T>().AnyAsync())
-            {
-                SeedLogger.Log($"{fileName}: nothing to do, table already contains data (file has no ids).");
-                return;
-            }
-
             await using var stream = File.OpenRead(path);
-            var records = await JsonSerializer.DeserializeAsync<List<T>>(stream, JsonOptions) ?? new List<T>();
-
-            db.Set<T>().AddRange(records);
+            var records = await JsonSerializer.DeserializeAsync<List<Inventory>>(stream, JsonOptions) ?? new List<Inventory>();
+            var changed = 0;
+            foreach (var row in records)
+            {
+                if (replacedLocationIds.TryGetValue(row.LocationId, out var newId))
+                {
+                    row.LocationId = newId;
+                    changed++;
+                }
+            }
+            SeedLogger.Log($"{fileName}: {changed} rows moved to merged locations.");
+            var existing = (await db.Inventories
+                .Select(i => new { i.ItemId, i.LocationId })
+                .ToListAsync())
+                .ToHashSet();
+            var newRecords = records
+                .Where(r => !existing.Contains(new { r.ItemId, r.LocationId }))
+                .ToList();
+            if (newRecords.Count == 0) { SeedLogger.Log($"{fileName}: nothing to do, all {records.Count} rows already exist."); return; }
+            db.Set<Inventory>().AddRange(newRecords);
             await db.SaveChangesAsync();
-
-            SeedLogger.Log($"{fileName}: {records.Count} added (table was empty), 0 errors.");
+            SeedLogger.Log($"{fileName}: {newRecords.Count} added, {records.Count - newRecords.Count} already present, 0 errors.");
         }
         catch (Exception ex)
         {

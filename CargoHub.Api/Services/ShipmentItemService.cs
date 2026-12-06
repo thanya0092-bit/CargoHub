@@ -60,7 +60,18 @@ public class ShipmentItemService : IShipmentItemService
     {
         var shipmentItem = await _shipmentItems.GetByIdAsync(id);
         if (shipmentItem is null) return null;
-
+        var shipment = await _shipments.GetByIdAsync(dto.ShipmentId);
+        if (shipment is null)
+        {
+            throw new BadRequestException($"There is no shipment with id {dto.ShipmentId}");
+        }
+        var item = await _items.GetByIdAsync(dto.ItemId);
+        if (item is null)
+        {
+            throw new BadRequestException($"There is no item with id {dto.ItemId}");
+        }
+        shipmentItem.ShipmentId = dto.ShipmentId;
+        shipmentItem.ItemId = dto.ItemId;
         shipmentItem.Amount = dto.Amount;
 
         _shipmentItems.Update(shipmentItem);

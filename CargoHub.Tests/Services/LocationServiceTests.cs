@@ -65,6 +65,8 @@ public class LocationServiceTests
     {
         var repository = new TestRepository<Location>();
         var created = new DateTime(2025, 1, 1, 0, 0, 0, DateTimeKind.Utc);
+        var repositoryW = new TestRepository<Warehouse>();
+        repositoryW.Items.Add(new Warehouse { Id = 1, });
         repository.Items.Add(new Location
         {
             Id = 1,
@@ -74,7 +76,7 @@ public class LocationServiceTests
             CreatedAt = created,
             UpdatedAt = created
         });
-        var service = new LocationService(repository, new TestRepository<Warehouse>());
+        var service = new LocationService(repository, repositoryW);
         var updateDto = new UpdateLocationDto
         {
             WarehouseId = 1,
@@ -82,8 +84,6 @@ public class LocationServiceTests
             Name = "Location 2",
         } ;
 
-
-        
         var before = DateTime.UtcNow;
         var result = await service.UpdateAsync(1, updateDto);
         var after = DateTime.UtcNow;
@@ -139,5 +139,63 @@ public class LocationServiceTests
         Assert.Empty(repository.Items);
     }
 
+    [Fact]
+    public async Task Create_CodeAlreadyExists_ReturnsConflict()
+    {
+        var repository = new TestRepository<Location>();
+        repository.Items.Add(new Location { Id = 1, Code = "LOC-000001" });
+        var repositoryW = new TestRepository<Warehouse>();
+        repositoryW.Items.Add(new Warehouse { Id = 1});
+        var service = new LocationService(repository, repositoryW);
+        var createDto = new CreateLocationDto
+        {
+            WarehouseId = 1,
+            Code = "LOC-000001",
+            Name = "Location 2",
+        } ;
 
+        await Assert.ThrowsAsync<ConflictException>(
+        () => service.CreateAsync(createDto));
+        Assert.Single(repository.Items);
+    }
+
+    [Fact]
+    public async Task Update_IdDoesNotExist_ReturnsNotFound()
+    {
+        var repository = new TestRepository<Location>();
+        var service = new LocationService(repository, new TestRepository<Warehouse>());
+
+        var result = await service.UpdateAsync(1, new UpdateLocationDto { Code = "LOC-000002", Name = "Location 2" });
+        Assert.Null(result);
+    }
+
+    [Fact]
+    public async Task Update_WarehouseDoesNotExist_NotSaved()
+    {
+        var repository = new TestRepository<Location>();
+        repository.Items.Add(new Location { Id = 1, WarehouseId = 1, Code = "LOC-000001", Name = "Location 1" });
+        var repositoryW = new TestRepository<Warehouse>();
+        repositoryW.Items.Add(new Warehouse { Id = 1});
+        var service = new LocationService(repository, repositoryW);
+        var updateDto = new UpdateLocationDto
+        {
+            WarehouseId = 2,
+            Code = "LOC-000002",
+            Name = "Location 2",
+        } ;
+
+        await Assert.ThrowsAsync<BadRequestException>(
+        () => service.UpdateAsync(1, updateDto));
+        Assert.Single(repository.Items);
+    }
+
+    [Fact]
+    public async Task Delete_IdDoesNotExist_ReturnsFalse()
+    {
+        var repository = new TestRepository<Location>();
+        var service = new LocationService(repository, new TestRepository<Warehouse>());
+
+        var result = await service.DeleteAsync(1);
+        Assert.False(result);
+    }
 }

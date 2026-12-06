@@ -207,11 +207,11 @@ public static class SeedData
         // Shipments
         var shipment1 = new Shipment
                 {
-                    Reference = "SHIP-000001",
                     Order = Order1,
+                    Reference = "SHIP-001",
                     ShipmentDate = DateTime.UtcNow,
                     ShipmentType = "Standard",
-                    ShipmentStatus = "Pending",
+                    ShipmentStatus = "Scheduled",
                     CarrierName = "DHL",
                     ShippingMethod = "Ground",
                     PaymentType = "Prepaid",
