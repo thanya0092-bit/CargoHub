@@ -13,3 +13,9 @@ public class BadRequestException : AppException
     public override int StatusCode => StatusCodes.Status400BadRequest;
     public BadRequestException(string message) : base(message) { }
 }
+
+public class ConflictException : AppException
+{
+    public override int StatusCode => StatusCodes.Status409Conflict;
+    public ConflictException(string message) : base(message) { }
+}
