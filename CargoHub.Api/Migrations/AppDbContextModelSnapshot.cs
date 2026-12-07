@@ -550,7 +550,7 @@ namespace CargoHub.Api.Migrations
                     b.Property<DateTime>("UpdatedAt")
                         .HasColumnType("timestamp with time zone");
 
-                    b.Property<string>("Zip_Code")
+                    b.Property<string>("ZipCode")
                         .IsRequired()
                         .HasColumnType("text");
 

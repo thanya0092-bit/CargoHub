@@ -15,7 +15,7 @@ jobs:
         image: postgres:18
         env:
           POSTGRES_USER: postgres
-          POSTGRES_PASSWORD: ${{ secrets.POSTGRES_PASSWORD }}
+          POSTGRES_PASSWORD: postgres
         ports:
           - 5432:5432
         options: >-
@@ -46,4 +46,4 @@ jobs:
     - name: Integration tests
       run: dotnet test --no-build --filter "FullyQualifiedName~Integration"
       env:
-        TEST_DB: Host=localhost;Port=5432;Username=postgres;Password=${{ secrets.POSTGRES_PASSWORD }}
+        TEST_DB: Host=localhost;Port=5432;Username=postgres;Password=postgres
