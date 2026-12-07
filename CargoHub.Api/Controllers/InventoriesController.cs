@@ -26,6 +26,14 @@ public class InventoriesController : ControllerBase
         return inventory is null ? NotFound() : Ok(inventory);
     }
 
+    [HttpGet("~/api/items/{itemId:int}/inventories")]
+    public async Task<ActionResult<List<InventoryDto>>> GetByItem(int itemId)
+        => Ok(await _inventories.GetByItemIdAsync(itemId));
+
+    [HttpGet("~/api/items/{itemId:int}/inventories/totals")]
+    public async Task<ActionResult<InventoryTotalsDto>> GetTotalsForItem(int itemId)
+        => Ok(await _inventories.GetTotalsForItemAsync(itemId));
+
     [HttpPost]
     public async Task<ActionResult<InventoryDto>> Create(CreateInventoryDto dto)
     {
