@@ -30,6 +30,39 @@ public class InventoryService : IInventoryService
         return inventory is null ? null : ToDto(inventory);
     }
 
+    public async Task<List<InventoryDto>> GetByItemIdAsync(int itemId)
+    {
+        var item = await _items.GetByIdAsync(itemId);
+        if (item is null)
+        {
+            throw new NotFoundException($"There is no item with id {itemId}");
+        }
+        var inventories = await _inventories.FindAsync(i => i.ItemId == itemId);
+        return inventories.Select(ToDto).ToList();
+    }
+
+    public async Task<InventoryTotalsDto> GetTotalsForItemAsync(int itemId)
+    {
+        var item = await _items.GetByIdAsync(itemId);
+        if (item is null)
+        {
+            throw new NotFoundException($"There is no item with id {itemId}");
+        }
+        var inventories = await _inventories.FindAsync(i => i.ItemId == itemId);
+        var totalQuantityOnHand = inventories.Sum(i => i.QuantityOnHand);
+        var totalQuantityExpected = inventories.Sum(i => i.QuantityExpected);
+        var totalQuantityOrdered = inventories.Sum(i => i.QuantityOrdered);
+        var totalQuantityAllocated = inventories.Sum(i => i.QuantityAllocated);
+
+        return new InventoryTotalsDto
+        {
+            TotalExpected = totalQuantityExpected,
+            TotalOrdered = totalQuantityOrdered,
+            TotalAllocated = totalQuantityAllocated,
+            TotalAvailable = totalQuantityOnHand - totalQuantityAllocated
+        };
+    }
+
     public async Task<InventoryDto> CreateAsync(CreateInventoryDto dto)
     {
         var item = await _items.GetByIdAsync(dto.ItemId);
@@ -42,6 +75,25 @@ public class InventoryService : IInventoryService
         {
             throw new BadRequestException($"There is no location with id {dto.LocationId}");
         }
+        var existing = await _inventories.FindAsync(
+            i => i.ItemId == dto.ItemId && i.LocationId == dto.LocationId);
+
+        if (existing.Any())
+        {
+            throw new ConflictException(
+                $"Inventory for item {dto.ItemId} at location {dto.LocationId} already exists");
+        }
+
+        if (dto.QuantityOnHand < 0 || dto.QuantityExpected < 0 || dto.QuantityOrdered < 0 || dto.QuantityAllocated < 0)
+        {
+            throw new ConflictException("Quantities cannot be negative");
+        }
+
+        if (dto.QuantityAllocated > dto.QuantityOnHand)
+        {
+            throw new ConflictException("Allocated quantity cannot exceed quantity on hand");
+        }
+
         var inventory = new Inventory
         {
             ItemId = dto.ItemId,
@@ -74,6 +126,14 @@ public class InventoryService : IInventoryService
         }
         var inventory = await _inventories.GetByIdAsync(id);
         if (inventory is null) return null;
+                var existing = await _inventories.FindAsync(
+            i => i.ItemId == dto.ItemId && i.LocationId == dto.LocationId);
+
+        if (existing.Any())
+        {
+            throw new ConflictException(
+                $"Inventory for item {dto.ItemId} at location {dto.LocationId} already exists");
+        }
 
         inventory.ItemId = dto.ItemId;
         inventory.LocationId = dto.LocationId;
