@@ -12,68 +12,68 @@ public static class SeedData
 
         // Items
         var item1 = new Item
-                {
-                    Code = "ITM-000001",
-                    Description = "Jumbo Summer Sprinkles IJsjes 6 Stuks",
-                    Barcode = "4313291212776",
-                    ModelNumber = "VS-10414",
-                    CommodityCode = 6268604,
-                    UnitWeight = 5,
-                    ItemLineId = 5,
-                    ItemGroupId = 3,
-                    ItemTypeId = 2,
-                    MinPurchaseQty = 24,
-                    CaseSize = 6,
-                    PackagingType = "Case",
-                    OrderMultiple = 1,
-                    SupplierId = 17,
-                    SupplierSku = "SKU-9642297",
-                    CreatedAt = DateTime.UtcNow,
-                    UpdatedAt = DateTime.UtcNow
-                };
+        {
+            Code = "ITM-000001",
+            Description = "Jumbo Summer Sprinkles IJsjes 6 Stuks",
+            Barcode = "4313291212776",
+            ModelNumber = "VS-10414",
+            CommodityCode = 6268604,
+            UnitWeight = 5,
+            ItemLineId = 5,
+            ItemGroupId = 3,
+            ItemTypeId = 2,
+            MinPurchaseQty = 24,
+            CaseSize = 6,
+            PackagingType = "Case",
+            OrderMultiple = 1,
+            SupplierId = 17,
+            SupplierSku = "SKU-9642297",
+            CreatedAt = DateTime.UtcNow,
+            UpdatedAt = DateTime.UtcNow
+        };
 
         // warehouses
         var warehouse1 = new Warehouse
-                {
-                    Code = "VGH-AMB",
-                    Name = "Jumbo DC Veghel Ambient",
-                    Address = "De Amert 409",
-                    City = "Veghel",
-                    Zip_Code = "5462 GH",
-                    Province = "Noord-Brabant",
-                    Country = "Netherlands",
-                    ContactName = "Ali Schellekens",
-                    ContactPhone = "(032) 1819600",
-                    ContactEmail = "vgh-amb@jumbo-logistiek.nl",
-                    CreatedAt = new DateTime(2024, 6, 21, 22, 43, 23, DateTimeKind.Utc),
-                    UpdatedAt = new DateTime(2024, 6, 23, 4, 51, 45, DateTimeKind.Utc)
-                };
+        {
+            Code = "VGH-AMB",
+            Name = "Jumbo DC Veghel Ambient",
+            Address = "De Amert 409",
+            City = "Veghel",
+            Zip_Code = "5462 GH",
+            Province = "Noord-Brabant",
+            Country = "Netherlands",
+            ContactName = "Ali Schellekens",
+            ContactPhone = "(032) 1819600",
+            ContactEmail = "vgh-amb@jumbo-logistiek.nl",
+            CreatedAt = new DateTime(2024, 6, 21, 22, 43, 23, DateTimeKind.Utc),
+            UpdatedAt = new DateTime(2024, 6, 23, 4, 51, 45, DateTimeKind.Utc)
+        };
 
         // Locations
         var location1 = new Location
-                {
-                    Warehouse = warehouse1,
-                    Code = "LOC-000001",
-                    Name = "Location 1",
-                    CreatedAt = DateTime.UtcNow,
-                    UpdatedAt = DateTime.UtcNow
-                };
+        {
+            Warehouse = warehouse1,
+            Code = "LOC-000001",
+            Name = "Location 1",
+            CreatedAt = DateTime.UtcNow,
+            UpdatedAt = DateTime.UtcNow
+        };
         var location2 = new Location
-                {
-                    Warehouse = warehouse1,
-                    Code = "LOC-000002",
-                    Name = "Location 2",
-                    CreatedAt = DateTime.UtcNow,
-                    UpdatedAt = DateTime.UtcNow
-                };
+        {
+            Warehouse = warehouse1,
+            Code = "LOC-000002",
+            Name = "Location 2",
+            CreatedAt = DateTime.UtcNow,
+            UpdatedAt = DateTime.UtcNow
+        };
         var location3 = new Location
-                {
-                    Warehouse = warehouse1,
-                    Code = "LOC-000003",
-                    Name = "Location 3",
-                    CreatedAt = DateTime.UtcNow,
-                    UpdatedAt = DateTime.UtcNow
-                };
+        {
+            Warehouse = warehouse1,
+            Code = "LOC-000003",
+            Name = "Location 3",
+            CreatedAt = DateTime.UtcNow,
+            UpdatedAt = DateTime.UtcNow
+        };
 
         // Inventories
         // var inventory1 = new Inventory
@@ -132,161 +132,161 @@ public static class SeedData
 
         // Clients
         var Client1 = new Client
-                {
-                    Name = "AH Barendrecht",
-                    Address = "Kruispunt 1",
-                    City = "Barendrecht",
-                    ZipCode = "2991KK",
-                    Province = "Zuid-Holland",
-                    Country = "Netherlands",
-                    ContactName = "Jan Pieter",
-                    ContactPhone = "1111111112",
-                    ContactEmail = "JanPieter@gmail.com",
-                    CreatedAt = DateTime.UtcNow,
-                    UpdatedAt = DateTime.UtcNow
-                };
+        {
+            Name = "AH Barendrecht",
+            Address = "Kruispunt 1",
+            City = "Barendrecht",
+            ZipCode = "2991KK",
+            Province = "Zuid-Holland",
+            Country = "Netherlands",
+            ContactName = "Jan Pieter",
+            ContactPhone = "1111111112",
+            ContactEmail = "JanPieter@gmail.com",
+            CreatedAt = DateTime.UtcNow,
+            UpdatedAt = DateTime.UtcNow
+        };
         var Client2 = new Client
-                {
-                    Name = "Dirk Barendrecht",
-                    Address = "Kruispunt 1",
-                    City = "Barendrecht",
-                    ZipCode = "2991KK",
-                    Province = "Zuid-Holland",
-                    Country = "Netherlands",
-                    ContactName = "Jan Pieter",
-                    ContactPhone = "1111111113",
-                    ContactEmail = "JanPieter@gmail.com",
-                    CreatedAt = DateTime.UtcNow,
-                    UpdatedAt = DateTime.UtcNow
-                };
+        {
+            Name = "Dirk Barendrecht",
+            Address = "Kruispunt 1",
+            City = "Barendrecht",
+            ZipCode = "2991KK",
+            Province = "Zuid-Holland",
+            Country = "Netherlands",
+            ContactName = "Jan Pieter",
+            ContactPhone = "1111111113",
+            ContactEmail = "JanPieter@gmail.com",
+            CreatedAt = DateTime.UtcNow,
+            UpdatedAt = DateTime.UtcNow
+        };
         var Client3 = new Client
-                {
-                    Name = "Jumbo Barendrecht",
-                    Address = "Kruispunt 1",
-                    City = "Barendrecht",
-                    ZipCode = "2991KK",
-                    Province = "Zuid-Holland",
-                    Country = "Netherlands",
-                    ContactName = "Jan Pieter",
-                    ContactPhone = "1111111114",
-                    ContactEmail = "JanPieter@gmail.com",
-                    CreatedAt = DateTime.UtcNow,
-                    UpdatedAt = DateTime.UtcNow
-                };
+        {
+            Name = "Jumbo Barendrecht",
+            Address = "Kruispunt 1",
+            City = "Barendrecht",
+            ZipCode = "2991KK",
+            Province = "Zuid-Holland",
+            Country = "Netherlands",
+            ContactName = "Jan Pieter",
+            ContactPhone = "1111111114",
+            ContactEmail = "JanPieter@gmail.com",
+            CreatedAt = DateTime.UtcNow,
+            UpdatedAt = DateTime.UtcNow
+        };
         // Orders
         var Order1 = new Order
-                {
-                    ClientId = 1,
-                    OrderDate = new DateTime(2025, 2, 19, 22, 56, 43, DateTimeKind.Utc),
-                    RequestDate = new DateTime(2025, 2, 22, 11, 31, 51, DateTimeKind.Utc),
-                    Reference = "ORD-000001",
-                    CustomerPoNumber = "PO-984166",
-                    OrderStatus = "Pending",
-                    ShippingNotes = null,
-                    WarehouseId = 1,
-                    ShipToClientId = 2,
-                    BillToClientId = 3,
-                    CreatedAt = DateTime.UtcNow,
-                    UpdatedAt = DateTime.UtcNow
-                };
+        {
+            ClientId = 1,
+            OrderDate = new DateTime(2025, 2, 19, 22, 56, 43, DateTimeKind.Utc),
+            RequestDate = new DateTime(2025, 2, 22, 11, 31, 51, DateTimeKind.Utc),
+            Reference = "ORD-000001",
+            CustomerPoNumber = "PO-984166",
+            OrderStatus = "Pending",
+            ShippingNotes = null,
+            WarehouseId = 1,
+            ShipToClientId = 2,
+            BillToClientId = 3,
+            CreatedAt = DateTime.UtcNow,
+            UpdatedAt = DateTime.UtcNow
+        };
         var Order2 = new Order
-                {
-                    ClientId = 2,
-                    OrderDate = new DateTime(2025, 2, 19, 22, 56, 43, DateTimeKind.Utc),
-                    RequestDate = new DateTime(2025, 2, 22, 11, 31, 51, DateTimeKind.Utc),
-                    Reference = "ORD-000002",
-                    CustomerPoNumber = "PO-984166",
-                    OrderStatus = "Pending",
-                    ShippingNotes = null,
-                    WarehouseId = 1,
-                    ShipToClientId = 2,
-                    BillToClientId = 3,
-                    CreatedAt = DateTime.UtcNow,
-                    UpdatedAt = DateTime.UtcNow
-                };
+        {
+            ClientId = 2,
+            OrderDate = new DateTime(2025, 2, 19, 22, 56, 43, DateTimeKind.Utc),
+            RequestDate = new DateTime(2025, 2, 22, 11, 31, 51, DateTimeKind.Utc),
+            Reference = "ORD-000002",
+            CustomerPoNumber = "PO-984166",
+            OrderStatus = "Pending",
+            ShippingNotes = null,
+            WarehouseId = 1,
+            ShipToClientId = 2,
+            BillToClientId = 3,
+            CreatedAt = DateTime.UtcNow,
+            UpdatedAt = DateTime.UtcNow
+        };
         // Shipments
         var shipment1 = new Shipment
-                {
-                    Order = Order1,
-                    Reference = "SHIP-001",
-                    ShipmentDate = DateTime.UtcNow,
-                    ShipmentType = "Standard",
-                    ShipmentStatus = "Scheduled",
-                    CarrierName = "DHL",
-                    ShippingMethod = "Ground",
-                    PaymentType = "Prepaid",
-                    CreatedAt = DateTime.UtcNow,
-                    UpdatedAt = DateTime.UtcNow
-                };
+        {
+            Reference = "SHIP-000001",
+            Order = Order1,
+            ShipmentDate = DateTime.UtcNow,
+            ShipmentType = "Standard",
+            ShipmentStatus = "Pending",
+            CarrierName = "DHL",
+            ShippingMethod = "Ground",
+            PaymentType = "Prepaid",
+            CreatedAt = DateTime.UtcNow,
+            UpdatedAt = DateTime.UtcNow
+        };
         // Shipment Items
         var ShipmentItem1 = new ShipmentItem
-                {
-                    Shipment = shipment1,
-                    Item = item1,
-                    Amount = 20,
-                };
-        
+        {
+            Shipment = shipment1,
+            Item = item1,
+            Amount = 20,
+        };
+
         // Order Items
         var OrderItem1 = new OrderItem
-                {
-                    OrderId = 1,
-                    ItemId = 82,
-                    Amount = 24,
-                    UnitPrice = 21.34m
-                };
+        {
+            OrderId = 1,
+            ItemId = 82,
+            Amount = 24,
+            UnitPrice = 21.34m
+        };
         var OrderItem2 = new OrderItem
-                {
-                    OrderId = 2,
-                    ItemId = 478,
-                    Amount = 69,
-                    UnitPrice = 10.4m
-                };
+        {
+            OrderId = 2,
+            ItemId = 478,
+            Amount = 69,
+            UnitPrice = 10.4m
+        };
         // Suppliers
         var Supplier1 = new Supplier
-                {
-                    Code = "SUP-000001",
-                    Name = "FrieslandCampina Nederland B.V.",
-                    Address = "Dinaweg 1",
-                    City = "Amsterdam",
-                    ZipCode = "3662LP",
-                    Province = "Limburg",
-                    Country = "Netherlands",
-                    ContactName = "Gerda de Heer",
-                    PhoneNumber = "1111111111",
-                    Reference = "Campina",
-                    CreatedAt = DateTime.UtcNow,
-                    UpdatedAt = DateTime.UtcNow
-                };
+        {
+            Code = "SUP-000001",
+            Name = "FrieslandCampina Nederland B.V.",
+            Address = "Dinaweg 1",
+            City = "Amsterdam",
+            ZipCode = "3662LP",
+            Province = "Limburg",
+            Country = "Netherlands",
+            ContactName = "Gerda de Heer",
+            PhoneNumber = "1111111111",
+            Reference = "Campina",
+            CreatedAt = DateTime.UtcNow,
+            UpdatedAt = DateTime.UtcNow
+        };
         var Supplier2 = new Supplier
-                {
-                    Code = "SUP-000002",
-                    Name = "FrieslandCampina Nederland B.V.",
-                    Address = "Dinaweg 1",
-                    City = "Amsterdam",
-                    ZipCode = "3662LP",
-                    Province = "Limburg",
-                    Country = "Netherlands",
-                    ContactName = "Gerda de Heer",
-                    PhoneNumber = "1111111111",
-                    Reference = "Campina",
-                    CreatedAt = DateTime.UtcNow,
-                    UpdatedAt = DateTime.UtcNow
-                };
+        {
+            Code = "SUP-000002",
+            Name = "FrieslandCampina Nederland B.V.",
+            Address = "Dinaweg 1",
+            City = "Amsterdam",
+            ZipCode = "3662LP",
+            Province = "Limburg",
+            Country = "Netherlands",
+            ContactName = "Gerda de Heer",
+            PhoneNumber = "1111111111",
+            Reference = "Campina",
+            CreatedAt = DateTime.UtcNow,
+            UpdatedAt = DateTime.UtcNow
+        };
         var Supplier3 = new Supplier
-                {
-                    Code = "SUP-000003",
-                    Name = "FrieslandCampina Nederland B.V.",
-                    Address = "Dinaweg 1",
-                    City = "Amsterdam",
-                    ZipCode = "3662LP",
-                    Province = "Limburg",
-                    Country = "Netherlands",
-                    ContactName = "Gerda de Heer",
-                    PhoneNumber = "1111111111",
-                    Reference = "Campina",
-                    CreatedAt = DateTime.UtcNow,
-                    UpdatedAt = DateTime.UtcNow
-                };
+        {
+            Code = "SUP-000003",
+            Name = "FrieslandCampina Nederland B.V.",
+            Address = "Dinaweg 1",
+            City = "Amsterdam",
+            ZipCode = "3662LP",
+            Province = "Limburg",
+            Country = "Netherlands",
+            ContactName = "Gerda de Heer",
+            PhoneNumber = "1111111111",
+            Reference = "Campina",
+            CreatedAt = DateTime.UtcNow,
+            UpdatedAt = DateTime.UtcNow
+        };
 
         // Insert in dependency order: parents before children
 
@@ -458,6 +458,85 @@ public static class SeedData
                     CreatedAt = new DateTime(2025, 8, 1, 15, 30, 26, DateTimeKind.Utc),
                     UpdatedAt = new DateTime(2025, 8, 15, 20, 20, 03, DateTimeKind.Utc)
                 }
+            );
+
+            await context.SaveChangesAsync();
+        }
+
+        // Item types
+        if (!await context.ItemTypes.AnyAsync())
+        {
+            context.ItemTypes.AddRange(
+                new ItemType
+                {
+                    Name = "Electronics",
+                    Description = "Electronic devices and gadgets",
+                    CreatedAt = DateTime.UtcNow,
+                    UpdatedAt = DateTime.UtcNow
+                },
+                new ItemType
+                {
+                    Name = "Furniture",
+                    Description = "Home and office furniture",
+                    CreatedAt = DateTime.UtcNow,
+                    UpdatedAt = DateTime.UtcNow
+                },
+                new ItemType
+                {
+                    Name = "Clothing",
+                    Description = "Apparel and garments",
+                    CreatedAt = DateTime.UtcNow,
+                    UpdatedAt = DateTime.UtcNow
+                }
+            );
+
+            await context.SaveChangesAsync();
+        }
+
+        // Transfers
+        if (!await context.Transfers.AnyAsync())
+        {
+            context.Transfers.AddRange(
+                new Transfer
+                {
+                    Reference = "TRF-000001",
+                    FromLocationId = 1,
+                    ToLocationId = 2,
+                    TransferStatus = "Scheduled",
+                    CreatedAt = DateTime.UtcNow,
+                    UpdatedAt = DateTime.UtcNow
+                },
+                new Transfer
+                {
+                    Reference = "TRF-000002",
+                    FromLocationId = 2,
+                    ToLocationId = 3,
+                    TransferStatus = "Processed",
+                    CreatedAt = DateTime.UtcNow,
+                    UpdatedAt = DateTime.UtcNow
+                },
+                new Transfer
+                {
+                    Reference = "TRF-000003",
+                    FromLocationId = 3,
+                    ToLocationId = 1,
+                    TransferStatus = "Scheduled",
+                    CreatedAt = DateTime.UtcNow,
+                    UpdatedAt = DateTime.UtcNow
+                }
+            );
+
+            await context.SaveChangesAsync();
+        }
+
+        // Transfer items
+        if (!await context.TransferItems.AnyAsync())
+        {
+            context.TransferItems.AddRange(
+                new TransferItem { TransferId = 1, ItemId = 190, Amount = 67 },
+                new TransferItem { TransferId = 1, ItemId = 529, Amount = 58 },
+                new TransferItem { TransferId = 2, ItemId = 10, Amount = 50 },
+                new TransferItem { TransferId = 3, ItemId = 20, Amount = 12 }
             );
 
             await context.SaveChangesAsync();
