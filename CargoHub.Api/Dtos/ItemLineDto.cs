@@ -1,3 +1,5 @@
+using System.ComponentModel.DataAnnotations;
+
 namespace CargoHub.Api.Dtos;
 
 public record ItemLineDto
@@ -11,12 +13,22 @@ public record ItemLineDto
 
 public record CreateItemLineDto
 {
+    [Required]
+    [StringLength(100)]
     public string Name { get; set; } = string.Empty;
+
+    [Required]
+    [StringLength(100)]
     public string Description { get; set; } = string.Empty;
 }
 
 public record UpdateItemLineDto
 {
+    [Required]
+    [StringLength(100)]
     public string Name { get; set; } = string.Empty;
+
+    [Required]
+    [StringLength(100)]
     public string Description { get; set; } = string.Empty;
 }

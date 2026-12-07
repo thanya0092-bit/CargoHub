@@ -1,4 +1,4 @@
-
+using CargoHub.Api.Exceptions;
 using CargoHub.Api.Dtos;
 using CargoHub.Api.Models;
 using CargoHub.Api.Repositories;
@@ -8,10 +8,23 @@ namespace CargoHub.Api.Services;
 public class ItemService : IItemService
 {
     private readonly IRepository<Item> _items;
+    private readonly IRepository<ItemLine> _itemLines;
+    private readonly IRepository<ItemGroup> _itemGroups;
+    private readonly IRepository<Supplier> _suppliers;
+    // private readonly IRepository<ItemType> _itemTypes;
 
-    public ItemService(IRepository<Item> items)
+    public ItemService(
+        IRepository<Item> items,
+        IRepository<ItemLine> itemLines,
+        IRepository<ItemGroup> itemGroups,
+        IRepository<Supplier> suppliers)
+        // IRepository<ItemType> itemTypes)
     {
         _items = items;
+        _itemLines = itemLines;
+        _itemGroups = itemGroups;
+        _suppliers = suppliers;
+        // _itemTypes = itemTypes;
     }
 
     public async Task<List<ItemDto>> GetAllAsync()
@@ -28,6 +41,30 @@ public class ItemService : IItemService
 
     public async Task<ItemDto> CreateAsync(CreateItemDto dto)
     {
+        var itemLine = await _itemLines.GetByIdAsync(dto.ItemLineId);
+        if (itemLine is null)
+        {
+            throw new BadRequestException($"There is no item line with id {dto.ItemLineId}");
+        }
+
+        var itemGroup = await _itemGroups.GetByIdAsync(dto.ItemGroupId);
+        if (itemGroup is null)
+        {
+            throw new BadRequestException($"There is no item group with id {dto.ItemGroupId}");
+        }
+
+        var supplier = await _suppliers.GetByIdAsync(dto.SupplierId);
+        if (supplier is null)
+        {
+            throw new BadRequestException($"There is no supplier with id {dto.SupplierId}");
+        }
+
+        // var itemType = await _itemTypes.GetByIdAsync(dto.ItemTypeId);
+        // if (itemGroup is null)
+        // {
+        //     throw new BadRequestException($"There is no item type with id {dto.ItemTypeId}");
+        // }
+
         var item = new Item
         {
             Code = dto.Code,
@@ -62,6 +99,24 @@ public class ItemService : IItemService
 
         if (item is null)
             return null;
+
+        var itemLine = await _itemLines.GetByIdAsync(dto.ItemLineId);
+        if (itemLine is null)
+        {
+            throw new BadRequestException($"There is no item line with id {dto.ItemLineId}");
+        }
+
+        var itemGroup = await _itemGroups.GetByIdAsync(dto.ItemGroupId);
+        if (itemGroup is null)
+        {
+            throw new BadRequestException($"There is no item group with id {dto.ItemGroupId}");
+        }
+
+        var supplier = await _suppliers.GetByIdAsync(dto.SupplierId);
+        if (supplier is null)
+        {
+            throw new BadRequestException($"There is no supplier with id {dto.SupplierId}");
+        }
 
         item.Code = dto.Code;
         item.Description = dto.Description;

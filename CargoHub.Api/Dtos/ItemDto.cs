@@ -1,3 +1,5 @@
+using System.ComponentModel.DataAnnotations;
+
 namespace CargoHub.Api.Dtos;
 
 public record ItemDto
@@ -25,40 +27,108 @@ public record ItemDto
 
 public record CreateItemDto
 {
+    [Required]
+    [StringLength(100)]
     public string Code { get; set; } = string.Empty;
+
+    [Required]
+    [StringLength(100)]
     public string Description { get; set; } = string.Empty;
+
+    [Required]
+    [StringLength(100)]
     public string Barcode { get; set; } = string.Empty;
+
+    [Required]
+    [StringLength(100)]
     public string ModelNumber { get; set; } = string.Empty;
+    
+    [Range(0, int.MaxValue)]
     public int CommodityCode { get; set; }
+
+    [Range(0.01, int.MaxValue)]
     public decimal UnitWeight { get; set; }
+
+    [Range(1, int.MaxValue)]
     public int MinPurchaseQty { get; set; }
+
+    [Range(1, int.MaxValue)]
     public int CaseSize { get; set; }
+
+    [Required]
+    [AllowedValues("Case", "Carton", "Pallet", "None")]
     public string PackagingType { get; set; } = string.Empty;
+
+    [Range(1, int.MaxValue)]
     public int OrderMultiple { get; set; }
+
+    [Required]
+    [StringLength(100)]    
     public string SupplierSku { get; set; } = string.Empty;
 
+    [Range(1, int.MaxValue)]
     public int ItemLineId { get; set; }
+
+    [Range(1, int.MaxValue)]
     public int ItemGroupId { get; set; }
+
+    [Range(1, int.MaxValue)]
     public int ItemTypeId { get; set; }
+
+    [Range(1, int.MaxValue)]
     public int SupplierId { get; set; }
 }
 
 public record UpdateItemDto
 {
+    [Required]
+    [StringLength(100)]
     public string Code { get; set; } = string.Empty;
+
+    [Required]
+    [StringLength(100)]
     public string Description { get; set; } = string.Empty;
+
+    [Required]
+    [StringLength(100)]
     public string Barcode { get; set; } = string.Empty;
+
+    [Required]
+    [StringLength(100)]
     public string ModelNumber { get; set; } = string.Empty;
+
+    [Range(0, int.MaxValue)]
     public int CommodityCode { get; set; }
+
+    [Range(0, int.MaxValue)]
     public decimal UnitWeight { get; set; }
+
+    [Range(1, int.MaxValue)]
     public int MinPurchaseQty { get; set; }
+
+    [Range(1, int.MaxValue)]
     public int CaseSize { get; set; }
+
+    [Required]
+    [AllowedValues("Case", "Carton", "Pallet", "None")]
     public string PackagingType { get; set; } = string.Empty;
+
+    [Range(1, int.MaxValue)]
     public int OrderMultiple { get; set; }
+
+    [Required]
+    [StringLength(100)]
     public string SupplierSku { get; set; } = string.Empty;
 
+    [Range(1, int.MaxValue)]
     public int ItemLineId { get; set; }
+
+    [Range(1, int.MaxValue)]
     public int ItemGroupId { get; set; }
+
+    [Range(1, int.MaxValue)]
     public int ItemTypeId { get; set; }
+
+    [Range(1, int.MaxValue)]
     public int SupplierId { get; set; }
 }
