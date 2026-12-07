@@ -45,7 +45,7 @@ public class OrdersService : IOrdersService
             throw new BadRequestException($"There is no warehouse with id {dto.WarehouseId}");
         }
 
-        if(dto.ShipToClientId != null)
+        if (dto.ShipToClientId != null)
         {
             var shipToClient = await _clients.GetByIdAsync(dto.ShipToClientId.Value); // .Value 
             if (shipToClient is null)
@@ -54,7 +54,7 @@ public class OrdersService : IOrdersService
             }
         }
 
-        if(dto.BillToClientId != null)
+        if (dto.BillToClientId != null)
         {
             var billToClient = await _clients.GetByIdAsync(dto.BillToClientId.Value);
             if (billToClient is null)
@@ -108,7 +108,7 @@ public class OrdersService : IOrdersService
             throw new BadRequestException($"There is no warehouse with id {dto.WarehouseId}");
         }
 
-        if(dto.ShipToClientId != null)
+        if (dto.ShipToClientId != null)
         {
             var shipToClient = await _clients.GetByIdAsync(dto.ShipToClientId.Value);
             if (shipToClient is null)
@@ -117,7 +117,7 @@ public class OrdersService : IOrdersService
             }
         }
 
-        if(dto.BillToClientId != null)
+        if (dto.BillToClientId != null)
         {
             var billToClient = await _clients.GetByIdAsync(dto.BillToClientId.Value);
             if (billToClient is null)

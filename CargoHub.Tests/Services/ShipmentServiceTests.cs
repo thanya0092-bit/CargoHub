@@ -38,7 +38,7 @@ public class ShipmentServiceTests
     {
         var repository = new TestRepository<Shipment>();
         var repositoryOrder = new TestRepository<Order>();
-        repositoryOrder.Items.Add(new Order { Id = 1});
+        repositoryOrder.Items.Add(new Order { Id = 1 });
         var service = new ShipmentService(repository, repositoryOrder);
         var createDto = new CreateShipmentDto
         {
@@ -52,7 +52,7 @@ public class ShipmentServiceTests
             PaymentType = "Prepaid"
         };
 
-        
+
         var before = DateTime.UtcNow;
         var result = await service.CreateAsync(createDto);
         var after = DateTime.UtcNow;
@@ -85,7 +85,7 @@ public class ShipmentServiceTests
             PaymentType = "Prepaid"
         });
         var repositoryOrder = new TestRepository<Order>();
-        repositoryOrder.Items.Add(new Order { Id = 1});
+        repositoryOrder.Items.Add(new Order { Id = 1 });
         var service = new ShipmentService(repository, repositoryOrder);
         var updateDto = new UpdateShipmentDto
         {
@@ -98,7 +98,7 @@ public class ShipmentServiceTests
             PaymentType = "Prepaid"
         };
 
-        
+
         var before = DateTime.UtcNow;
         var result = await service.UpdateAsync(1, updateDto);
         var after = DateTime.UtcNow;
