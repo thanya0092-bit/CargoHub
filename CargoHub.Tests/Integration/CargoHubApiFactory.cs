@@ -5,6 +5,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Npgsql;
+using Microsoft.EntityFrameworkCore.Infrastructure;
 
 namespace CargoHub.Tests.Integration;
 
@@ -19,7 +20,7 @@ public class CargoHubApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
 
     public CargoHubApiFactory()
     {
-        // Use the TEST_DB environment variable if it is set -> nog niet van toepassing
+        // Use the TEST_DB environment variable if it is set -> not yet usable
 
         var baseConnectionString = Environment.GetEnvironmentVariable("TEST_DB")
             ?? "Host=localhost;Port=5432;Username=postgres;Password=postgres";
@@ -39,12 +40,13 @@ public class CargoHubApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
     }
 
     // Replaces the database from appsettings.json with the test database.
-    // AppDbContext met testdatabase   
+    // AppDbContext with testdatabase   
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
         builder.ConfigureServices(services =>
         {
             services.RemoveAll<DbContextOptions<AppDbContext>>();
+            services.RemoveAll<IDbContextOptionsConfiguration<AppDbContext>>();
             services.AddDbContext<AppDbContext>(options => options.UseNpgsql(_connectionString));
         });
     }
@@ -53,6 +55,7 @@ public class CargoHubApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
     async Task IAsyncLifetime.DisposeAsync() // xUnit version
     {
         await base.DisposeAsync();
+        NpgsqlConnection.ClearAllPools();
         await using var db = CreateDbContext();
         await db.Database.EnsureDeletedAsync();
     }
