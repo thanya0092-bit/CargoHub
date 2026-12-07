@@ -51,7 +51,7 @@ Content-Type: application/json
 
 {
   "ItemId": 1,
-  "LocationId": 3,
+  "LocationId": 4,
   "QuantityOnHand": 6000,
   "QuantityExpected":1500,
   "QuantityOrdered": 2500,
@@ -59,4 +59,4 @@ Content-Type: application/json
 }
 
 ### Delete a inventories
-DELETE {{baseUrl}}/api/inventories/1
+DELETE {{baseUrl}}/api/inventories/4801

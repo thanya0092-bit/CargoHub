@@ -24,6 +24,10 @@ public record CreateInventoryDto
     public int QuantityOnHand {get; init; }
     [Range(0, int.MaxValue)]
     public int QuantityExpected {get; init; }
+    [Range(0, int.MaxValue)]
+    public int QuantityOrdered { get; init; }
+    [Range(0, int.MaxValue)]
+    public int QuantityAllocated { get; init;}
 }
 
 public record UpdateInventoryDto
@@ -40,4 +44,12 @@ public record UpdateInventoryDto
     public int QuantityOrdered { get; init; }
     [Range(0, int.MaxValue)]
     public int QuantityAllocated { get; init;}
+}
+
+public record InventoryTotalsDto
+{
+    public int TotalExpected {get; init; }
+    public int TotalOrdered { get; init; }
+    public int TotalAllocated { get; init;}
+    public int TotalAvailable {get; init; }
 }

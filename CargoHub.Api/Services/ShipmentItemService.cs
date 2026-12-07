@@ -2,6 +2,7 @@ using CargoHub.Api.Dtos;
 using CargoHub.Api.Exceptions;
 using CargoHub.Api.Models;
 using CargoHub.Api.Repositories;
+using Microsoft.AspNetCore.Mvc;
 
 namespace CargoHub.Api.Services;
 
@@ -31,6 +32,17 @@ public class ShipmentItemService : IShipmentItemService
         return shipmentItem is null ? null : ToDto(shipmentItem);
     }
 
+    public async Task<List<ShipmentItemDto>> GetByShipmentIdAsync(int shipmentId)
+    {
+        var shipment = await _shipments.GetByIdAsync(shipmentId);
+        if (shipment is null)
+        {
+            throw new NotFoundException($"There is no shipment with id {shipmentId}");
+        }
+        var shipmentItems = await _shipmentItems.FindAsync(si => si.ShipmentId == shipmentId);
+        return shipmentItems.Select(ToDto).ToList();
+    }
+
     public async Task<ShipmentItemDto> CreateAsync(CreateShipmentItemDto dto)
     {
         var shipment = await _shipments.GetByIdAsync(dto.ShipmentId);
@@ -42,6 +54,10 @@ public class ShipmentItemService : IShipmentItemService
         if (item is null)
         {
             throw new BadRequestException($"There is no item with id {dto.ItemId}");
+        }
+        if (dto.Amount <= 0)
+        {
+            throw new BadRequestException($"Amount must be greater than 0");
         }
         var shipmentItem = new ShipmentItem
         {
@@ -60,7 +76,22 @@ public class ShipmentItemService : IShipmentItemService
     {
         var shipmentItem = await _shipmentItems.GetByIdAsync(id);
         if (shipmentItem is null) return null;
-
+        var shipment = await _shipments.GetByIdAsync(dto.ShipmentId);
+        if (shipment is null)
+        {
+            throw new BadRequestException($"There is no shipment with id {dto.ShipmentId}");
+        }
+        var item = await _items.GetByIdAsync(dto.ItemId);
+        if (item is null)
+        {
+            throw new BadRequestException($"There is no item with id {dto.ItemId}");
+        }
+        if (dto.Amount <= 0)
+        {
+            throw new BadRequestException($"Amount must be greater than 0");
+        }
+        shipmentItem.ShipmentId = dto.ShipmentId;
+        shipmentItem.ItemId = dto.ItemId;
         shipmentItem.Amount = dto.Amount;
 
         _shipmentItems.Update(shipmentItem);

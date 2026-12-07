@@ -19,6 +19,10 @@ public class ShipmentItemsController : ControllerBase
     [HttpGet]
     public async Task<ActionResult<List<ShipmentItemDto>>> GetAll()
         => Ok(await _shipmentItems.GetAllAsync());
+    // ~/api -> replace the route of the controller with the route of the action
+    [HttpGet("~/api/shipments/{shipmentId:int}/items")]
+    public async Task<ActionResult<List<ShipmentItemDto>>> GetByShipment(int shipmentId)
+        => Ok(await _shipmentItems.GetByShipmentIdAsync(shipmentId));
 
     [HttpGet("{id:int}")]
     public async Task<ActionResult<ShipmentItemDto>> GetById(int id)

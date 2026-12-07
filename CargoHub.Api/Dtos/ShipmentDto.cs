@@ -17,13 +17,17 @@ public record ShipmentDto
 }
 
 public record CreateShipmentDto
-{
+{   
+    [Required, StringLength(50)]
+    public string Reference { get; init; } = string.Empty;
     [Range(1, int.MaxValue)]
     public int OrderId { get; init; }
     public DateTime ShipmentDate {get; init; }
-    [Required]
-    [AllowedValues("Incoming", "Outgoing")]
+    [Required, AllowedValues("Incoming", "Outgoing")]
     public string ShipmentType { get; init; } = string.Empty;
+
+    [Required, AllowedValues("Scheduled", "Transit", "Delivered")]
+    public string? ShipmentStatus {get; init; } = string.Empty;
     [StringLength(100)]
     public string? CarrierName {get; init; }
     [StringLength(100)]
@@ -34,13 +38,15 @@ public record CreateShipmentDto
 
 public record UpdateShipmentDto
 {
+    [Required, StringLength(50)]
+    public string Reference { get; init; } = string.Empty;
+    [Range(1, int.MaxValue)]
+    public int OrderId { get; init; }
     public DateTime ShipmentDate {get; init; }
-    [Required]
-    [AllowedValues("Incoming", "Outgoing")]
+    [Required, AllowedValues("Incoming", "Outgoing")]
     public string ShipmentType { get; init; } = string.Empty;
-    [Required]
-    [AllowedValues("Scheduled", "Transit", "Delivered")]
-    public string ShipmentStatus {get; init; } = string.Empty;
+    [Required, AllowedValues("Scheduled", "Transit", "Delivered")]
+    public string? ShipmentStatus {get; init; } = string.Empty;
     [StringLength(100)]
     public string? CarrierName {get; init; }
     [StringLength(100)]

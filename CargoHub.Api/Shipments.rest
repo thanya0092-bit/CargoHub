@@ -12,8 +12,10 @@ Content-Type: application/json
 
 {
     "OrderId": 3,
+    "Reference": "SHIP-001",
     "ShipmentDate": "2024-06-01T00:00:00Z",
-    "ShipmentType": "Standard",
+    "ShipmentType": "Incoming",
+    "ShipmentStatus": "Scheduled",
     "CarrierName": "FedEx",
     "ShippingMethod": "Ground",
     "PaymentType": "Prepaid"
@@ -24,9 +26,11 @@ POST {{baseUrl}}/api/shipments
 Content-Type: application/json
 
 {
-    "OrderId": 999,
+    "OrderId": 9999999,
+    "Reference": "SHIP-002",
     "ShipmentDate": "2024-06-01T00:00:00Z",
     "ShipmentType": "Outgoing",
+    "ShipmentStatus": "Scheduled",
     "CarrierName": "FedEx",
     "ShippingMethod": "Ground",
     "PaymentType": "Prepaid"
@@ -37,9 +41,11 @@ PUT {{baseUrl}}/api/shipments/4
 Content-Type: application/json
 
 {
+    "OrderId": 6,
+    "Reference": "SHIP-003",
     "ShipmentDate": "2024-06-02T00:00:00Z",
-    "ShipmentType": "Express",
-    "ShipmentStatus": "In Transit",
+    "ShipmentType": "Incoming",
+    "ShipmentStatus": "Transit",
     "CarrierName": "UPS",
     "ShippingMethod": "Air",
     "PaymentType": "Collect"
