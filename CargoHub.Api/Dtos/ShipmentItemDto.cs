@@ -22,5 +22,9 @@ public record CreateShipmentItemDto
 public record UpdateShipmentItemDto
 {
     [Range(1, int.MaxValue)]
+    public int ShipmentId {get; init; }
+    [Range(1, int.MaxValue)]
+    public int ItemId {get; init; }
+    [Range(1, int.MaxValue)]
     public int Amount {get; init; }
 }

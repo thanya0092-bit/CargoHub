@@ -35,6 +35,11 @@ public class LocationService : ILocationService
         {
             throw new BadRequestException($"There is no warehouse with id {dto.WarehouseId}");
         }
+        var existing = await _locations.FindAsync(l => l.Code == dto.Code);
+        if (existing.Any())
+        {
+            throw new ConflictException($"Location code {dto.Code} already exists");
+        }
         var location = new Location
         {
             WarehouseId = dto.WarehouseId,
@@ -54,7 +59,18 @@ public class LocationService : ILocationService
     {
         var location = await _locations.GetByIdAsync(id);
         if (location is null) return null;
-        
+
+        var warehouse = await _warehouses.GetByIdAsync(dto.WarehouseId);
+        if (warehouse is null)
+        {
+            throw new BadRequestException($"There is no warehouse with id {dto.WarehouseId}");
+        }
+        var existing = await _locations.FindAsync(l => l.Code == dto.Code);
+        if (existing.Any())
+        {
+            throw new ConflictException($"Location code {dto.Code} already exists");
+        }
+
         location.Code = dto.Code;
         location.Name = dto.Name;
         location.UpdatedAt = DateTime.UtcNow;

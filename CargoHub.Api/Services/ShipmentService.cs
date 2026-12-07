@@ -35,17 +35,18 @@ public class ShipmentService : IShipmentService
         {
             throw new BadRequestException($"There is no order with id {dto.OrderId}");
         }
-        var now = DateTime.UtcNow;
         var shipment = new Shipment
         {
             OrderId = dto.OrderId,
+            Reference = dto.Reference,
             ShipmentDate = dto.ShipmentDate,
             ShipmentType = dto.ShipmentType,
+            ShipmentStatus = dto.ShipmentStatus,
             CarrierName = dto.CarrierName,
             ShippingMethod = dto.ShippingMethod,
             PaymentType = dto.PaymentType,
-            CreatedAt = now,
-            UpdatedAt = now
+            CreatedAt = DateTime.UtcNow,
+            UpdatedAt = DateTime.UtcNow
         };
 
         _shipments.Add(shipment);
@@ -58,15 +59,22 @@ public class ShipmentService : IShipmentService
     {
         var shipment = await _shipments.GetByIdAsync(id);
         if (shipment is null) return null;
-
+        var order = await _orders.GetByIdAsync(dto.OrderId);
+        if (order is null)
+        {
+            throw new BadRequestException($"There is no order with id {dto.OrderId}");
+        }
+        shipment.OrderId = dto.OrderId;
+        shipment.Reference = dto.Reference;
         shipment.ShipmentDate = dto.ShipmentDate;
         shipment.ShipmentType = dto.ShipmentType;
         shipment.ShipmentStatus = dto.ShipmentStatus;
         shipment.CarrierName = dto.CarrierName;
         shipment.ShippingMethod = dto.ShippingMethod;
         shipment.PaymentType = dto.PaymentType;
-        shipment.UpdatedAt = DateTime.UtcNow;
 
+        shipment.CreatedAt = DateTime.UtcNow;
+        shipment.UpdatedAt = DateTime.UtcNow;
         _shipments.Update(shipment);
         await _shipments.SaveChangesAsync();
 

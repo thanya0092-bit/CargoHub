@@ -31,7 +31,7 @@ PUT {{baseUrl}}/api/locations/4
 Content-Type: application/json
 
 {
-  "WarehouseId": 999,
+  "WarehouseId": 1,
   "Code": "456 Oak",
   "Name": "Location 2"
 }

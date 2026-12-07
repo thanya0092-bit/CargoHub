@@ -42,15 +42,16 @@ public class InventoryService : IInventoryService
         {
             throw new BadRequestException($"There is no location with id {dto.LocationId}");
         }
-        var now = DateTime.UtcNow;
         var inventory = new Inventory
         {
             ItemId = dto.ItemId,
             LocationId = dto.LocationId,
             QuantityOnHand = dto.QuantityOnHand,
             QuantityExpected = dto.QuantityExpected,
-            CreatedAt = now,
-            UpdatedAt = now
+            QuantityOrdered = dto.QuantityOrdered,
+            QuantityAllocated = dto.QuantityAllocated,
+            CreatedAt = DateTime.UtcNow,
+            UpdatedAt = DateTime.UtcNow
         };
 
         _inventories.Add(inventory);
