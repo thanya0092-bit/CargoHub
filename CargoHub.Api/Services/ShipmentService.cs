@@ -1,4 +1,5 @@
 using CargoHub.Api.Dtos;
+using CargoHub.Api.Exceptions;
 using CargoHub.Api.Models;
 using CargoHub.Api.Repositories;
 
@@ -7,10 +8,12 @@ namespace CargoHub.Api.Services;
 public class ShipmentService : IShipmentService
 {
     private readonly IRepository<Shipment> _shipments;
+    private readonly IRepository<Order> _orders;
 
-    public ShipmentService(IRepository<Shipment> shipments)
+    public ShipmentService(IRepository<Shipment> shipments, IRepository<Order> orders)
     {
         _shipments = shipments;
+        _orders = orders;
     }
 
     public async Task<List<ShipmentDto>> GetAllAsync()
@@ -25,19 +28,25 @@ public class ShipmentService : IShipmentService
         return shipment is null ? null : ToDto(shipment);
     }
 
-    public async Task<ShipmentDto> CreateAsync(CreateShipmentDto shipmentDto)
+    public async Task<ShipmentDto> CreateAsync(CreateShipmentDto dto)
     {
-        var now = DateTime.UtcNow;
+        var order = await _orders.GetByIdAsync(dto.OrderId);
+        if (order is null)
+        {
+            throw new BadRequestException($"There is no order with id {dto.OrderId}");
+        }
         var shipment = new Shipment
         {
-            OrderId = shipmentDto.OrderId,
-            ShipmentDate = shipmentDto.ShipmentDate,
-            ShipmentType = shipmentDto.ShipmentType,
-            CarrierName = shipmentDto.CarrierName,
-            ShippingMethod = shipmentDto.ShippingMethod,
-            PaymentType = shipmentDto.PaymentType,
-            CreatedAt = now,
-            UpdatedAt = now
+            OrderId = dto.OrderId,
+            Reference = dto.Reference,
+            ShipmentDate = dto.ShipmentDate,
+            ShipmentType = dto.ShipmentType,
+            ShipmentStatus = dto.ShipmentStatus,
+            CarrierName = dto.CarrierName,
+            ShippingMethod = dto.ShippingMethod,
+            PaymentType = dto.PaymentType,
+            CreatedAt = DateTime.UtcNow,
+            UpdatedAt = DateTime.UtcNow
         };
 
         _shipments.Add(shipment);
@@ -46,19 +55,26 @@ public class ShipmentService : IShipmentService
         return ToDto(shipment);
     }
 
-    public async Task<ShipmentDto?> UpdateAsync(int id, UpdateShipmentDto shipmentDto)
+    public async Task<ShipmentDto?> UpdateAsync(int id, UpdateShipmentDto dto)
     {
         var shipment = await _shipments.GetByIdAsync(id);
         if (shipment is null) return null;
+        var order = await _orders.GetByIdAsync(dto.OrderId);
+        if (order is null)
+        {
+            throw new BadRequestException($"There is no order with id {dto.OrderId}");
+        }
+        shipment.OrderId = dto.OrderId;
+        shipment.Reference = dto.Reference;
+        shipment.ShipmentDate = dto.ShipmentDate;
+        shipment.ShipmentType = dto.ShipmentType;
+        shipment.ShipmentStatus = dto.ShipmentStatus;
+        shipment.CarrierName = dto.CarrierName;
+        shipment.ShippingMethod = dto.ShippingMethod;
+        shipment.PaymentType = dto.PaymentType;
 
-        shipment.ShipmentDate = shipmentDto.ShipmentDate;
-        shipment.ShipmentType = shipmentDto.ShipmentType;
-        shipment.ShipmentStatus = shipmentDto.ShipmentStatus;
-        shipment.CarrierName = shipmentDto.CarrierName;
-        shipment.ShippingMethod = shipmentDto.ShippingMethod;
-        shipment.PaymentType = shipmentDto.PaymentType;
+        shipment.CreatedAt = DateTime.UtcNow;
         shipment.UpdatedAt = DateTime.UtcNow;
-
         _shipments.Update(shipment);
         await _shipments.SaveChangesAsync();
 

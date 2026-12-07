@@ -11,12 +11,29 @@ POST {{baseUrl}}/api/shipments
 Content-Type: application/json
 
 {
-    "Order_Id": 1,
-    "Shipment_Date": "2024-06-01T00:00:00Z",
-    "Shipment_Type": "Standard",
-    "Carrier_Name": "FedEx",
-    "Shipping_Method": "Ground",
-    "Payment_Type": "Prepaid"
+    "OrderId": 3,
+    "Reference": "SHIP-001",
+    "ShipmentDate": "2024-06-01T00:00:00Z",
+    "ShipmentType": "Incoming",
+    "ShipmentStatus": "Scheduled",
+    "CarrierName": "FedEx",
+    "ShippingMethod": "Ground",
+    "PaymentType": "Prepaid"
+}
+
+### Create a shipment item with non existing order
+POST {{baseUrl}}/api/shipments
+Content-Type: application/json
+
+{
+    "OrderId": 9999999,
+    "Reference": "SHIP-002",
+    "ShipmentDate": "2024-06-01T00:00:00Z",
+    "ShipmentType": "Outgoing",
+    "ShipmentStatus": "Scheduled",
+    "CarrierName": "FedEx",
+    "ShippingMethod": "Ground",
+    "PaymentType": "Prepaid"
 }
 
 ### Update a shipment item
@@ -24,12 +41,14 @@ PUT {{baseUrl}}/api/shipments/4
 Content-Type: application/json
 
 {
-    "Shipment_Date": "2024-06-02T00:00:00Z",
-    "Shipment_Type": "Express",
-    "Shipment_Status": "In Transit",
-    "Carrier_Name": "UPS",
-    "Shipping_Method": "Air",
-    "Payment_Type": "Collect"
+    "OrderId": 6,
+    "Reference": "SHIP-003",
+    "ShipmentDate": "2024-06-02T00:00:00Z",
+    "ShipmentType": "Incoming",
+    "ShipmentStatus": "Transit",
+    "CarrierName": "UPS",
+    "ShippingMethod": "Air",
+    "PaymentType": "Collect"
 }
 
 ### Delete a shipment item

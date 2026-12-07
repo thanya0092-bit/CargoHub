@@ -4,16 +4,26 @@
 GET {{baseUrl}}/api/locations
 
 ### Get one locations
-GET {{baseUrl}}/api/locations/3
+GET {{baseUrl}}/api/locations/1
 
 ### Create a locations
 POST {{baseUrl}}/api/locations
 Content-Type: application/json
 
 {
-  "Warehouse_Id": 9,
+  "WarehouseId": 1,
+  "Code": "jneien",
+  "Name": "Location 40"
+}
+
+### Create a locations with non existing warehouse
+POST {{baseUrl}}/api/locations
+Content-Type: application/json
+
+{
+  "WarehouseId": 999,
   "Code": "123 Main St",
-  "Name": "Location 1"
+  "Name": "Location 33"
 }
 
 ### Update a locations
@@ -21,6 +31,7 @@ PUT {{baseUrl}}/api/locations/4
 Content-Type: application/json
 
 {
+  "WarehouseId": 1,
   "Code": "456 Oak",
   "Name": "Location 2"
 }

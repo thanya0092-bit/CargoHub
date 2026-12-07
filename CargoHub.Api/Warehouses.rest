@@ -1,0 +1,38 @@
+@baseUrl = http://localhost:5131
+
+### Get all warehouses
+GET {{baseUrl}}/api/warehouses
+
+### Get one warehouse
+GET {{baseUrl}}/api/warehouses/1
+
+### Create a warehouse
+POST {{baseUrl}}/api/warehouses
+Content-Type: application/json
+
+{
+    "code": "VGH",
+    "name": "Jumbo DC Veghel Ambient",
+    "address": "",
+    "city": "Veghel",
+    "zipCode": "",
+    "province": "",
+    "country": "",
+    "contactName": "",
+    "contactPhone": "",
+    "contactEmail": "",
+    "createdAt": "0001-01-01T00:00:00",
+    "updatedAt": "0001-01-01T00:00:00"
+}
+
+### Update a warehouse
+PUT {{baseUrl}}/api/warehouses/1
+Content-Type: application/json
+
+{
+  "Code": "WH001",
+  "Name": "Updated Warehouse 1"
+}
+
+### Delete a warehouse
+DELETE {{baseUrl}}/api/warehouses/1

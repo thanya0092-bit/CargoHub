@@ -11,13 +11,52 @@ POST {{baseUrl}}/api/inventories
 Content-Type: application/json
 
 {
-  "Item_Id": 22,
-  "Location_Id": 90,
-  "Quantity_On_Hand": 5000,
-  "Quantity_Expected":1000,
-  "Quantity_Ordered": 2000,
-  "Quantity_Allocate": 1000
+  "ItemId": 1,
+  "LocationId": 3,
+  "QuantityOnHand": 5000,
+  "QuantityExpected":1000,
+  "QuantityOrdered": 2000,
+  "QuantityAllocated": 1000
+}
+
+### Create a inventories with non existing item
+POST {{baseUrl}}/api/inventories
+Content-Type: application/json
+
+{
+  "ItemId": 999,
+  "LocationId": 3,
+  "QuantityOnHand": 5000,
+  "QuantityExpected":1000,
+  "QuantityOrdered": 2000,
+  "QuantityAllocated": 1000
+}
+
+### Create a inventories with non existing location
+POST {{baseUrl}}/api/inventories
+Content-Type: application/json
+
+{
+  "ItemId": 1,
+  "LocationId": 999,
+  "QuantityOnHand": 5000,
+  "QuantityExpected":1000,
+  "QuantityOrdered": 2000,
+  "QuantityAllocated": 1000
+}
+
+### Update a inventories
+PUT {{baseUrl}}/api/inventories/1
+Content-Type: application/json
+
+{
+  "ItemId": 1,
+  "LocationId": 4,
+  "QuantityOnHand": 6000,
+  "QuantityExpected":1500,
+  "QuantityOrdered": 2500,
+  "QuantityAllocated": 1200
 }
 
 ### Delete a inventories
-DELETE {{baseUrl}}/api/inventories/1
+DELETE {{baseUrl}}/api/inventories/4801

@@ -1,6 +1,5 @@
 using CargoHub.Api.Models;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Internal;
 namespace CargoHub.Api.Data;
 
 public class AppDbContext : DbContext
@@ -22,4 +21,19 @@ public class AppDbContext : DbContext
     public DbSet<TransferItem> TransferItems => Set<TransferItem>();
     public DbSet<Supplier> Suppliers => Set<Supplier>();
     public DbSet<OrderItem> OrderItems => Set<OrderItem>();
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        base.OnModelCreating(modelBuilder);
+
+        modelBuilder.Entity<Location>()
+            .HasIndex(l => l.Code)
+            .IsUnique();
+
+        // item + location combination may appear only once
+        modelBuilder.Entity<Inventory>()
+            .HasIndex(i => new { i.ItemId, i.LocationId })
+            .IsUnique();
+    }
 }
+

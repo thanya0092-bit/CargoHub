@@ -1,3 +1,4 @@
+using CargoHub.Api;
 using CargoHub.Api.Data;
 using CargoHub.Api.Repositories;
 using CargoHub.Api.Services;
@@ -31,12 +32,30 @@ builder.Services.AddScoped<IOrderItemService, OrderItemService>();
 
 
 builder.Services.AddControllers();
+builder.Services.AddOpenApi();
+builder.Services.AddProblemDetails();
+builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 
 var app = builder.Build();
+app.UseExceptionHandler();
 
+
+if (app.Environment.IsDevelopment())
+{
+    app.MapOpenApi();   // maakt /openapi/v1.json
+    app.UseSwaggerUI(options =>
+    {
+        options.SwaggerEndpoint("/openapi/v1.json", "CargoHub API");
+    });
+}
+
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    await JsonSeeder.SeedAllAsync(db);
+}
 
 await SeedData.InitializeAsync(app);
-
 
 app.MapControllers();
 

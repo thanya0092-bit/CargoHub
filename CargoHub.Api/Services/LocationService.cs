@@ -1,4 +1,5 @@
 using CargoHub.Api.Dtos;
+using CargoHub.Api.Exceptions;
 using CargoHub.Api.Models;
 using CargoHub.Api.Repositories;
 
@@ -7,10 +8,12 @@ namespace CargoHub.Api.Services;
 public class LocationService : ILocationService
 {
     private readonly IRepository<Location> _locations;
+    private readonly IRepository<Warehouse> _warehouses;
 
-    public LocationService(IRepository<Location> locations)
+    public LocationService(IRepository<Location> locations, IRepository<Warehouse> warehouses)
     {
         _locations = locations;
+        _warehouses = warehouses;
     }
 
     public async Task<List<LocationDto>> GetAllAsync()
@@ -27,11 +30,23 @@ public class LocationService : ILocationService
 
     public async Task<LocationDto> CreateAsync(CreateLocationDto dto)
     {
+        var warehouse = await _warehouses.GetByIdAsync(dto.WarehouseId);
+        if (warehouse is null)
+        {
+            throw new BadRequestException($"There is no warehouse with id {dto.WarehouseId}");
+        }
+        var existing = await _locations.FindAsync(l => l.Code == dto.Code);
+        if (existing.Any())
+        {
+            throw new ConflictException($"Location code {dto.Code} already exists");
+        }
         var location = new Location
         {
             WarehouseId = dto.WarehouseId,
             Code = dto.Code,
-            Name = dto.Name
+            Name = dto.Name,
+            CreatedAt = DateTime.UtcNow,
+            UpdatedAt = DateTime.UtcNow
         };
 
         _locations.Add(location);
@@ -44,7 +59,18 @@ public class LocationService : ILocationService
     {
         var location = await _locations.GetByIdAsync(id);
         if (location is null) return null;
-        
+
+        var warehouse = await _warehouses.GetByIdAsync(dto.WarehouseId);
+        if (warehouse is null)
+        {
+            throw new BadRequestException($"There is no warehouse with id {dto.WarehouseId}");
+        }
+        var existing = await _locations.FindAsync(l => l.Code == dto.Code);
+        if (existing.Any())
+        {
+            throw new ConflictException($"Location code {dto.Code} already exists");
+        }
+
         location.Code = dto.Code;
         location.Name = dto.Name;
         location.UpdatedAt = DateTime.UtcNow;

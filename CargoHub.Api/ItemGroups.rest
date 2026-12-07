@@ -1,0 +1,34 @@
+@baseUrl = http://localhost:5131
+
+### Get all ItemGroups
+GET {{baseUrl}}/api/ItemGroups
+
+### Get one ItemGroup
+GET {{baseUrl}}/api/ItemGroups/999
+
+### Create an ItemGroup
+POST {{baseUrl}}/api/itemgroups
+Content-Type: application/json
+
+{
+    "name": "Houdbaar",
+    "description": "Temperature/handling regime: Houdbaar"
+}
+
+### Get created
+GET {{baseUrl}}/api/itemgroups/1000
+
+### Update itemline
+PUT {{baseUrl}}/api/itemgroups/1000
+Content-Type: application/json
+
+{
+    "name": "Updated Houdbaar",
+    "description": "Updated Temperature/handling regime: Houdbaar"
+}
+
+### Get updated
+GET {{baseUrl}}/api/itemgroups/1000
+
+### Delete an itemgroup
+DELETE {{baseUrl}}/api/itemgroups/1000
