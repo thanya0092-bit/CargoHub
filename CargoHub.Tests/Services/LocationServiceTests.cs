@@ -38,16 +38,16 @@ public class LocationServiceTests
     {
         var repository = new TestRepository<Location>();
         var repositoryW = new TestRepository<Warehouse>();
-        repositoryW.Items.Add(new Warehouse { Id = 1});
+        repositoryW.Items.Add(new Warehouse { Id = 1 });
         var service = new LocationService(repository, repositoryW);
         var createDto = new CreateLocationDto
         {
             WarehouseId = 1,
             Code = "LOC-000001",
             Name = "Location 1",
-        } ;
+        };
 
-        
+
         var before = DateTime.UtcNow;
         var result = await service.CreateAsync(createDto);
         var after = DateTime.UtcNow;
@@ -82,7 +82,7 @@ public class LocationServiceTests
             WarehouseId = 1,
             Code = "LOC-000002",
             Name = "Location 2",
-        } ;
+        };
 
         var before = DateTime.UtcNow;
         var result = await service.UpdateAsync(1, updateDto);
@@ -92,7 +92,7 @@ public class LocationServiceTests
         Assert.Equal(1, result.WarehouseId);
         Assert.Equal("LOC-000002", repository.Items[0].Code);
         Assert.Equal("Location 2", repository.Items[0].Name);
-        Assert.Equal(created, repository.Items[0].CreatedAt); 
+        Assert.Equal(created, repository.Items[0].CreatedAt);
         Assert.InRange(repository.Items[0].UpdatedAt, before, after);
     }
 
@@ -125,14 +125,14 @@ public class LocationServiceTests
     {
         var repository = new TestRepository<Location>();
         var repositoryW = new TestRepository<Warehouse>();
-        repositoryW.Items.Add(new Warehouse { Id = 1});
+        repositoryW.Items.Add(new Warehouse { Id = 1 });
         var service = new LocationService(repository, repositoryW);
         var createDto = new CreateLocationDto
         {
             WarehouseId = 2,
             Code = "LOC-000001",
             Name = "Location 1",
-        } ;
+        };
 
         await Assert.ThrowsAsync<BadRequestException>(
         () => service.CreateAsync(createDto));
@@ -145,14 +145,14 @@ public class LocationServiceTests
         var repository = new TestRepository<Location>();
         repository.Items.Add(new Location { Id = 1, Code = "LOC-000001" });
         var repositoryW = new TestRepository<Warehouse>();
-        repositoryW.Items.Add(new Warehouse { Id = 1});
+        repositoryW.Items.Add(new Warehouse { Id = 1 });
         var service = new LocationService(repository, repositoryW);
         var createDto = new CreateLocationDto
         {
             WarehouseId = 1,
             Code = "LOC-000001",
             Name = "Location 2",
-        } ;
+        };
 
         await Assert.ThrowsAsync<ConflictException>(
         () => service.CreateAsync(createDto));
@@ -175,14 +175,14 @@ public class LocationServiceTests
         var repository = new TestRepository<Location>();
         repository.Items.Add(new Location { Id = 1, WarehouseId = 1, Code = "LOC-000001", Name = "Location 1" });
         var repositoryW = new TestRepository<Warehouse>();
-        repositoryW.Items.Add(new Warehouse { Id = 1});
+        repositoryW.Items.Add(new Warehouse { Id = 1 });
         var service = new LocationService(repository, repositoryW);
         var updateDto = new UpdateLocationDto
         {
             WarehouseId = 2,
             Code = "LOC-000002",
             Name = "Location 2",
-        } ;
+        };
 
         await Assert.ThrowsAsync<BadRequestException>(
         () => service.UpdateAsync(1, updateDto));

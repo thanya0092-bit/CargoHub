@@ -39,7 +39,7 @@ public static class SeedData
             Name = "Jumbo DC Veghel Ambient",
             Address = "De Amert 409",
             City = "Veghel",
-            Zip_Code = "5462 GH",
+            ZipCode = "5462 GH",
             Province = "Noord-Brabant",
             Country = "Netherlands",
             ContactName = "Ali Schellekens",
