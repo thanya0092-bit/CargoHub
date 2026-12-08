@@ -56,9 +56,9 @@ if (!app.Environment.IsEnvironment("Testing"))
         var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
         await JsonSeeder.SeedAllAsync(db);
     }
-}
 
-await SeedData.InitializeAsync(app);
+    await SeedData.InitializeAsync(app);
+}
 
 app.MapControllers();
 

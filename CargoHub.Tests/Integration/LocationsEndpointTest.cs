@@ -51,7 +51,7 @@ public class LocationsEndpointTests : IClassFixture<CargoHubApiFactory>
         CreateLocationDto validLocation = new CreateLocationDto
         {
             WarehouseId = warehouseId,
-            Code = "LOC-000001111",
+            Code = $"LOC-{Guid.NewGuid():N}",
             Name = "Location 1",
         };
         return validLocation;
@@ -61,7 +61,8 @@ public class LocationsEndpointTests : IClassFixture<CargoHubApiFactory>
     public async Task Post_ValidLocation_Returns201AndCanBeRetrieved()
     {
         var warehouseId = await CreateWarehouseAsync();
-        var post = await _client.PostAsJsonAsync("/api/locations", ValidLocation(warehouseId));
+        var location = ValidLocation(warehouseId);
+        var post = await _client.PostAsJsonAsync("/api/locations", location);
 
         var postBody = await post.Content.ReadAsStringAsync();
         Assert.True(post.StatusCode == HttpStatusCode.Created, postBody);
@@ -71,7 +72,7 @@ public class LocationsEndpointTests : IClassFixture<CargoHubApiFactory>
         var get = await _client.GetAsync($"/api/locations/{created!.Id}");
         Assert.Equal(HttpStatusCode.OK, get.StatusCode);
         var fetched = await get.Content.ReadFromJsonAsync<LocationDto>();
-        Assert.Equal("LOC-000001111", fetched!.Code);
+        Assert.Equal(location.Code, fetched!.Code);
         Assert.Equal("Location 1", fetched!.Name);
         Assert.Equal(warehouseId, fetched.WarehouseId);
     }
@@ -162,7 +163,7 @@ public class LocationsEndpointTests : IClassFixture<CargoHubApiFactory>
 
         var postBody = await post.Content.ReadAsStringAsync();
         Assert.True(post.StatusCode == HttpStatusCode.Created, postBody);
-        var created = await post.Content.ReadFromJsonAsync<ShipmentDto>();
+        var created = await post.Content.ReadFromJsonAsync<LocationDto>();
         Assert.NotNull(created);
 
         var updatedLocation = new UpdateLocationDto
