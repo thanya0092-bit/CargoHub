@@ -24,7 +24,7 @@ public record CreateTransferDto
     [Range(1, int.MaxValue)]
     public int ToLocationId { get; init; }
 
-    [Required, StringLength(50)]
+    [Required, AllowedValues("Scheduled", "Processed")]
     public string TransferStatus { get; init; } = "Scheduled";
 }
 
@@ -39,6 +39,6 @@ public record UpdateTransferDto
     [Range(1, int.MaxValue)]
     public int ToLocationId { get; init; }
 
-    [Required, StringLength(50)]
+    [Required, AllowedValues("Scheduled", "Processed")]
     public string TransferStatus { get; init; } = string.Empty;
 }
