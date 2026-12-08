@@ -251,7 +251,6 @@ public class ShipmentsEndpointTests : IClassFixture<CargoHubApiFactory>
         Assert.NotNull(created);
 
         var delete = await _client.DeleteAsync($"/api/shipments/{created!.Id}");
-        var get = await _client.GetAsync($"/api/shipments/{created.Id}");
 
         Assert.Equal(HttpStatusCode.NoContent, delete.StatusCode);
     }
