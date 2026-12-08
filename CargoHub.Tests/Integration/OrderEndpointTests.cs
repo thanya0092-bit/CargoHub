@@ -120,7 +120,7 @@ public class OrderEndpointTests : IClassFixture<CargoHubApiFactory>
         // arrange
         var clientId = await CreateClientAsync();
         var warehouseId = await GetWarehouseIdAsync();
-        var order = ValidOrder(clientId, warehouseId) with { CustomerPoNumber = ""};
+        var order = ValidOrder(clientId, warehouseId) with { CustomerPoNumber = "" };
 
         // act
         var response = await _client.PostAsJsonAsync("/api/orders", order);
