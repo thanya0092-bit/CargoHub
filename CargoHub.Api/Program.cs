@@ -22,6 +22,9 @@ builder.Services.AddScoped<ILocationService, LocationService>();
 builder.Services.AddScoped<IItemService, ItemService>();
 builder.Services.AddScoped<IItemGroupService, ItemGroupService>();
 builder.Services.AddScoped<IItemLineService, ItemLineService>();
+builder.Services.AddScoped<IItemTypeService, ItemTypeService>();
+builder.Services.AddScoped<ITransferService, TransferService>();
+builder.Services.AddScoped<ITransferItemService, TransferItemService>();
 builder.Services.AddScoped<IClientService, ClientService>();
 builder.Services.AddScoped<IOrdersService, OrdersService>();
 builder.Services.AddScoped<ISupplierService, SupplierService>();
@@ -46,13 +49,16 @@ if (app.Environment.IsDevelopment())
     });
 }
 
-using (var scope = app.Services.CreateScope())
+if (!app.Environment.IsEnvironment("Testing"))
 {
-    var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-    await JsonSeeder.SeedAllAsync(db);
-}
+    using (var scope = app.Services.CreateScope())
+    {
+        var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+        await JsonSeeder.SeedAllAsync(db);
+    }
 
-await SeedData.InitializeAsync(app);
+    await SeedData.InitializeAsync(app);
+}
 
 app.MapControllers();
 
