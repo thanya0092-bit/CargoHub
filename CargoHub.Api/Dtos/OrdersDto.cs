@@ -1,4 +1,5 @@
 namespace CargoHub.Api.Dtos;
+
 using System.ComponentModel.DataAnnotations;
 public record OrdersDto
 {

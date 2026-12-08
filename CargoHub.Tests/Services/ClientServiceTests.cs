@@ -24,7 +24,7 @@ public class ClientServiceTests
         // Assert
 
         Assert.Equal(2, result.Count);
-        
+
     }
 
     [Fact]
