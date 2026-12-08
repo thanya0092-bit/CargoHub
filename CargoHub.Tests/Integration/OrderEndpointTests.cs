@@ -13,6 +13,23 @@ public class OrderEndpointTests : IClassFixture<CargoHubApiFactory>
     {
         _client = factory.CreateClient();
     }
+    private static CreateWarehouseDto ValidWarehouse()
+    {
+        CreateWarehouseDto newWarehouse = new CreateWarehouseDto
+        {
+            Code = "VGH-AMB",
+            Name = "Jumbo Rotterdam",
+            Address = "Rotterdamstraat 12",
+            City = "Rotterdam",
+            ZipCode = "1111KK",
+            Province = "Limburg",
+            Country = "Belgium",
+            ContactName = "Marjolein",
+            ContactPhone = "1111111111",
+            ContactEmail = "Marjolein@gmail.com"
+        };
+        return newWarehouse;
+    }
 
     private async Task<int> CreateClientAsync()
     {
@@ -34,14 +51,15 @@ public class OrderEndpointTests : IClassFixture<CargoHubApiFactory>
         return created!.Id;
     }
 
-    private async Task<int> GetWarehouseIdAsync()
+    private async Task<int> CreateWarehouseAsync()
     {
-        var get = await _client.GetAsync("/api/warehouses");
-        Assert.Equal(HttpStatusCode.OK, get.StatusCode);
-        var warehouses = await get.Content.ReadFromJsonAsync<List<WarehouseDto>>();
-        Assert.NotEmpty(warehouses!);
 
-        return warehouses![0].Id;
+        var post = await _client.PostAsJsonAsync("/api/warehouses", ValidWarehouse());
+        Assert.Equal(HttpStatusCode.Created, post.StatusCode);
+
+        var created = await post.Content.ReadFromJsonAsync<WarehouseDto>();
+
+        return created!.Id;
     }
 
     private static CreateOrdersDto ValidOrder(int clientId, int warehouseId)
@@ -63,7 +81,7 @@ public class OrderEndpointTests : IClassFixture<CargoHubApiFactory>
     public async Task Post_ValidOrder_Returns201AndCanBeRetrieved()
     {
         var clientId = await CreateClientAsync();
-        var warehouseId = await GetWarehouseIdAsync();
+        var warehouseId = await CreateWarehouseAsync();
 
 
         // act
@@ -88,7 +106,7 @@ public class OrderEndpointTests : IClassFixture<CargoHubApiFactory>
     public async Task Post_UnknownClient_Returns400()
     {
         // arrange
-        var warehouseId = await GetWarehouseIdAsync();
+        var warehouseId = await CreateWarehouseAsync();
         var order = ValidOrder(99999, warehouseId);
 
 
@@ -119,7 +137,7 @@ public class OrderEndpointTests : IClassFixture<CargoHubApiFactory>
     {
         // arrange
         var clientId = await CreateClientAsync();
-        var warehouseId = await GetWarehouseIdAsync();
+        var warehouseId = await CreateWarehouseAsync();
         var order = ValidOrder(clientId, warehouseId) with { CustomerPoNumber = "" };
 
         // act
@@ -144,7 +162,7 @@ public class OrderEndpointTests : IClassFixture<CargoHubApiFactory>
     {
         // arrange
         var clientId = await CreateClientAsync();
-        var warehouseId = await GetWarehouseIdAsync();
+        var warehouseId = await CreateWarehouseAsync();
         var post = await _client.PostAsJsonAsync("/api/orders", ValidOrder(clientId, warehouseId));
         Assert.Equal(HttpStatusCode.Created, post.StatusCode);
         var created = await post.Content.ReadFromJsonAsync<OrdersDto>();
@@ -178,7 +196,7 @@ public class OrderEndpointTests : IClassFixture<CargoHubApiFactory>
     {
         // arrange
         var clientId = await CreateClientAsync();
-        var warehouseId = await GetWarehouseIdAsync();
+        var warehouseId = await CreateWarehouseAsync();
 
         var updatedOrder = new UpdateOrdersDto
         {
@@ -201,7 +219,7 @@ public class OrderEndpointTests : IClassFixture<CargoHubApiFactory>
     {
         // arrange
         var clientId = await CreateClientAsync();
-        var warehouseId = await GetWarehouseIdAsync();
+        var warehouseId = await CreateWarehouseAsync();
         var post = await _client.PostAsJsonAsync("/api/orders", ValidOrder(clientId, warehouseId));
         Assert.Equal(HttpStatusCode.Created, post.StatusCode);
         var created = await post.Content.ReadFromJsonAsync<OrdersDto>();

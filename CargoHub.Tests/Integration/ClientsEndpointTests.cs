@@ -34,6 +34,7 @@ public class ClientsEndpointTests : IClassFixture<CargoHubApiFactory>
 
         return validClient;
     }
+    
 
     [Fact]
     public async Task Post_ValidClient_Returns201AndCanBeRetrieved()

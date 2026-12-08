@@ -13,6 +13,110 @@ public class OrderItemEndpointTests : IClassFixture<CargoHubApiFactory>
         _client = factory.CreateClient();
     }
 
+    private static CreateItemDto ValidItem(int itemLineId, int itemGroupId, int itemTypeId, int supplierId)
+    {
+        CreateItemDto newItem = new CreateItemDto
+        {
+            Code = "ITM-000001",
+            Description = "Jumbo sprinkle",
+            Barcode = "111111111",
+            ModelNumber = "VS-12345",
+            CommodityCode = 111111,
+            UnitWeight = 1m,
+            MinPurchaseQty = 1,
+            CaseSize = 5,
+            PackagingType = "Case",
+            OrderMultiple = 5,
+            SupplierSku = "SKU-12345",
+            ItemLineId = itemLineId,
+            ItemGroupId = itemGroupId,
+            ItemTypeId = itemTypeId,
+            SupplierId = supplierId
+        };
+
+        return newItem;
+        
+    }
+    private async Task<int> CreateItemLineAsync()
+    {
+        CreateItemLineDto newItemLine = new CreateItemLineDto
+        {
+            Name = "Aardappel",
+            Description = "Jumbo assortiment line: Aardappelen"
+ 
+        };
+        var post = await _client.PostAsJsonAsync("/api/itemlines", newItemLine);
+        Assert.Equal(HttpStatusCode.Created, post.StatusCode);
+        var created = await post.Content.ReadFromJsonAsync<ItemLineDto>();
+        return created!.Id;
+    }
+
+    private async Task<int> CreateItemGroupAsync()
+    {
+        CreateItemGroupDto newItemGroup = new CreateItemGroupDto
+        {
+            Name = "Aardappel",
+            Description = "Jumbo assortiment line: Aardappelen"
+ 
+        };
+        var post = await _client.PostAsJsonAsync("/api/itemgroups", newItemGroup);
+        Assert.Equal(HttpStatusCode.Created, post.StatusCode);
+        var created = await post.Content.ReadFromJsonAsync<ItemGroupDto>();
+        return created!.Id;
+    }
+
+    private async Task<int> CreateItemTypeAsync()
+    {
+        CreateItemTypeDto newItemType = new CreateItemTypeDto
+        {
+            Name = "Aardappel",
+            Description = "Jumbo assortiment line: Aardappelen"
+ 
+        };
+        var post = await _client.PostAsJsonAsync("/api/itemtypes", newItemType);
+        Assert.Equal(HttpStatusCode.Created, post.StatusCode);
+        var created = await post.Content.ReadFromJsonAsync<ItemTypeDto>();
+        return created!.Id;
+    }
+
+    private async Task<int> CreateSupplierAsync()
+    {
+        CreateSupplierDto newSupplier = new CreateSupplierDto
+        {
+            Name = "Casis en Co",
+            Address = "Dierenstraat",
+            City = "Rotterdam",
+            ZipCode = "1111KK",
+            Province = "Utrecht",
+            Country = "Belgium",
+            ContactName = "Henk",
+            PhoneNumber = "1111111111",
+            Reference = "Fanta"
+        };
+
+        var post = await _client.PostAsJsonAsync("/api/suppliers", newSupplier);
+        Assert.Equal(HttpStatusCode.Created, post.StatusCode);
+        var created = await post.Content.ReadFromJsonAsync<SupplierDto>();
+        return created!.Id;
+    }
+    private static CreateWarehouseDto ValidWarehouse()
+    {
+        CreateWarehouseDto newWarehouse = new CreateWarehouseDto
+        {
+            Code = "VGH-AMB",
+            Name = "Jumbo Rotterdam",
+            Address = "Rotterdamstraat 12",
+            City = "Rotterdam",
+            ZipCode = "1111KK",
+            Province = "Limburg",
+            Country = "Belgium",
+            ContactName = "Marjolein",
+            ContactPhone = "1111111111",
+            ContactEmail = "Marjolein@gmail.com"
+        };
+        return newWarehouse;
+    }
+
     private async Task<int> CreateOrderAsync()
     {
         CreateClientDto newClient = new CreateClientDto
@@ -31,15 +135,17 @@ public class OrderItemEndpointTests : IClassFixture<CargoHubApiFactory>
         Assert.Equal(HttpStatusCode.Created, clientPost.StatusCode);
         var client = await clientPost.Content.ReadFromJsonAsync<ClientDto>();
 
-        var warehouses = await _client.GetFromJsonAsync<List<WarehouseDto>>("/api/warehouses");
-        Assert.NotEmpty(warehouses!);
+        var warehousePost = await _client.PostAsJsonAsync("/api/warehouses", ValidWarehouse());
+
+        var warehouse = await warehousePost.Content.ReadFromJsonAsync<WarehouseDto>();
+
 
         CreateOrdersDto newOrder = new CreateOrdersDto
         {
             ClientId = client!.Id,
             RequestDate = new DateTime(2027, 1, 15, 0, 0, 0, DateTimeKind.Utc),
             CustomerPoNumber = "PO-12345",
-            WarehouseId = warehouses![0].Id
+            WarehouseId = warehouse!.Id
         };
         var orderPost = await _client.PostAsJsonAsync("/api/orders", newOrder);
         Assert.Equal(HttpStatusCode.Created, orderPost.StatusCode);
@@ -49,14 +155,19 @@ public class OrderItemEndpointTests : IClassFixture<CargoHubApiFactory>
     }
 
 
-    private async Task<int> GetItemIdAsync()
+    private async Task<int> CreateItemAsync()
     {
-        var get = await _client.GetAsync("/api/items");
-        Assert.Equal(HttpStatusCode.OK, get.StatusCode);
-        var items = await get.Content.ReadFromJsonAsync<List<ItemDto>>();
-        Assert.NotEmpty(items!);
+        var itemLineId = await CreateItemLineAsync();
+        var itemGroupId = await CreateItemGroupAsync();
+        var itemTypeId = await CreateItemTypeAsync();
+        var supplierId = await CreateSupplierAsync();
 
-        return items![0].Id;
+        var post = await _client.PostAsJsonAsync("/api/items", ValidItem(itemLineId, itemGroupId, itemTypeId, supplierId));
+        Assert.Equal(HttpStatusCode.Created, post.StatusCode);
+
+        var item = await post.Content.ReadFromJsonAsync<ItemDto>();
+
+        return item!.Id;
     }
 
     private static CreateOrderItemDto ValidOrderItem(int orderId, int itemId)
@@ -77,7 +188,8 @@ public class OrderItemEndpointTests : IClassFixture<CargoHubApiFactory>
     {
         // arrange
         var orderId = await CreateOrderAsync();
-        var itemId = await GetItemIdAsync();
+        var itemId = await CreateItemAsync();
+        
 
         // act: create the order item
         var post = await _client.PostAsJsonAsync("/api/orderitems", ValidOrderItem(orderId, itemId));
@@ -100,7 +212,7 @@ public class OrderItemEndpointTests : IClassFixture<CargoHubApiFactory>
     public async Task Post_UnknownOrder_Returns400()
     {
         // arrange
-        var itemId = await GetItemIdAsync();
+        var itemId = await CreateItemAsync();
         var orderItem = ValidOrderItem(99999, itemId); // order 99999 does not exist
 
         // act
@@ -129,7 +241,7 @@ public class OrderItemEndpointTests : IClassFixture<CargoHubApiFactory>
     {
         // arrange
         var orderId = await CreateOrderAsync();
-        var itemId = await GetItemIdAsync();
+        var itemId = await CreateItemAsync();
         var orderItem = ValidOrderItem(orderId, itemId) with { Amount = 0 }; // the minimum is 1
 
         // act
@@ -144,7 +256,7 @@ public class OrderItemEndpointTests : IClassFixture<CargoHubApiFactory>
     {
         // arrange
         var orderId = await CreateOrderAsync();
-        var itemId = await GetItemIdAsync();
+        var itemId = await CreateItemAsync();
         var orderItem = ValidOrderItem(orderId, itemId) with { UnitPrice = -1m }; // the minimum is 0
 
         // act
@@ -169,7 +281,7 @@ public class OrderItemEndpointTests : IClassFixture<CargoHubApiFactory>
     {
         // arrange
         var orderId = await CreateOrderAsync();
-        var itemId = await GetItemIdAsync();
+        var itemId = await CreateItemAsync();
         var post = await _client.PostAsJsonAsync("/api/orderitems", ValidOrderItem(orderId, itemId));
         Assert.Equal(HttpStatusCode.Created, post.StatusCode);
         var created = await post.Content.ReadFromJsonAsync<OrderItemDto>();
@@ -212,7 +324,7 @@ public class OrderItemEndpointTests : IClassFixture<CargoHubApiFactory>
     {
         // arrange
         var orderId = await CreateOrderAsync();
-        var itemId = await GetItemIdAsync();
+        var itemId = await CreateItemAsync();
         var post = await _client.PostAsJsonAsync("/api/orderitems", ValidOrderItem(orderId, itemId));
         Assert.Equal(HttpStatusCode.Created, post.StatusCode);
         var created = await post.Content.ReadFromJsonAsync<OrderItemDto>();
