@@ -35,7 +35,7 @@ public class OrderItemEndpointTests : IClassFixture<CargoHubApiFactory>
         };
 
         return newItem;
-        
+
     }
     private async Task<int> CreateItemLineAsync()
     {
@@ -43,7 +43,7 @@ public class OrderItemEndpointTests : IClassFixture<CargoHubApiFactory>
         {
             Name = "Aardappel",
             Description = "Jumbo assortiment line: Aardappelen"
- 
+
         };
         var post = await _client.PostAsJsonAsync("/api/itemlines", newItemLine);
         Assert.Equal(HttpStatusCode.Created, post.StatusCode);
@@ -57,7 +57,7 @@ public class OrderItemEndpointTests : IClassFixture<CargoHubApiFactory>
         {
             Name = "Aardappel",
             Description = "Jumbo assortiment line: Aardappelen"
- 
+
         };
         var post = await _client.PostAsJsonAsync("/api/itemgroups", newItemGroup);
         Assert.Equal(HttpStatusCode.Created, post.StatusCode);
@@ -71,7 +71,7 @@ public class OrderItemEndpointTests : IClassFixture<CargoHubApiFactory>
         {
             Name = "Aardappel",
             Description = "Jumbo assortiment line: Aardappelen"
- 
+
         };
         var post = await _client.PostAsJsonAsync("/api/itemtypes", newItemType);
         Assert.Equal(HttpStatusCode.Created, post.StatusCode);
@@ -189,7 +189,7 @@ public class OrderItemEndpointTests : IClassFixture<CargoHubApiFactory>
         // arrange
         var orderId = await CreateOrderAsync();
         var itemId = await CreateItemAsync();
-        
+
 
         // act: create the order item
         var post = await _client.PostAsJsonAsync("/api/orderitems", ValidOrderItem(orderId, itemId));
