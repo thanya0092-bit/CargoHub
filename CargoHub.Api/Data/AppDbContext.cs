@@ -13,8 +13,12 @@ public class AppDbContext : DbContext
     public DbSet<Item> Items => Set<Item>();
     public DbSet<ItemGroup> ItemGroups => Set<ItemGroup>();
     public DbSet<ItemLine> ItemLines => Set<ItemLine>();
+
+    public DbSet<ItemType> ItemTypes => Set<ItemType>();
     public DbSet<Client> Clients => Set<Client>();
     public DbSet<Order> Orders => Set<Order>();
+    public DbSet<Transfer> Transfers => Set<Transfer>();
+    public DbSet<TransferItem> TransferItems => Set<TransferItem>();
     public DbSet<Supplier> Suppliers => Set<Supplier>();
     public DbSet<OrderItem> OrderItems => Set<OrderItem>();
 

@@ -1,0 +1,7 @@
+@baseUrl = http://localhost:5131
+
+### Get all transfer items
+GET {{baseUrl}}/api/transferitems
+
+### Get one transfer item
+GET {{baseUrl}}/api/transferitems/1

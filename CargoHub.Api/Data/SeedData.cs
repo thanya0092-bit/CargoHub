@@ -207,11 +207,11 @@ public static class SeedData
         // Shipments
         var shipment1 = new Shipment
         {
+            Reference = "SHIP-000001",
             Order = Order1,
-            Reference = "SHIP-001",
             ShipmentDate = DateTime.UtcNow,
-            ShipmentType = "Outgoing",
-            ShipmentStatus = "Scheduled",
+            ShipmentType = "Standard",
+            ShipmentStatus = "Pending",
             CarrierName = "DHL",
             ShippingMethod = "Ground",
             PaymentType = "Prepaid",
@@ -230,14 +230,14 @@ public static class SeedData
         var OrderItem1 = new OrderItem
         {
             OrderId = 1,
-            Item = item1,
+            ItemId = 82,
             Amount = 24,
             UnitPrice = 21.34m
         };
         var OrderItem2 = new OrderItem
         {
             OrderId = 2,
-            Item = item1,
+            ItemId = 478,
             Amount = 69,
             UnitPrice = 10.4m
         };
@@ -458,6 +458,85 @@ public static class SeedData
                     CreatedAt = new DateTime(2025, 8, 1, 15, 30, 26, DateTimeKind.Utc),
                     UpdatedAt = new DateTime(2025, 8, 15, 20, 20, 03, DateTimeKind.Utc)
                 }
+            );
+
+            await context.SaveChangesAsync();
+        }
+
+        // Item types
+        if (!await context.ItemTypes.AnyAsync())
+        {
+            context.ItemTypes.AddRange(
+                new ItemType
+                {
+                    Name = "Electronics",
+                    Description = "Electronic devices and gadgets",
+                    CreatedAt = DateTime.UtcNow,
+                    UpdatedAt = DateTime.UtcNow
+                },
+                new ItemType
+                {
+                    Name = "Furniture",
+                    Description = "Home and office furniture",
+                    CreatedAt = DateTime.UtcNow,
+                    UpdatedAt = DateTime.UtcNow
+                },
+                new ItemType
+                {
+                    Name = "Clothing",
+                    Description = "Apparel and garments",
+                    CreatedAt = DateTime.UtcNow,
+                    UpdatedAt = DateTime.UtcNow
+                }
+            );
+
+            await context.SaveChangesAsync();
+        }
+
+        // Transfers
+        if (!await context.Transfers.AnyAsync())
+        {
+            context.Transfers.AddRange(
+                new Transfer
+                {
+                    Reference = "TRF-000001",
+                    FromLocationId = 1,
+                    ToLocationId = 2,
+                    TransferStatus = "Scheduled",
+                    CreatedAt = DateTime.UtcNow,
+                    UpdatedAt = DateTime.UtcNow
+                },
+                new Transfer
+                {
+                    Reference = "TRF-000002",
+                    FromLocationId = 2,
+                    ToLocationId = 3,
+                    TransferStatus = "Processed",
+                    CreatedAt = DateTime.UtcNow,
+                    UpdatedAt = DateTime.UtcNow
+                },
+                new Transfer
+                {
+                    Reference = "TRF-000003",
+                    FromLocationId = 3,
+                    ToLocationId = 1,
+                    TransferStatus = "Scheduled",
+                    CreatedAt = DateTime.UtcNow,
+                    UpdatedAt = DateTime.UtcNow
+                }
+            );
+
+            await context.SaveChangesAsync();
+        }
+
+        // Transfer items
+        if (!await context.TransferItems.AnyAsync())
+        {
+            context.TransferItems.AddRange(
+                new TransferItem { TransferId = 1, ItemId = 190, Amount = 67 },
+                new TransferItem { TransferId = 1, ItemId = 529, Amount = 58 },
+                new TransferItem { TransferId = 2, ItemId = 10, Amount = 50 },
+                new TransferItem { TransferId = 3, ItemId = 20, Amount = 12 }
             );
 
             await context.SaveChangesAsync();
