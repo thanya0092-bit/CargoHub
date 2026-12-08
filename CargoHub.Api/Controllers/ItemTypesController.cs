@@ -25,4 +25,25 @@ public class ItemTypesController : ControllerBase
         var itemType = await _itemTypes.GetByIdAsync(id);
         return itemType is null ? NotFound() : Ok(itemType);
     }
+
+    [HttpPost]
+    public async Task<ActionResult<ItemTypeDto>> Create(CreateItemTypeDto dto)
+    {
+        var created = await _itemTypes.CreateAsync(dto);
+        return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
+    }
+
+    [HttpPut("{id:int}")]
+    public async Task<ActionResult<ItemTypeDto>> Update(int id, UpdateItemTypeDto dto)
+    {
+        var updated = await _itemTypes.UpdateAsync(id, dto);
+        return updated is null ? NotFound() : Ok(updated);
+    }
+
+    [HttpDelete("{id:int}")]
+    public async Task<ActionResult> Delete(int id)
+    {
+        var deleted = await _itemTypes.DeleteAsync(id);
+        return deleted ? NoContent() : NotFound();
+    }
 }

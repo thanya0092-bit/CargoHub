@@ -25,4 +25,25 @@ public class TransfersController : ControllerBase
         var transfer = await _transfers.GetByIdAsync(id);
         return transfer is null ? NotFound() : Ok(transfer);
     }
+
+    [HttpPost]
+    public async Task<ActionResult<TransferDto>> Create(CreateTransferDto dto)
+    {
+        var created = await _transfers.CreateAsync(dto);
+        return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
+    }
+
+    [HttpPut("{id:int}")]
+    public async Task<ActionResult<TransferDto>> Update(int id, UpdateTransferDto dto)
+    {
+        var updated = await _transfers.UpdateAsync(id, dto);
+        return updated is null ? NotFound() : Ok(updated);
+    }
+
+    [HttpDelete("{id:int}")]
+    public async Task<ActionResult> Delete(int id)
+    {
+        var deleted = await _transfers.DeleteAsync(id);
+        return deleted ? NoContent() : NotFound();
+    }
 }
