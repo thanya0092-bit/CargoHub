@@ -123,18 +123,18 @@ public class ShipmentsEndpointTests : IClassFixture<CargoHubApiFactory>
         var shipment = ValidShipment(999);
 
         var post = await _client.PostAsJsonAsync("/api/shipments", shipment);
-        
+
         Assert.Equal(HttpStatusCode.BadRequest, post.StatusCode);
         var body = await post.Content.ReadAsStringAsync();
         Assert.Contains("order", body, StringComparison.OrdinalIgnoreCase);
     }
 
-    [Fact] 
+    [Fact]
     public async Task Post_WithoutOrder_Returns400()
     {
         var Shipment = ValidShipment(0);
         var post = await _client.PostAsJsonAsync("/api/shipments", Shipment);
-        
+
         Assert.Equal(HttpStatusCode.BadRequest, post.StatusCode);
         var body = await post.Content.ReadAsStringAsync();
         Assert.Contains("order", body, StringComparison.OrdinalIgnoreCase);
@@ -146,7 +146,7 @@ public class ShipmentsEndpointTests : IClassFixture<CargoHubApiFactory>
         var orderId = await CreateOrderAsync();
         var Shipment = ValidShipment(orderId) with { ShipmentStatus = "Unkown" };
         var post = await _client.PostAsJsonAsync("/api/shipments", Shipment);
-        
+
         Assert.Equal(HttpStatusCode.BadRequest, post.StatusCode);
         var body = await post.Content.ReadAsStringAsync();
         Assert.Contains("status", body, StringComparison.OrdinalIgnoreCase);
@@ -158,7 +158,7 @@ public class ShipmentsEndpointTests : IClassFixture<CargoHubApiFactory>
         var orderId = await CreateOrderAsync();
         var Shipment = ValidShipment(orderId) with { ShipmentType = "Unkown" };
         var post = await _client.PostAsJsonAsync("/api/shipments", Shipment);
-        
+
         Assert.Equal(HttpStatusCode.BadRequest, post.StatusCode);
         var body = await post.Content.ReadAsStringAsync();
         Assert.Contains("type", body, StringComparison.OrdinalIgnoreCase);

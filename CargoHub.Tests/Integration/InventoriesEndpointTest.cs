@@ -109,7 +109,7 @@ public class InventoriesEndpointTests : IClassFixture<CargoHubApiFactory>
         var locationId = await CreateLocationAsync();
         var post = await _client.PostAsJsonAsync("/api/inventories", ValidInventory(itemId, locationId));
 
-       var postBody = await post.Content.ReadAsStringAsync();
+        var postBody = await post.Content.ReadAsStringAsync();
         Assert.True(post.StatusCode == HttpStatusCode.Created, postBody);
         var created = await post.Content.ReadFromJsonAsync<InventoryDto>();
         Assert.NotNull(created);
@@ -130,7 +130,7 @@ public class InventoriesEndpointTests : IClassFixture<CargoHubApiFactory>
         var inventory = ValidInventory(999, locationId);
 
         var post = await _client.PostAsJsonAsync("/api/inventories", inventory);
-        
+
         Assert.Equal(HttpStatusCode.BadRequest, post.StatusCode);
         var body = await post.Content.ReadAsStringAsync();
         Assert.Contains("item", body, StringComparison.OrdinalIgnoreCase);
@@ -143,7 +143,7 @@ public class InventoriesEndpointTests : IClassFixture<CargoHubApiFactory>
         var inventory = ValidInventory(itemId, 999);
 
         var post = await _client.PostAsJsonAsync("/api/inventories", inventory);
-        
+
         Assert.Equal(HttpStatusCode.BadRequest, post.StatusCode);
         var body = await post.Content.ReadAsStringAsync();
         Assert.Contains("location", body, StringComparison.OrdinalIgnoreCase);
@@ -154,7 +154,7 @@ public class InventoriesEndpointTests : IClassFixture<CargoHubApiFactory>
     {
         var itemId = await CreateItemAsync();
         var locationId = await CreateLocationAsync();
-        var inventory = ValidInventory(itemId, locationId); 
+        var inventory = ValidInventory(itemId, locationId);
         var first = await _client.PostAsJsonAsync("/api/inventories", inventory);
         var firstBody = await first.Content.ReadAsStringAsync();
         Assert.True(first.StatusCode == HttpStatusCode.Created, firstBody);
@@ -171,7 +171,7 @@ public class InventoriesEndpointTests : IClassFixture<CargoHubApiFactory>
     {
         var itemId = await CreateItemAsync();
         var locationId = await CreateLocationAsync();
-        var inventory =  ValidInventory(itemId, locationId) with {QuantityOnHand = -100}; 
+        var inventory = ValidInventory(itemId, locationId) with { QuantityOnHand = -100 };
         var post = await _client.PostAsJsonAsync("/api/inventories", inventory);
         Assert.Equal(HttpStatusCode.BadRequest, post.StatusCode);
         var body = await post.Content.ReadAsStringAsync();
@@ -183,7 +183,7 @@ public class InventoriesEndpointTests : IClassFixture<CargoHubApiFactory>
     {
         var itemId = await CreateItemAsync();
         var locationId = await CreateLocationAsync();
-        var inventory =  ValidInventory(itemId, locationId) with {QuantityOnHand = 10, QuantityAllocated = 100}; 
+        var inventory = ValidInventory(itemId, locationId) with { QuantityOnHand = 10, QuantityAllocated = 100 };
         var post = await _client.PostAsJsonAsync("/api/inventories", inventory);
         Assert.Equal(HttpStatusCode.Conflict, post.StatusCode);
         var body = await post.Content.ReadAsStringAsync();
@@ -283,11 +283,10 @@ public class InventoriesEndpointTests : IClassFixture<CargoHubApiFactory>
         var locationId = await CreateLocationAsync();
         var post = await _client.PostAsJsonAsync("/api/inventories", ValidInventory(itemId, locationId));
 
-       var postBody = await post.Content.ReadAsStringAsync();
+        var postBody = await post.Content.ReadAsStringAsync();
         Assert.True(post.StatusCode == HttpStatusCode.Created, postBody);
         var created = await post.Content.ReadFromJsonAsync<InventoryDto>();
         Assert.NotNull(created);
-
 
         var delete = await _client.DeleteAsync($"/api/inventories/{created!.Id}");
         var get = await _client.GetAsync($"/api/inventories/{created.Id}");

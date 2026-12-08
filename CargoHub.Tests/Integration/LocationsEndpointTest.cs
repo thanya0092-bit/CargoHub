@@ -52,7 +52,7 @@ public class LocationsEndpointTests : IClassFixture<CargoHubApiFactory>
         {
             WarehouseId = warehouseId,
             Code = "LOC-000001111",
-            Name = "Location 1", 
+            Name = "Location 1",
         };
         return validLocation;
     }
@@ -106,7 +106,7 @@ public class LocationsEndpointTests : IClassFixture<CargoHubApiFactory>
     public async Task Post_CodeTooLong_Returns400()
     {
         var warehouseId = await CreateWarehouseAsync();
-        var Location = ValidLocation(warehouseId) with {Code = new string('0', 51)};
+        var Location = ValidLocation(warehouseId) with { Code = new string('0', 51) };
         var post = await _client.PostAsJsonAsync("/api/locations", Location);
         Assert.Equal(HttpStatusCode.BadRequest, post.StatusCode);
         var body = await post.Content.ReadAsStringAsync();
@@ -157,7 +157,7 @@ public class LocationsEndpointTests : IClassFixture<CargoHubApiFactory>
     [Fact]
     public async Task Put_UnknownWarehouse_Returns400()
     {
-         var warehouseId = await CreateWarehouseAsync();
+        var warehouseId = await CreateWarehouseAsync();
         var post = await _client.PostAsJsonAsync("/api/locations", ValidLocation(warehouseId));
 
         var postBody = await post.Content.ReadAsStringAsync();
@@ -169,7 +169,7 @@ public class LocationsEndpointTests : IClassFixture<CargoHubApiFactory>
         {
             WarehouseId = 0,
             Code = "LOC-000001111",
-            Name = "Location 1", 
+            Name = "Location 1",
         };
 
         var put = await _client.PutAsJsonAsync($"/api/locations/{created!.Id}", updatedLocation);
@@ -186,7 +186,7 @@ public class LocationsEndpointTests : IClassFixture<CargoHubApiFactory>
         {
             WarehouseId = 1,
             Code = "LOC-000001111",
-            Name = "Location 1", 
+            Name = "Location 1",
         };
 
         var put = await _client.PutAsJsonAsync($"/api/locations/{11111111}", updatedLocation);
