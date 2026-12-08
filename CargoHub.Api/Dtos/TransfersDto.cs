@@ -1,3 +1,5 @@
+using System.ComponentModel.DataAnnotations;
+
 namespace CargoHub.Api.Dtos;
 
 public record TransferDto
@@ -9,4 +11,34 @@ public record TransferDto
     public string TransferStatus { get; init; } = string.Empty;
     public DateTime CreatedAt { get; init; }
     public DateTime UpdatedAt { get; init; }
+}
+
+public record CreateTransferDto
+{
+    [Required, StringLength(50)]
+    public string Reference { get; init; } = string.Empty;
+
+    [Range(1, int.MaxValue)]
+    public int FromLocationId { get; init; }
+
+    [Range(1, int.MaxValue)]
+    public int ToLocationId { get; init; }
+
+    [Required, AllowedValues("Scheduled", "Processed")]
+    public string TransferStatus { get; init; } = "Scheduled";
+}
+
+public record UpdateTransferDto
+{
+    [Required, StringLength(50)]
+    public string Reference { get; init; } = string.Empty;
+
+    [Range(1, int.MaxValue)]
+    public int FromLocationId { get; init; }
+
+    [Range(1, int.MaxValue)]
+    public int ToLocationId { get; init; }
+
+    [Required, AllowedValues("Scheduled", "Processed")]
+    public string TransferStatus { get; init; } = string.Empty;
 }

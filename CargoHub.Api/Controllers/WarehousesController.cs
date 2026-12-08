@@ -25,4 +25,25 @@ public class WarehousesController : ControllerBase
         var warehouse = await _warehouses.GetByIdAsync(id);
         return warehouse is null ? NotFound() : Ok(warehouse);
     }
+
+    [HttpPost]
+    public async Task<ActionResult<WarehouseDto>> Create(CreateWarehouseDto dto)
+    {
+        var created = await _warehouses.CreateAsync(dto);
+        return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
+    }
+
+    [HttpPut("{id:int}")]
+    public async Task<ActionResult<WarehouseDto>> Update(int id, UpdateWarehouseDto dto)
+    {
+        var updated = await _warehouses.UpdateAsync(id, dto);
+        return updated is null ? NotFound() : Ok(updated);
+    }
+
+    [HttpDelete("{id:int}")]
+    public async Task<ActionResult> Delete(int id)
+    {
+        var deleted = await _warehouses.DeleteAsync(id);
+        return deleted ? NoContent() : NotFound();
+    }
 }
