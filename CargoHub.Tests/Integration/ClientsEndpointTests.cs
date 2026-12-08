@@ -45,7 +45,7 @@ public class ClientsEndpointTests : IClassFixture<CargoHubApiFactory>
         var created = await post.Content.ReadFromJsonAsync<ClientDto>(); // converts the JSON body to a C# object
 
         // act: retrieve the client
-        var get = await _client.GetAsync($"/api/clients/{created!.Id}"); // status code + body
+        var get = await _client.GetAsync($"/api/clients/{created!.Id}");
 
         // assert
         Assert.Equal(HttpStatusCode.OK, get.StatusCode);
