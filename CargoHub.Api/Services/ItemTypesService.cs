@@ -25,6 +25,49 @@ public class ItemTypeService : IItemTypeService
         return itemType is null ? null : ToDto(itemType);
     }
 
+    public async Task<ItemTypeDto> CreateAsync(CreateItemTypeDto dto)
+    {
+        var now = DateTime.UtcNow;
+        var itemType = new ItemType
+        {
+            Name = dto.Name,
+            Description = dto.Description,
+            CreatedAt = now,
+            UpdatedAt = now
+        };
+
+        _itemTypes.Add(itemType);
+        await _itemTypes.SaveChangesAsync();
+
+        return ToDto(itemType);
+    }
+
+    public async Task<ItemTypeDto?> UpdateAsync(int id, UpdateItemTypeDto dto)
+    {
+        var itemType = await _itemTypes.GetByIdAsync(id);
+        if (itemType is null) return null;
+
+        itemType.Name = dto.Name;
+        itemType.Description = dto.Description;
+        itemType.UpdatedAt = DateTime.UtcNow;
+
+        _itemTypes.Update(itemType);
+        await _itemTypes.SaveChangesAsync();
+
+        return ToDto(itemType);
+    }
+
+    public async Task<bool> DeleteAsync(int id)
+    {
+        var itemType = await _itemTypes.GetByIdAsync(id);
+        if (itemType is null) return false;
+
+        _itemTypes.Delete(itemType);
+        await _itemTypes.SaveChangesAsync();
+
+        return true;
+    }
+
     private static ItemTypeDto ToDto(ItemType itemType) => new()
     {
         Id = itemType.Id,
