@@ -34,7 +34,7 @@ public class WarehouseService : IWarehouseService
             Name = dto.Name,
             Address = dto.Address,
             City = dto.City,
-            Zip_Code = dto.ZipCode,
+            ZipCode = dto.ZipCode,
             Province = dto.Province,
             Country = dto.Country,
             ContactName = dto.ContactName,
@@ -59,7 +59,7 @@ public class WarehouseService : IWarehouseService
         warehouse.Name = dto.Name;
         warehouse.Address = dto.Address;
         warehouse.City = dto.City;
-        warehouse.Zip_Code = dto.ZipCode;
+        warehouse.ZipCode = dto.ZipCode;
         warehouse.Province = dto.Province;
         warehouse.Country = dto.Country;
         warehouse.ContactName = dto.ContactName;
@@ -91,7 +91,7 @@ public class WarehouseService : IWarehouseService
         Name = warehouse.Name,
         Address = warehouse.Address,
         City = warehouse.City,
-        ZipCode = warehouse.Zip_Code,
+        ZipCode = warehouse.ZipCode,
         Province = warehouse.Province,
         Country = warehouse.Country,
         ContactName = warehouse.ContactName,
