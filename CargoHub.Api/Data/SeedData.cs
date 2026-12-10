@@ -324,6 +324,70 @@ public static class SeedData
             await context.SaveChangesAsync();
         }
 
+        // ItemLine
+        if (!await context.ItemLines.AnyAsync())
+        {
+            context.ItemLines.AddRange(
+                new ItemLine
+                {
+                    Id = 999,
+                    Name = "Aardappelen, groente en fruit",
+                    Description = "Jumbo assortment line: Aardappelen, groente en fruit",
+                    CreatedAt = new DateTime(2025, 8, 1, 15, 30, 26, DateTimeKind.Utc),
+                    UpdatedAt = new DateTime(2025, 8, 23, 22, 38, 58, DateTimeKind.Utc)
+                }
+            );
+
+            await context.SaveChangesAsync();
+        }
+
+        // ItemGroup
+        if (!await context.ItemGroups.AnyAsync())
+        {
+            context.ItemGroups.AddRange(
+                new ItemGroup
+                {
+                    Id = 999,
+                    Name = "Vers",
+                    Description = "Temperature/handling regime: Vers",
+                    CreatedAt = new DateTime(2025, 8, 1, 15, 30, 26, DateTimeKind.Utc),
+                    UpdatedAt = new DateTime(2025, 8, 15, 20, 20, 03, DateTimeKind.Utc)
+                }
+            );
+
+            await context.SaveChangesAsync();
+        }
+
+        // Item types
+        if (!await context.ItemTypes.AnyAsync())
+        {
+            context.ItemTypes.AddRange(
+                new ItemType
+                {
+                    Name = "Electronics",
+                    Description = "Electronic devices and gadgets",
+                    CreatedAt = DateTime.UtcNow,
+                    UpdatedAt = DateTime.UtcNow
+                },
+                new ItemType
+                {
+                    Name = "Furniture",
+                    Description = "Home and office furniture",
+                    CreatedAt = DateTime.UtcNow,
+                    UpdatedAt = DateTime.UtcNow
+                },
+                new ItemType
+                {
+                    Name = "Clothing",
+                    Description = "Apparel and garments",
+                    CreatedAt = DateTime.UtcNow,
+                    UpdatedAt = DateTime.UtcNow
+                }
+            );
+
+            await context.SaveChangesAsync();
+        }
+
         // Items
         if (!await context.Items.AnyAsync())
         {
@@ -423,70 +487,6 @@ public static class SeedData
                     SupplierSku = "SKU-2509522",
                     CreatedAt = new DateTime(2024, 4, 20, 23, 17, 54, DateTimeKind.Utc),
                     UpdatedAt = new DateTime(2024, 5, 19, 10, 51, 7, DateTimeKind.Utc)
-                }
-            );
-
-            await context.SaveChangesAsync();
-        }
-
-        // ItemLine
-        if (!await context.ItemLines.AnyAsync())
-        {
-            context.ItemLines.AddRange(
-                new ItemLine
-                {
-                    Id = 999,
-                    Name = "Aardappelen, groente en fruit",
-                    Description = "Jumbo assortment line: Aardappelen, groente en fruit",
-                    CreatedAt = new DateTime(2025, 8, 1, 15, 30, 26, DateTimeKind.Utc),
-                    UpdatedAt = new DateTime(2025, 8, 23, 22, 38, 58, DateTimeKind.Utc)
-                }
-            );
-
-            await context.SaveChangesAsync();
-        }
-
-        // ItemGroup
-        if (!await context.ItemGroups.AnyAsync())
-        {
-            context.ItemGroups.AddRange(
-                new ItemGroup
-                {
-                    Id = 999,
-                    Name = "Vers",
-                    Description = "Temperature/handling regime: Vers",
-                    CreatedAt = new DateTime(2025, 8, 1, 15, 30, 26, DateTimeKind.Utc),
-                    UpdatedAt = new DateTime(2025, 8, 15, 20, 20, 03, DateTimeKind.Utc)
-                }
-            );
-
-            await context.SaveChangesAsync();
-        }
-
-        // Item types
-        if (!await context.ItemTypes.AnyAsync())
-        {
-            context.ItemTypes.AddRange(
-                new ItemType
-                {
-                    Name = "Electronics",
-                    Description = "Electronic devices and gadgets",
-                    CreatedAt = DateTime.UtcNow,
-                    UpdatedAt = DateTime.UtcNow
-                },
-                new ItemType
-                {
-                    Name = "Furniture",
-                    Description = "Home and office furniture",
-                    CreatedAt = DateTime.UtcNow,
-                    UpdatedAt = DateTime.UtcNow
-                },
-                new ItemType
-                {
-                    Name = "Clothing",
-                    Description = "Apparel and garments",
-                    CreatedAt = DateTime.UtcNow,
-                    UpdatedAt = DateTime.UtcNow
                 }
             );
 
