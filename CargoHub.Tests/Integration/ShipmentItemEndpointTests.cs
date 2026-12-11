@@ -185,5 +185,77 @@ public class ShipmentItemsEndpointTests : IClassFixture<CargoHubApiFactory>
         Assert.Equal(itemA, items![0].ItemId);
         Assert.Equal(shipmentA, items[0].ShipmentId);
     }
-    
+
+    [Fact]
+    public async Task GetItems_ShipmentWithoutItems_ReturnsEmptyList()
+    {
+        var shipmentId = await CreateShipmentAsync();
+
+        var get = await _client.GetAsync($"/api/shipments/{shipmentId}/items");
+
+        Assert.Equal(HttpStatusCode.OK, get.StatusCode);
+        var items = await get.Content.ReadFromJsonAsync<List<ShipmentItemDto>>();
+        Assert.Empty(items!);
+    }
+
+    [Fact]
+    public async Task GetItems_UnknownShipment_Returns404()
+    {
+
+        var get = await _client.GetAsync($"/api/shipments/999999/items");
+        Assert.Equal(HttpStatusCode.NotFound, get.StatusCode);
+    }
+
+    [Fact]
+    public async Task AddItem_Valid_Returns201()
+    {
+        var shipmentId = await CreateShipmentAsync();
+        var itemId = await CreateItemAsync();
+        var post = await _client.PostAsJsonAsync("/api/shipmentItems", ValidShipmentItem(shipmentId, itemId));
+        Assert.True(post.StatusCode == HttpStatusCode.Created, await post.Content.ReadAsStringAsync());
+        var created = await post.Content.ReadFromJsonAsync<ShipmentItemDto>();
+        Assert.Equal(shipmentId, created!.ShipmentId);
+        Assert.Equal(itemId, created.ItemId);
+
+        var get = await _client.GetAsync($"/api/shipments/{shipmentId}/items");
+        var items = await get.Content.ReadFromJsonAsync<List<ShipmentItemDto>>();
+        Assert.Contains(items!, i => i.ItemId == itemId);
+    }
+
+    [Fact]
+    public async Task AddItem_UnknownItem_Returns400()
+    {
+        var shipmentId = await CreateShipmentAsync();
+        var itemId = 999999;
+        var post = await _client.PostAsJsonAsync("/api/shipmentItems", ValidShipmentItem(shipmentId, itemId));
+        Assert.Equal(HttpStatusCode.BadRequest, post.StatusCode);
+        var body = await post.Content.ReadAsStringAsync();
+        Assert.Contains("no item with id", body, StringComparison.OrdinalIgnoreCase);
+    }
+
+    [Fact]
+    public async Task AddItem_AmountZero_Returns400()
+    {
+        var shipmentId = await CreateShipmentAsync();
+        var itemId = await CreateItemAsync();
+        var shipmentItem = ValidShipmentItem(shipmentId, itemId) with {Amount = 0};
+        var post = await _client.PostAsJsonAsync("/api/shipmentItems", shipmentItem);
+        Assert.Equal(HttpStatusCode.BadRequest, post.StatusCode);
+        var body = await post.Content.ReadAsStringAsync();
+        Assert.Contains("amount", body, StringComparison.OrdinalIgnoreCase);
+        var get = await _client.GetAsync($"/api/shipments/{shipmentId}/items");
+        var items = await get.Content.ReadFromJsonAsync<List<ShipmentItemDto>>();
+        Assert.Empty(items!);
+    }
+
+    [Fact]
+    public async Task AddItem_UnknownShipment_Returns404()
+    {
+        var shipmentId = 999999;
+        var itemId = await CreateItemAsync();
+        var post = await _client.PostAsJsonAsync("/api/shipmentItems", ValidShipmentItem(shipmentId, itemId));
+        Assert.Equal(HttpStatusCode.BadRequest, post.StatusCode);
+        var body = await post.Content.ReadAsStringAsync();
+        Assert.Contains("no shipment with id", body, StringComparison.OrdinalIgnoreCase);
+    }
 }
