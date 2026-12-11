@@ -85,49 +85,105 @@ public class ShipmentItemsEndpointTests : IClassFixture<CargoHubApiFactory>
 
     private async Task<int> CreateShipmentAsync()
     {
-        var OrderId = await CreateOrderAsync();
+        var orderId = await CreateOrderAsync();
 
-
-        var shipmentPost = await _client.PostAsJsonAsync("/api/shipments", new CreateClientDto
+        var shipmentPost = await _client.PostAsJsonAsync("/api/shipments", new CreateShipmentDto
         {
-            Name = "Casis",
-            Address = "Dierenstraat",
-            City = "Rotterdam",
-            ZipCode = "1111KK",
-            Province = "Utrecht",
-            Country = "Belgium",
-            ContactName = "Henk",
-            ContactPhone = "1111111111",
-            ContactEmail = "Henk@gmail.com"
+            Reference = "SHIP-001",
+            OrderId = orderId,
+            ShipmentDate = DateTime.UtcNow,
+            ShipmentType = "Outgoing",
+            ShipmentStatus = "Scheduled",
+            CarrierName = "DHL",
+            ShippingMethod = "Ground",
+            PaymentType = "Prepaid",
         });
 
-        Assert.Equal(HttpStatusCode.Created, clientPost.StatusCode);
-        var client = await clientPost.Content.ReadFromJsonAsync<ClientDto>();
-
-        var orderPost = await _client.PostAsJsonAsync("/api/orders", new CreateOrdersDto
-        {
-            ClientId = client!.Id,
-            RequestDate = new DateTime(2025, 2, 22, 11, 31, 51, DateTimeKind.Utc),
-            CustomerPoNumber = "PO-984166",
-            ShippingNotes = null,
-            WarehouseId = warehouseId,
-            ShipToClientId = client.Id,
-            BillToClientId = client.Id,
-        });
-        var orderBody = await orderPost.Content.ReadAsStringAsync();
-        Assert.True(orderPost.StatusCode == HttpStatusCode.Created, orderBody);
-        var order = await orderPost.Content.ReadFromJsonAsync<OrdersDto>();
-        return order!.Id;
+        Assert.True(shipmentPost.StatusCode == HttpStatusCode.Created, await shipmentPost.Content.ReadAsStringAsync());
+        var shipment = await shipmentPost.Content.ReadFromJsonAsync<ShipmentDto>();
+        return shipment!.Id;
     }
 
-    private static CreateShipmentItemDto ValidShipmentItem()
+    private async Task<int> CreateItemAsync()
     {
+        var itemLinePost =  await _client.PostAsJsonAsync("/api/itemLines", new CreateItemLineDto
+        {
+            Name = "Bier en wijn",
+            Description = "Jumbo assortment line: Brood en gebak"
+        });
+          var itemLine = await itemLinePost.Content.ReadFromJsonAsync<ItemLineDto>();
+
+        var itemGroupPost = await _client.PostAsJsonAsync("/api/itemGroups", new CreateItemGroupDto
+        {
+            Name = "Vers",
+            Description = "Temperature/handling regime: Vers"
+        });
+        var itemGroup = await itemGroupPost.Content.ReadFromJsonAsync<ItemGroupDto>();
+
+        var itemTypePost = await _client.PostAsJsonAsync("/api/itemTypes", new CreateItemTypeDto
+        {
+            Name = "Vers",
+            Description = "Temperature/handling regime: Vers"
+        });
+        var itemType = await itemTypePost.Content.ReadFromJsonAsync<ItemTypeDto>();
+
+        var itemPost = await _client.PostAsJsonAsync("/api/items", new CreateItemDto
+        {
+            Code = $"ITM-{Guid.NewGuid():N}"[..12],
+            Description = "Jumbo Summer Sprinkles IJsjes 6 Stuks",
+            Barcode = "4313291212776",
+            ModelNumber = "VS-10414",
+            CommodityCode = 6268604,
+            UnitWeight = 5,
+            ItemLineId = itemLine!.Id,
+            ItemGroupId = itemGroup!.Id,
+            ItemTypeId = itemType!.Id,
+            MinPurchaseQty = 24,
+            CaseSize = 6,
+            PackagingType = "Case",
+            OrderMultiple = 1,
+            SupplierId = 17,
+            SupplierSku = "SKU-9642297",
+        });
+        Assert.Equal(HttpStatusCode.Created, itemPost.StatusCode);
+        var item = await itemPost.Content.ReadFromJsonAsync<ItemDto>();
+        return item!.Id;
+    }
+
+    private static CreateShipmentItemDto ValidShipmentItem(int shipmentId, int itemId )
+    {
+
         CreateShipmentItemDto validShipmentItem = new CreateShipmentItemDto
         {
-           
+            ShipmentId = shipmentId,
+            ItemId = itemId,
+            Amount = 20,
         };
-
         return validShipmentItem;
     }
 
+    [Fact]
+    public async Task GetItems_ShipmentWithItems_ReturnsOnlyItsItems()
+    {
+        var itemA = await CreateItemAsync();
+        var itemB = await CreateItemAsync();
+        var shipmentA = await CreateShipmentAsync();
+        var shipmentB = await CreateShipmentAsync();
+
+        // item on A
+        var postA = await _client.PostAsJsonAsync("/api/shipmentItems", ValidShipmentItem(shipmentA, itemA));
+        Assert.True(postA.StatusCode == HttpStatusCode.Created, await postA.Content.ReadAsStringAsync());
+
+        // item on B
+        var postB = await _client.PostAsJsonAsync("/api/shipmentItems", ValidShipmentItem(shipmentB, itemB));
+        Assert.True(postB.StatusCode == HttpStatusCode.Created, await postB.Content.ReadAsStringAsync());
+
+        var get = await _client.GetAsync($"/api/shipments/{shipmentA}/items");
+        Assert.Equal(HttpStatusCode.OK, get.StatusCode);
+        var items = await get.Content.ReadFromJsonAsync<List<ShipmentItemDto>>();
+        Assert.Single(items!);
+        Assert.Equal(itemA, items![0].ItemId);
+        Assert.Equal(shipmentA, items[0].ShipmentId);
+    }
+    
 }
