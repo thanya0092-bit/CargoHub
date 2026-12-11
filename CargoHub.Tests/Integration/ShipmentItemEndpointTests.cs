@@ -106,12 +106,12 @@ public class ShipmentItemsEndpointTests : IClassFixture<CargoHubApiFactory>
 
     private async Task<int> CreateItemAsync()
     {
-        var itemLinePost =  await _client.PostAsJsonAsync("/api/itemLines", new CreateItemLineDto
+        var itemLinePost = await _client.PostAsJsonAsync("/api/itemLines", new CreateItemLineDto
         {
             Name = "Bier en wijn",
             Description = "Jumbo assortment line: Brood en gebak"
         });
-          var itemLine = await itemLinePost.Content.ReadFromJsonAsync<ItemLineDto>();
+        var itemLine = await itemLinePost.Content.ReadFromJsonAsync<ItemLineDto>();
 
         var itemGroupPost = await _client.PostAsJsonAsync("/api/itemGroups", new CreateItemGroupDto
         {
@@ -150,7 +150,7 @@ public class ShipmentItemsEndpointTests : IClassFixture<CargoHubApiFactory>
         return item!.Id;
     }
 
-    private static CreateShipmentItemDto ValidShipmentItem(int shipmentId, int itemId )
+    private static CreateShipmentItemDto ValidShipmentItem(int shipmentId, int itemId)
     {
 
         CreateShipmentItemDto validShipmentItem = new CreateShipmentItemDto
@@ -238,7 +238,7 @@ public class ShipmentItemsEndpointTests : IClassFixture<CargoHubApiFactory>
     {
         var shipmentId = await CreateShipmentAsync();
         var itemId = await CreateItemAsync();
-        var shipmentItem = ValidShipmentItem(shipmentId, itemId) with {Amount = 0};
+        var shipmentItem = ValidShipmentItem(shipmentId, itemId) with { Amount = 0 };
         var post = await _client.PostAsJsonAsync("/api/shipmentItems", shipmentItem);
         Assert.Equal(HttpStatusCode.BadRequest, post.StatusCode);
         var body = await post.Content.ReadAsStringAsync();
