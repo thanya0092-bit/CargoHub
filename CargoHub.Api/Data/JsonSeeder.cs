@@ -60,7 +60,7 @@ public static class JsonSeeder
             var records = await JsonSerializer.DeserializeAsync<List<T>>(
                 stream, JsonOptions
             ) ?? new List<T>();
-            
+
             // remove duplicate ids
             records = records.DistinctBy(r => r.Id).ToList();
 

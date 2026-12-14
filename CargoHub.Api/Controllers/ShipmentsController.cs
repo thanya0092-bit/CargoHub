@@ -39,7 +39,7 @@ public class ShipmentsController : ControllerBase
         var updated = await _shipments.UpdateAsync(id, dto);
         return updated is null ? NotFound() : Ok(updated);
     }
-    
+
 
     [HttpDelete("{id:int}")]
     public async Task<ActionResult> Delete(int id)

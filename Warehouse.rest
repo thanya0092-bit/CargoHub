@@ -1,0 +1,7 @@
+@baseUrl = http://localhost:5131
+
+### Get all warehouses
+GET {{baseUrl}}/api/warehouses
+
+### Get one warehouse
+GET {{baseUrl}}/api/warehouses/1

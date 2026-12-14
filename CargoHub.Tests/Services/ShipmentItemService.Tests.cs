@@ -102,7 +102,7 @@ public class ShipmentItemServiceTests
         var item = new TestRepository<Item>();
         var repository = new TestRepository<ShipmentItem>();
         var service = new ShipmentItemService(repository, shipments, item);
-        
+
         await Assert.ThrowsAsync<NotFoundException>(async () => await service.GetByShipmentIdAsync(999));
         Assert.Empty(repository.Items);
     }

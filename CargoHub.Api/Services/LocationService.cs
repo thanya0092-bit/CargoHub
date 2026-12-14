@@ -77,7 +77,7 @@ public class LocationService : ILocationService
 
         _locations.Update(location);
         await _locations.SaveChangesAsync();
-        
+
         return ToDto(location);
     }
 

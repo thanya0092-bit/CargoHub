@@ -126,13 +126,18 @@ public class InventoryService : IInventoryService
         }
         var inventory = await _inventories.GetByIdAsync(id);
         if (inventory is null) return null;
-                var existing = await _inventories.FindAsync(
-            i => i.ItemId == dto.ItemId && i.LocationId == dto.LocationId);
+        var existing = await _inventories.FindAsync(
+            i => i.ItemId == dto.ItemId && i.LocationId == dto.LocationId && i.Id != id);
 
         if (existing.Any())
         {
             throw new ConflictException(
                 $"Inventory for item {dto.ItemId} at location {dto.LocationId} already exists");
+        }
+
+        if (dto.QuantityAllocated > dto.QuantityOnHand)
+        {
+            throw new ConflictException("Allocated quantity cannot exceed quantity on hand");
         }
 
         inventory.ItemId = dto.ItemId;

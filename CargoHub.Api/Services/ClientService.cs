@@ -64,7 +64,7 @@ public class ClientService : IClientService
         client.ContactName = dto.ContactName;
         client.ContactPhone = dto.ContactPhone;
         client.ContactEmail = dto.ContactEmail;
-        client.UpdatedAt = DateTime.UtcNow; 
+        client.UpdatedAt = DateTime.UtcNow;
         await _clients.SaveChangesAsync();
         return ToDto(client);
     }

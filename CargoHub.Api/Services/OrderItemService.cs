@@ -8,7 +8,7 @@ namespace CargoHub.Api.Services;
 public class OrderItemService : IOrderItemService
 {
     private readonly IRepository<OrderItem> _orderItems;
-    private readonly  IRepository<Order> _orders;
+    private readonly IRepository<Order> _orders;
     private readonly IRepository<Item> _items;
 
     public OrderItemService(IRepository<OrderItem> orderItems, IRepository<Order> orders, IRepository<Item> items)

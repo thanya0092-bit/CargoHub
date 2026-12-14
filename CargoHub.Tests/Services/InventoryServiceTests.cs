@@ -39,9 +39,9 @@ public class InventoryServiceTests
     {
         var repository = new TestRepository<Inventory>();
         var repositoryI = new TestRepository<Item>();
-        repositoryI.Items.Add(new Item { Id = 1});
+        repositoryI.Items.Add(new Item { Id = 1 });
         var repositoryL = new TestRepository<Location>();
-        repositoryL.Items.Add(new Location { Id = 1});
+        repositoryL.Items.Add(new Location { Id = 1 });
         var service = new InventoryService(repository, repositoryI, repositoryL);
         var createDto = new CreateInventoryDto
         {
@@ -51,9 +51,9 @@ public class InventoryServiceTests
             QuantityExpected = 50,
             QuantityOrdered = 20,
             QuantityAllocated = 10
-        } ;
+        };
 
-        
+
         var before = DateTime.UtcNow;
         var result = await service.CreateAsync(createDto);
         var after = DateTime.UtcNow;
@@ -153,8 +153,8 @@ public class InventoryServiceTests
         var locationRepository = new TestRepository<Location>();
         locationRepository.Items.Add(new Location { Id = 1 });
         locationRepository.Items.Add(new Location { Id = 2 });
-        repository.Items.Add(new Inventory { Id = 1, ItemId = 1, LocationId = 1, QuantityOnHand = 10, QuantityAllocated = 2});
-        repository.Items.Add(new Inventory { Id = 2, ItemId = 1, LocationId = 2, QuantityOnHand = 20, QuantityAllocated = 3});
+        repository.Items.Add(new Inventory { Id = 1, ItemId = 1, LocationId = 1, QuantityOnHand = 10, QuantityAllocated = 2 });
+        repository.Items.Add(new Inventory { Id = 2, ItemId = 1, LocationId = 2, QuantityOnHand = 20, QuantityAllocated = 3 });
         var service = new InventoryService(repository, itemRepository, locationRepository);
 
         var result = await service.GetTotalsForItemAsync(1);
@@ -179,7 +179,7 @@ public class InventoryServiceTests
         var repository = new TestRepository<Inventory>();
         var repositoryI = new TestRepository<Item>();
         var repositoryL = new TestRepository<Location>();
-        repositoryL.Items.Add(new Location { Id = 1});
+        repositoryL.Items.Add(new Location { Id = 1 });
         var service = new InventoryService(repository, repositoryI, repositoryL);
         var createDto = new CreateInventoryDto
         {
@@ -216,7 +216,7 @@ public class InventoryServiceTests
     }
 
     [Fact]
-    public async Task Create_SameItemAndLocation_ReturnsConflict ()
+    public async Task Create_SameItemAndLocation_ReturnsConflict()
     {
         var repository = new TestRepository<Inventory>();
         var repositoryI = new TestRepository<Item>();

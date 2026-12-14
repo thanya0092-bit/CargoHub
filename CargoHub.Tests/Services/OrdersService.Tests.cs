@@ -522,7 +522,7 @@ public class OrdersServiceTests
         repositoryClient.Items.Add(new Client { Id = 1 });
         repositoryClient.Items.Add(new Client { Id = 2 });
         repositoryWarehouse.Items.Add(new Warehouse { Id = 1 });
-        
+
         repositoryOrder.Items.Add(new Order
         {
             Id = 1,
