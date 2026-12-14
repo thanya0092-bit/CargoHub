@@ -11,20 +11,20 @@ public class ItemService : IItemService
     private readonly IRepository<ItemLine> _itemLines;
     private readonly IRepository<ItemGroup> _itemGroups;
     private readonly IRepository<Supplier> _suppliers;
-    // private readonly IRepository<ItemType> _itemTypes;
+    private readonly IRepository<ItemType> _itemTypes;
 
     public ItemService(
         IRepository<Item> items,
         IRepository<ItemLine> itemLines,
         IRepository<ItemGroup> itemGroups,
-        IRepository<Supplier> suppliers)
-        // IRepository<ItemType> itemTypes)
+        IRepository<Supplier> suppliers,
+        IRepository<ItemType> itemTypes)
     {
         _items = items;
         _itemLines = itemLines;
         _itemGroups = itemGroups;
         _suppliers = suppliers;
-        // _itemTypes = itemTypes;
+        _itemTypes = itemTypes;
     }
 
     public async Task<List<ItemDto>> GetAllAsync()
@@ -59,11 +59,11 @@ public class ItemService : IItemService
             throw new BadRequestException($"There is no supplier with id {dto.SupplierId}");
         }
 
-        // var itemType = await _itemTypes.GetByIdAsync(dto.ItemTypeId);
-        // if (itemGroup is null)
-        // {
-        //     throw new BadRequestException($"There is no item type with id {dto.ItemTypeId}");
-        // }
+        var itemType = await _itemTypes.GetByIdAsync(dto.ItemTypeId);
+        if (itemType is null)
+        {
+            throw new BadRequestException($"There is no item type with id {dto.ItemTypeId}");
+        }
 
         var item = new Item
         {
@@ -116,6 +116,12 @@ public class ItemService : IItemService
         if (supplier is null)
         {
             throw new BadRequestException($"There is no supplier with id {dto.SupplierId}");
+        }
+
+        var itemType = await _itemTypes.GetByIdAsync(dto.ItemTypeId);
+        if (itemType is null)
+        {
+            throw new BadRequestException($"There is no item type with id {dto.ItemTypeId}");
         }
 
         item.Code = dto.Code;

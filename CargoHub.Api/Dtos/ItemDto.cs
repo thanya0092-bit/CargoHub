@@ -42,7 +42,7 @@ public record CreateItemDto
     [Required]
     [StringLength(100)]
     public string ModelNumber { get; set; } = string.Empty;
-    
+
     [Range(0, int.MaxValue)]
     public int CommodityCode { get; set; }
 
@@ -63,7 +63,7 @@ public record CreateItemDto
     public int OrderMultiple { get; set; }
 
     [Required]
-    [StringLength(100)]    
+    [StringLength(100)]
     public string SupplierSku { get; set; } = string.Empty;
 
     [Range(1, int.MaxValue)]
