@@ -121,22 +121,35 @@ public class ItemEndpointTests : IClassFixture<CargoHubApiFactory>
         };
     }
 
-    [Fact]
-    public async Task Post_ValidItem_Returns201AndCanBeRetrieved()
+    // Helper function to avoid copy pasting a lot
+    private async Task<ItemDto> CreateItemAsync()
     {
         var itemLineId = await CreateItemLineAsync();
         var itemGroupId = await CreateItemGroupAsync();
         var itemTypeId = await CreateItemTypeAsync();
         var supplierId = await CreateSupplierAsync();
-        var item = ValidItem(itemLineId, itemGroupId, itemTypeId, supplierId);
-        
-        var post = await _client.PostAsJsonAsync("/api/items", item);
 
-        Assert.Equal(HttpStatusCode.Created, post.StatusCode);
+        var item = ValidItem(
+            itemLineId,
+            itemGroupId,
+            itemTypeId,
+            supplierId);
 
-        var created = await post.Content.ReadFromJsonAsync<ItemDto>();
+        var response = await _client.PostAsJsonAsync("/api/items", item);
+
+        Assert.Equal(HttpStatusCode.Created, response.StatusCode);
+
+        var created = await response.Content.ReadFromJsonAsync<ItemDto>();
 
         Assert.NotNull(created);
+
+        return created;
+    }
+
+    [Fact]
+    public async Task Post_ValidItem_Returns201AndCanBeRetrieved()
+    {
+        var created = CreateItemAsync();
 
         var get = await _client.GetAsync($"/api/items/{created.Id}");
 
@@ -148,4 +161,160 @@ public class ItemEndpointTests : IClassFixture<CargoHubApiFactory>
         Assert.Equal("ITEM001", retrieved.Code);
         Assert.Equal("Test item", retrieved.Description);
     }
+
+    [Fact]
+    public async Task GetAll_Returns200AndContainsCreatedItem()
+    {
+        var created = await CreateItemAsync();
+
+        var response = await _client.GetAsync("/api/items");
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+
+        var items = await response.Content.ReadFromJsonAsync<List<ItemDto>>();
+
+        Assert.NotNull(items);
+        Assert.Contains(items, item => item.Id == created.Id);
+    }
+
+    [Fact]
+    public async Task Get_ExistingId_Returns200WithCorrectItem()
+    {
+        var created = await CreateItemAsync();
+
+        var response = await _client.GetAsync($"/api/items/{created.Id}");
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+
+        var retrieved = await response.Content.ReadFromJsonAsync<ItemDto>();
+
+        Assert.NotNull(retrieved);
+        Assert.Equal(created.Id, retrieved.Id);
+        Assert.Equal("ITEM001", retrieved.Code);
+        Assert.Equal("Test item", retrieved.Description);
+    }
+
+    [Fact]
+    public async Task Get_UnknownId_Returns404()
+    {
+        var response = await _client.GetAsync("/api/items/999999");
+
+        Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
+    }
+
+    [Fact]
+    public async Task Post_InvalidItem_Returns400()
+    {
+        var itemLineId = await CreateItemLineAsync();
+        var itemGroupId = await CreateItemGroupAsync();
+        var itemTypeId = await CreateItemTypeAsync();
+        var supplierId = await CreateSupplierAsync();
+
+        var item = ValidItem(
+            itemLineId,
+            itemGroupId,
+            itemTypeId,
+            supplierId) with
+        {
+            Code = ""
+        };
+
+        var response = await _client.PostAsJsonAsync("/api/items", item);
+
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+    }
+
+    [Fact]
+    public async Task Put_ExistingItem_Returns200WithUpdatedData()
+    {
+        var created = await CreateItemAsync();
+
+        var updatedItem = new UpdateItemDto
+        {
+            Code = "ITEM002",
+            Description = "Updated test item",
+            Barcode = "987654321",
+            ModelNumber = "MODEL002",
+            CommodityCode = 5678,
+            UnitWeight = 3.5m,
+            MinPurchaseQty = 2,
+            CaseSize = 20,
+            PackagingType = "Case",
+            OrderMultiple = 10,
+            SupplierSku = "SUP002",
+            ItemLineId = created.ItemLineId,
+            ItemGroupId = created.ItemGroupId,
+            ItemTypeId = created.ItemTypeId,
+            SupplierId = created.SupplierId
+        };
+
+        var response = await _client.PutAsJsonAsync(
+            $"/api/items/{created.Id}",
+            updatedItem);
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+
+        var updated = await response.Content.ReadFromJsonAsync<ItemDto>();
+
+        Assert.NotNull(updated);
+        Assert.Equal(created.Id, updated.Id);
+        Assert.Equal("ITEM002", updated.Code);
+        Assert.Equal("Updated test item", updated.Description);
+        Assert.Equal("987654321", updated.Barcode);
+        Assert.Equal(3.5m, updated.UnitWeight);
+    }
+
+    [Fact]
+    public async Task Put_UnknownId_Returns404()
+    {
+        var itemLineId = await CreateItemLineAsync();
+        var itemGroupId = await CreateItemGroupAsync();
+        var itemTypeId = await CreateItemTypeAsync();
+        var supplierId = await CreateSupplierAsync();
+
+        var updatedItem = new UpdateItemDto
+        {
+            Code = "ITEM002",
+            Description = "Updated test item",
+            Barcode = "987654321",
+            ModelNumber = "MODEL002",
+            CommodityCode = 5678,
+            UnitWeight = 3.5m,
+            MinPurchaseQty = 2,
+            CaseSize = 20,
+            PackagingType = "Case",
+            OrderMultiple = 10,
+            SupplierSku = "SUP002",
+            ItemLineId = itemLineId,
+            ItemGroupId = itemGroupId,
+            ItemTypeId = itemTypeId,
+            SupplierId = supplierId
+        };
+
+        var response = await _client.PutAsJsonAsync("/api/items/999999", updatedItem);
+
+        Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
+    }
+
+    [Fact]
+    public async Task Delete_ExistingItem_Returns204AndThen404()
+    {
+        var created = await CreateItemAsync();
+
+        var delete = await _client.DeleteAsync($"/api/items/{created.Id}");
+
+        var get = await _client.GetAsync($"/api/items/{created.Id}");
+
+        Assert.Equal(HttpStatusCode.NoContent, delete.StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, get.StatusCode);
+    }
+
+    [Fact]
+    public async Task Delete_UnknownId_Returns404()
+    {
+        var response = await _client.DeleteAsync("/api/items/999999");
+
+        Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
+    }
+
 }
