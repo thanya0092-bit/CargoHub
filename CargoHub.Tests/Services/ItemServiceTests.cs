@@ -22,7 +22,8 @@ public class ItemServiceTests
             repository,
             new TestRepository<ItemLine>(),
             new TestRepository<ItemGroup>(),
-            new TestRepository<Supplier>()
+            new TestRepository<Supplier>(),
+            new TestRepository<ItemType>()
         );
 
         var result = await service.GetAllAsync();
@@ -41,7 +42,8 @@ public class ItemServiceTests
             repository,
             new TestRepository<ItemLine>(),
             new TestRepository<ItemGroup>(),
-            new TestRepository<Supplier>()
+            new TestRepository<Supplier>(),
+            new TestRepository<ItemType>()
         );
 
         var result = await service.GetAllAsync();
@@ -64,7 +66,8 @@ public class ItemServiceTests
             repository,
             new TestRepository<ItemLine>(),
             new TestRepository<ItemGroup>(),
-            new TestRepository<Supplier>()
+            new TestRepository<Supplier>(),
+            new TestRepository<ItemType>()
         );
 
         var result = await service.GetByIdAsync(1);
@@ -89,11 +92,15 @@ public class ItemServiceTests
         var repositoryS = new TestRepository<Supplier>();
         repositoryS.Items.Add(new Supplier { Id = 1 });
 
+        var repositoryIT = new TestRepository<ItemType>();
+        repositoryIT.Items.Add(new ItemType { Id = 1 });
+
         var service = new ItemService(
             repository,
             repositoryIL,
             repositoryIG,
-            repositoryS
+            repositoryS,
+            repositoryIT
         );
 
         var createDto = new CreateItemDto
@@ -178,11 +185,15 @@ public class ItemServiceTests
         var repositoryS = new TestRepository<Supplier>();
         repositoryS.Items.Add(new Supplier { Id = 1 });
 
+        var repositoryIT = new TestRepository<ItemType>();
+        repositoryIT.Items.Add(new ItemType { Id = 1 });
+
         var service = new ItemService(
             repository,
             repositoryIL,
             repositoryIG,
-            repositoryS
+            repositoryS,
+            repositoryIT
         );
 
         var updateDto = new UpdateItemDto
@@ -245,7 +256,8 @@ public class ItemServiceTests
             repository,
             new TestRepository<ItemLine>(),
             new TestRepository<ItemGroup>(),
-            new TestRepository<Supplier>()
+            new TestRepository<Supplier>(),
+            new TestRepository<ItemType>()
         );
 
         var result = await service.DeleteAsync(1);
@@ -265,7 +277,8 @@ public class ItemServiceTests
             repository,
             new TestRepository<ItemLine>(),
             new TestRepository<ItemGroup>(),
-            new TestRepository<Supplier>()
+            new TestRepository<Supplier>(),
+            new TestRepository<ItemType>()
         );
 
         var result = await service.GetByIdAsync(999);
@@ -285,11 +298,15 @@ public class ItemServiceTests
         var repositoryS = new TestRepository<Supplier>();
         repositoryS.Items.Add(new Supplier { Id = 1 });
 
+        var repositoryIT = new TestRepository<ItemType>();
+        repositoryIT.Items.Add(new ItemType { Id = 1 });
+
         var service = new ItemService(
             repository,
             repositoryIL,
             repositoryIG,
-            repositoryS
+            repositoryS,
+            repositoryIT
         );
 
         var createDto = new CreateItemDto
@@ -332,11 +349,15 @@ public class ItemServiceTests
         var repositoryS = new TestRepository<Supplier>();
         repositoryS.Items.Add(new Supplier { Id = 1 });
 
+        var repositoryIT = new TestRepository<ItemType>();
+        repositoryIT.Items.Add(new ItemType { Id = 1 });
+
         var service = new ItemService(
             repository,
             repositoryIL,
             repositoryIG,
-            repositoryS
+            repositoryS,
+            repositoryIT
         );
 
         var createDto = new CreateItemDto
@@ -379,11 +400,15 @@ public class ItemServiceTests
 
         var repositoryS = new TestRepository<Supplier>();
 
+        var repositoryIT = new TestRepository<ItemType>();
+        repositoryIT.Items.Add(new ItemType { Id = 1 });
+
         var service = new ItemService(
             repository,
             repositoryIL,
             repositoryIG,
-            repositoryS
+            repositoryS,
+            repositoryIT
         );
 
         var createDto = new CreateItemDto
@@ -422,7 +447,8 @@ public class ItemServiceTests
             repository,
             new TestRepository<ItemLine>(),
             new TestRepository<ItemGroup>(),
-            new TestRepository<Supplier>()
+            new TestRepository<Supplier>(),
+            new TestRepository<ItemType>()
         );
 
         var updateDto = new UpdateItemDto
@@ -462,11 +488,15 @@ public class ItemServiceTests
         var repositoryS = new TestRepository<Supplier>();
         repositoryS.Items.Add(new Supplier { Id = 1 });
 
+        var repositoryIT = new TestRepository<ItemType>();
+        repositoryIT.Items.Add(new ItemType { Id = 1 });
+
         var service = new ItemService(
             repository,
             repositoryIL,
             repositoryIG,
-            repositoryS
+            repositoryS,
+            repositoryIT
         );
 
         var updateDto = new UpdateItemDto
@@ -504,7 +534,8 @@ public class ItemServiceTests
             repository,
             new TestRepository<ItemLine>(),
             new TestRepository<ItemGroup>(),
-            new TestRepository<Supplier>()
+            new TestRepository<Supplier>(),
+            new TestRepository<ItemType>()
         );
 
         var result = await service.DeleteAsync(999);
