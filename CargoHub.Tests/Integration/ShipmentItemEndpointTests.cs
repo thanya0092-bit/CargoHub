@@ -254,7 +254,7 @@ public class ShipmentItemsEndpointTests : IClassFixture<CargoHubApiFactory>
         var shipmentId = 999999;
         var itemId = await CreateItemAsync();
         var post = await _client.PostAsJsonAsync("/api/shipmentItems", ValidShipmentItem(shipmentId, itemId));
-        Assert.Equal(HttpStatusCode.BadRequest, post.StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, post.StatusCode);
         var body = await post.Content.ReadAsStringAsync();
         Assert.Contains("no shipment with id", body, StringComparison.OrdinalIgnoreCase);
     }
