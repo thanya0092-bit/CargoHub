@@ -22,6 +22,30 @@ public class ShipmentItemsEndpointTests : IClassFixture<CargoHubApiFactory>
         _client = factory.CreateClient();
     }
 
+    private async Task<int> CreateSupplierAsync()
+    {
+        using var scope = _factory.Services.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+        var now = DateTime.UtcNow;
+
+        var supplier = new Supplier
+        {
+            Name = "Casis en Co",
+            Address = "Dierenstraat",
+            City = "Rotterdam",
+            ZipCode = "1111KK",
+            Province = "Utrecht",
+            Country = "Belgium",
+            ContactName = "Henk",
+            PhoneNumber = "1111111111",
+            Reference = "Fanta"
+        };
+
+        db.Suppliers.Add(supplier);
+        await db.SaveChangesAsync();
+        return supplier.Id;
+    }
+
     private async Task<int> CreateWarehouseAsync()
     {
         using var scope = _factory.Services.CreateScope();
@@ -127,6 +151,8 @@ public class ShipmentItemsEndpointTests : IClassFixture<CargoHubApiFactory>
         });
         var itemType = await itemTypePost.Content.ReadFromJsonAsync<ItemTypeDto>();
 
+        var SupplierId = await CreateSupplierAsync();
+
         var itemPost = await _client.PostAsJsonAsync("/api/items", new CreateItemDto
         {
             Code = $"ITM-{Guid.NewGuid():N}"[..12],
@@ -142,7 +168,7 @@ public class ShipmentItemsEndpointTests : IClassFixture<CargoHubApiFactory>
             CaseSize = 6,
             PackagingType = "Case",
             OrderMultiple = 1,
-            SupplierId = 17,
+            SupplierId = SupplierId,
             SupplierSku = "SKU-9642297",
         });
         Assert.Equal(HttpStatusCode.Created, itemPost.StatusCode);
