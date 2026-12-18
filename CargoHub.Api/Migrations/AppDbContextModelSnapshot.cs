@@ -186,6 +186,8 @@ namespace CargoHub.Api.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("ItemTypeId");
+
                     b.ToTable("Items");
                 });
 
@@ -557,6 +559,10 @@ namespace CargoHub.Api.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("FromLocationId");
+
+                    b.HasIndex("ToLocationId");
+
                     b.ToTable("Transfers");
                 });
 
@@ -578,6 +584,10 @@ namespace CargoHub.Api.Migrations
                         .HasColumnType("integer");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("ItemId");
+
+                    b.HasIndex("TransferId");
 
                     b.ToTable("TransferItems");
                 });
@@ -658,6 +668,17 @@ namespace CargoHub.Api.Migrations
                     b.Navigation("Item");
 
                     b.Navigation("Location");
+                });
+
+            modelBuilder.Entity("CargoHub.Api.Models.Item", b =>
+                {
+                    b.HasOne("CargoHub.Api.Models.ItemType", "ItemType")
+                        .WithMany()
+                        .HasForeignKey("ItemTypeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("ItemType");
                 });
 
             modelBuilder.Entity("CargoHub.Api.Models.Location", b =>
@@ -749,6 +770,44 @@ namespace CargoHub.Api.Migrations
                     b.Navigation("Item");
 
                     b.Navigation("Shipment");
+                });
+
+            modelBuilder.Entity("CargoHub.Api.Models.Transfer", b =>
+                {
+                    b.HasOne("CargoHub.Api.Models.Location", "FromLocation")
+                        .WithMany()
+                        .HasForeignKey("FromLocationId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("CargoHub.Api.Models.Location", "ToLocation")
+                        .WithMany()
+                        .HasForeignKey("ToLocationId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("FromLocation");
+
+                    b.Navigation("ToLocation");
+                });
+
+            modelBuilder.Entity("CargoHub.Api.Models.TransferItem", b =>
+                {
+                    b.HasOne("CargoHub.Api.Models.Item", "Item")
+                        .WithMany()
+                        .HasForeignKey("ItemId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("CargoHub.Api.Models.Transfer", "Transfer")
+                        .WithMany()
+                        .HasForeignKey("TransferId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Item");
+
+                    b.Navigation("Transfer");
                 });
 #pragma warning restore 612, 618
         }

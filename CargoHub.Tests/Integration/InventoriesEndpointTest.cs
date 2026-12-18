@@ -145,6 +145,14 @@ public class InventoriesEndpointTests : IClassFixture<CargoHubApiFactory>
 
     private async Task<int> CreateItemAsync(int itemLineId, int itemGroupId, int itemTypeId, int supplierId)
     {
+        var itemTypePost = await _client.PostAsJsonAsync("/api/itemTypes", new CreateItemTypeDto
+        {
+            Name = "Single",
+            Description = "Packaging tier: Single",
+        });
+        Assert.Equal(HttpStatusCode.Created, itemTypePost.StatusCode);
+        var itemType = await itemTypePost.Content.ReadFromJsonAsync<ItemTypeDto>();
+
         var itemPost = await _client.PostAsJsonAsync("/api/items", new CreateItemDto
         {
             Code = "ITM-000001",
@@ -352,7 +360,7 @@ public class InventoriesEndpointTests : IClassFixture<CargoHubApiFactory>
         var get = await _client.GetAsync($"/api/items/{item}/inventories/totals");
         Assert.Equal(HttpStatusCode.OK, get.StatusCode);
         var totals = await get.Content.ReadFromJsonAsync<InventoryTotalsDto>();
-        Assert.Equal(1800, totals.TotalAvailable);
+        Assert.Equal(1800, totals!.TotalAvailable);
     }
 
     [Fact]
