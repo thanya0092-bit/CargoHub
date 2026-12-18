@@ -38,62 +38,63 @@ public class WarehouseEndpointTests : IClassFixture<CargoHubApiFactory>
     public async Task Post_EmptyCode_Returns400()
     {
         var warehouse = ValidWarehouse() with { Code = "" };
+        var post = await _client.PostAsJsonAsync("/api/warehouses", warehouse);
 
-        var response = await _client.PostAsJsonAsync("/api/warehouses", warehouse);
-
-        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        Assert.Equal(HttpStatusCode.BadRequest, post.StatusCode);
     }
 
     [Fact]
     public async Task Post_InvalidEmail_Returns400()
     {
         var warehouse = ValidWarehouse() with { ContactEmail = "not-an-email" };
+        var post = await _client.PostAsJsonAsync("/api/warehouses", warehouse);
 
-        var response = await _client.PostAsJsonAsync("/api/warehouses", warehouse);
-
-        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        Assert.Equal(HttpStatusCode.BadRequest, post.StatusCode);
     }
 
     [Fact]
     public async Task Post_ZipCodeTooLong_Returns400()
     {
-        var warehouse = ValidWarehouse() with { ZipCode = "111111111111111111111" };
+        var warehouse = ValidWarehouse() with { ZipCode = new string('1', 21) };
+        var post = await _client.PostAsJsonAsync("/api/warehouses", warehouse);
 
-        var response = await _client.PostAsJsonAsync("/api/warehouses", warehouse);
-
-        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        Assert.Equal(HttpStatusCode.BadRequest, post.StatusCode);
     }
 
     [Fact]
     public async Task Post_ValidWarehouse_Returns201AndCanBeRetrieved()
     {
         var post = await _client.PostAsJsonAsync("/api/warehouses", ValidWarehouse());
-        Assert.Equal(HttpStatusCode.Created, post.StatusCode);
+
+        var postBody = await post.Content.ReadAsStringAsync();
+        Assert.True(post.StatusCode == HttpStatusCode.Created, postBody);
         var created = await post.Content.ReadFromJsonAsync<WarehouseDto>();
+        Assert.NotNull(created);
 
         var get = await _client.GetAsync($"/api/warehouses/{created!.Id}");
-
         Assert.Equal(HttpStatusCode.OK, get.StatusCode);
-        var retrieved = await get.Content.ReadFromJsonAsync<WarehouseDto>();
-        Assert.Equal("WH-TEST", retrieved!.Code);
-        Assert.Equal("Test Warehouse", retrieved.Name);
-        Assert.Equal("Rotterdam", retrieved.City);
+        var fetched = await get.Content.ReadFromJsonAsync<WarehouseDto>();
+        Assert.Equal("WH-TEST", fetched!.Code);
+        Assert.Equal("Test Warehouse", fetched.Name);
+        Assert.Equal("Rotterdam", fetched.City);
     }
 
     [Fact]
     public async Task Get_UnknownId_Returns404()
     {
-        var response = await _client.GetAsync("/api/warehouses/99999");
-
-        Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
+        var get = await _client.GetAsync($"/api/warehouses/999999999");
+        Assert.Equal(HttpStatusCode.NotFound, get.StatusCode);
     }
 
     [Fact]
     public async Task Put_ExistingWarehouse_Returns200WithUpdatedData()
     {
         var post = await _client.PostAsJsonAsync("/api/warehouses", ValidWarehouse());
-        Assert.Equal(HttpStatusCode.Created, post.StatusCode);
+
+        var postBody = await post.Content.ReadAsStringAsync();
+        Assert.True(post.StatusCode == HttpStatusCode.Created, postBody);
         var created = await post.Content.ReadFromJsonAsync<WarehouseDto>();
+        Assert.NotNull(created);
 
         var updatedWarehouse = new UpdateWarehouseDto
         {
@@ -123,8 +124,11 @@ public class WarehouseEndpointTests : IClassFixture<CargoHubApiFactory>
     public async Task Put_InvalidEmail_Returns400()
     {
         var post = await _client.PostAsJsonAsync("/api/warehouses", ValidWarehouse());
-        Assert.Equal(HttpStatusCode.Created, post.StatusCode);
+
+        var postBody = await post.Content.ReadAsStringAsync();
+        Assert.True(post.StatusCode == HttpStatusCode.Created, postBody);
         var created = await post.Content.ReadFromJsonAsync<WarehouseDto>();
+        Assert.NotNull(created);
 
         var updatedWarehouse = new UpdateWarehouseDto
         {
@@ -149,8 +153,11 @@ public class WarehouseEndpointTests : IClassFixture<CargoHubApiFactory>
     public async Task Delete_ExistingWarehouse_Returns204_then404()
     {
         var post = await _client.PostAsJsonAsync("/api/warehouses", ValidWarehouse());
-        Assert.Equal(HttpStatusCode.Created, post.StatusCode);
+
+        var postBody = await post.Content.ReadAsStringAsync();
+        Assert.True(post.StatusCode == HttpStatusCode.Created, postBody);
         var created = await post.Content.ReadFromJsonAsync<WarehouseDto>();
+        Assert.NotNull(created);
 
         var delete = await _client.DeleteAsync($"/api/warehouses/{created!.Id}");
         var get = await _client.GetAsync($"/api/warehouses/{created.Id}");
@@ -162,8 +169,7 @@ public class WarehouseEndpointTests : IClassFixture<CargoHubApiFactory>
     [Fact]
     public async Task Delete_UnknownId_Returns404()
     {
-        var delete = await _client.DeleteAsync("/api/warehouses/99999");
-
+        var delete = await _client.DeleteAsync($"/api/warehouses/999999999");
         Assert.Equal(HttpStatusCode.NotFound, delete.StatusCode);
     }
 }
