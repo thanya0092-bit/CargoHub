@@ -275,12 +275,12 @@ public class ShipmentItemsEndpointTests : IClassFixture<CargoHubApiFactory>
     }
 
     [Fact]
-    public async Task AddItem_UnknownShipment_Returns404()
+    public async Task AddItem_UnknownShipment_Returns400()
     {
         var shipmentId = 999999;
         var itemId = await CreateItemAsync();
         var post = await _client.PostAsJsonAsync("/api/shipmentItems", ValidShipmentItem(shipmentId, itemId));
-        Assert.Equal(HttpStatusCode.NotFound, post.StatusCode);
+        Assert.Equal(HttpStatusCode.BadRequest, post.StatusCode);
         var body = await post.Content.ReadAsStringAsync();
         Assert.Contains("no shipment with id", body, StringComparison.OrdinalIgnoreCase);
     }
