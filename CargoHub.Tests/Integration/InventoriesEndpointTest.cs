@@ -62,7 +62,88 @@ public class InventoriesEndpointTests : IClassFixture<CargoHubApiFactory>
         return location!.Id;
     }
 
-    private async Task<int> CreateItemAsync()
+    private async Task<int> CreateItemLineAsync()
+    {
+        using var scope = _factory.Services.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+        var now = DateTime.UtcNow;
+
+        var itemLine = new ItemLine
+        {
+            Name = "Test line 1",
+            Description = "Test line 1",
+            CreatedAt = now,
+            UpdatedAt = now
+        };
+
+        db.ItemLines.Add(itemLine);
+        await db.SaveChangesAsync();
+        return itemLine.Id;
+    }
+
+    private async Task<int> CreateItemGroupAsync()
+    {
+        using var scope = _factory.Services.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+        var now = DateTime.UtcNow;
+
+        var itemGroup = new ItemGroup
+        {
+            Name = "Test group 1",
+            Description = "Test group 1",
+            CreatedAt = now,
+            UpdatedAt = now
+        };
+
+        db.ItemGroups.Add(itemGroup);
+        await db.SaveChangesAsync();
+        return itemGroup.Id;
+    }
+
+    private async Task<int> CreateItemTypeAsync()
+    {
+        using var scope = _factory.Services.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+        var now = DateTime.UtcNow;
+
+        var itemType = new ItemType
+        {
+            Name = "Test type 1",
+            Description = "Test type 1",
+            CreatedAt = now,
+            UpdatedAt = now
+        };
+
+        db.ItemTypes.Add(itemType);
+        await db.SaveChangesAsync();
+        return itemType.Id;
+    }
+
+    private async Task<int> CreateSupplierAsync()
+    {
+        using var scope = _factory.Services.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+        var now = DateTime.UtcNow;
+
+        var supplier = new Supplier
+        {
+            Name = "Casis en Co",
+            Address = "Dierenstraat",
+            City = "Rotterdam",
+            ZipCode = "1111KK",
+            Province = "Utrecht",
+            Country = "Belgium",
+            ContactName = "Henk",
+            PhoneNumber = "1111111111",
+            Reference = "Fanta"
+        };
+
+        db.Suppliers.Add(supplier);
+        await db.SaveChangesAsync();
+        return supplier.Id;
+    }
+
+    private async Task<int> CreateItemAsync(int itemLineId, int itemGroupId, int itemTypeId, int supplierId)
     {
         var itemTypePost = await _client.PostAsJsonAsync("/api/itemTypes", new CreateItemTypeDto
         {
@@ -80,14 +161,14 @@ public class InventoriesEndpointTests : IClassFixture<CargoHubApiFactory>
             ModelNumber = "VS-10414",
             CommodityCode = 6268604,
             UnitWeight = 5,
-            ItemLineId = 5,
-            ItemGroupId = 3,
-            ItemTypeId = itemType!.Id,
+            ItemLineId = itemLineId,
+            ItemGroupId = itemGroupId,
+            ItemTypeId = itemTypeId,
             MinPurchaseQty = 24,
             CaseSize = 6,
             PackagingType = "Case",
             OrderMultiple = 1,
-            SupplierId = 17,
+            SupplierId = supplierId,
             SupplierSku = "SKU-9642297",
         });
 
@@ -113,7 +194,11 @@ public class InventoriesEndpointTests : IClassFixture<CargoHubApiFactory>
     [Fact]
     public async Task Post_ValidInventory_Returns201AndCanBeRetrieved()
     {
-        var itemId = await CreateItemAsync();
+        var itemLineId = await CreateItemLineAsync();
+        var itemGroupId = await CreateItemGroupAsync();
+        var itemTypeId = await CreateItemTypeAsync();
+        var supplierId = await CreateSupplierAsync();
+        var itemId = await CreateItemAsync(itemLineId, itemGroupId, itemTypeId, supplierId);
         var locationId = await CreateLocationAsync();
         var post = await _client.PostAsJsonAsync("/api/inventories", ValidInventory(itemId, locationId));
 
@@ -147,7 +232,11 @@ public class InventoriesEndpointTests : IClassFixture<CargoHubApiFactory>
     [Fact]
     public async Task Post_UnknownLocation_Returns400()
     {
-        var itemId = await CreateItemAsync();
+        var itemLineId = await CreateItemLineAsync();
+        var itemGroupId = await CreateItemGroupAsync();
+        var itemTypeId = await CreateItemTypeAsync();
+        var supplierId = await CreateSupplierAsync();
+        var itemId = await CreateItemAsync(itemLineId, itemGroupId, itemTypeId, supplierId);
         var inventory = ValidInventory(itemId, 999);
 
         var post = await _client.PostAsJsonAsync("/api/inventories", inventory);
@@ -160,7 +249,11 @@ public class InventoriesEndpointTests : IClassFixture<CargoHubApiFactory>
     [Fact]
     public async Task Post_ExistItemAndLocation_Returns409()
     {
-        var itemId = await CreateItemAsync();
+        var itemLineId = await CreateItemLineAsync();
+        var itemGroupId = await CreateItemGroupAsync();
+        var itemTypeId = await CreateItemTypeAsync();
+        var supplierId = await CreateSupplierAsync();
+        var itemId = await CreateItemAsync(itemLineId, itemGroupId, itemTypeId, supplierId);
         var locationId = await CreateLocationAsync();
         var inventory = ValidInventory(itemId, locationId);
         var first = await _client.PostAsJsonAsync("/api/inventories", inventory);
@@ -177,7 +270,11 @@ public class InventoriesEndpointTests : IClassFixture<CargoHubApiFactory>
     [Fact]
     public async Task Post_NegativeQuantity_Returns400()
     {
-        var itemId = await CreateItemAsync();
+        var itemLineId = await CreateItemLineAsync();
+        var itemGroupId = await CreateItemGroupAsync();
+        var itemTypeId = await CreateItemTypeAsync();
+        var supplierId = await CreateSupplierAsync();
+        var itemId = await CreateItemAsync(itemLineId, itemGroupId, itemTypeId, supplierId);
         var locationId = await CreateLocationAsync();
         var inventory = ValidInventory(itemId, locationId) with { QuantityOnHand = -100 };
         var post = await _client.PostAsJsonAsync("/api/inventories", inventory);
@@ -189,7 +286,11 @@ public class InventoriesEndpointTests : IClassFixture<CargoHubApiFactory>
     [Fact]
     public async Task Post_AllocatedMoreThanOnHand_Returns400()
     {
-        var itemId = await CreateItemAsync();
+        var itemLineId = await CreateItemLineAsync();
+        var itemGroupId = await CreateItemGroupAsync();
+        var itemTypeId = await CreateItemTypeAsync();
+        var supplierId = await CreateSupplierAsync();
+        var itemId = await CreateItemAsync(itemLineId, itemGroupId, itemTypeId, supplierId);
         var locationId = await CreateLocationAsync();
         var inventory = ValidInventory(itemId, locationId) with { QuantityOnHand = 10, QuantityAllocated = 100 };
         var post = await _client.PostAsJsonAsync("/api/inventories", inventory);
@@ -209,8 +310,12 @@ public class InventoriesEndpointTests : IClassFixture<CargoHubApiFactory>
     public async Task GetByItem_ReturnsOnlyRowsOfThatItem()
     {
         var locationId = await CreateLocationAsync();
-        var itemA = await CreateItemAsync();
-        var itemB = await CreateItemAsync();
+        var itemLineId = await CreateItemLineAsync();
+        var itemGroupId = await CreateItemGroupAsync();
+        var itemTypeId = await CreateItemTypeAsync();
+        var supplierId = await CreateSupplierAsync();
+        var itemA = await CreateItemAsync(itemLineId, itemGroupId, itemTypeId, supplierId);
+        var itemB = await CreateItemAsync(itemLineId, itemGroupId, itemTypeId, supplierId);
 
         var postA = await _client.PostAsJsonAsync("/api/inventories", ValidInventory(itemA, locationId));
         Assert.True(postA.StatusCode == HttpStatusCode.Created, await postA.Content.ReadAsStringAsync());
@@ -240,7 +345,11 @@ public class InventoriesEndpointTests : IClassFixture<CargoHubApiFactory>
     {
         var locationA = await CreateLocationAsync();
         var locationB = await CreateLocationAsync();
-        var item = await CreateItemAsync();
+        var itemLineId = await CreateItemLineAsync();
+        var itemGroupId = await CreateItemGroupAsync();
+        var itemTypeId = await CreateItemTypeAsync();
+        var supplierId = await CreateSupplierAsync();
+        var item = await CreateItemAsync(itemLineId, itemGroupId, itemTypeId, supplierId);
 
         var postA = await _client.PostAsJsonAsync("/api/inventories", ValidInventory(item, locationA));
         Assert.True(postA.StatusCode == HttpStatusCode.Created, await postA.Content.ReadAsStringAsync());
@@ -257,7 +366,11 @@ public class InventoriesEndpointTests : IClassFixture<CargoHubApiFactory>
     [Fact]
     public async Task Put_ValidData_Returns200WithNewQuantities()
     {
-        var itemId = await CreateItemAsync();
+        var itemLineId = await CreateItemLineAsync();
+        var itemGroupId = await CreateItemGroupAsync();
+        var itemTypeId = await CreateItemTypeAsync();
+        var supplierId = await CreateSupplierAsync();
+        var itemId = await CreateItemAsync(itemLineId, itemGroupId, itemTypeId, supplierId);
         var locationId = await CreateLocationAsync();
         var post = await _client.PostAsJsonAsync("/api/inventories", ValidInventory(itemId, locationId));
 
@@ -287,7 +400,11 @@ public class InventoriesEndpointTests : IClassFixture<CargoHubApiFactory>
     [Fact]
     public async Task Delete_ExistingInventory_ThenGetReturns404()
     {
-        var itemId = await CreateItemAsync();
+        var itemLineId = await CreateItemLineAsync();
+        var itemGroupId = await CreateItemGroupAsync();
+        var itemTypeId = await CreateItemTypeAsync();
+        var supplierId = await CreateSupplierAsync();
+        var itemId = await CreateItemAsync(itemLineId, itemGroupId, itemTypeId, supplierId);
         var locationId = await CreateLocationAsync();
         var post = await _client.PostAsJsonAsync("/api/inventories", ValidInventory(itemId, locationId));
 

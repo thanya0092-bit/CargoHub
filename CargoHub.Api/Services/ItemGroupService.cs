@@ -1,6 +1,7 @@
 using CargoHub.Api.Dtos;
 using CargoHub.Api.Models;
 using CargoHub.Api.Repositories;
+using CargoHub.Api.Exceptions;
 
 namespace CargoHub.Api.Services;
 
