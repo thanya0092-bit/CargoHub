@@ -20,5 +20,7 @@ public class Item : IEntity
     public int ItemLineId { get; set; }
     public int ItemGroupId { get; set; }
     public int ItemTypeId { get; set; }
+    public ItemType ItemType { get; set; } = null!;
     public int SupplierId { get; set; }
+
 }
